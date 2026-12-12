@@ -24,14 +24,6 @@
     line-height: var(--text-body--line-height);
   }
 
-  /* Titles take the theme's title font and weight; a utility class (`font-light`) still wins. */
-  h1,
-  h2,
-  h3 {
-    font-family: var(--g-font-title);
-    font-weight: var(--g-font-title-weight);
-  }
-
   /* The selection is "alive": it takes the accent. */
   ::selection {
     background-color: color-mix(in oklch, var(--g-primary) 32%, transparent);

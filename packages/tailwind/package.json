@@ -22,14 +22,16 @@
     "./animate.css": "./animate.css",
     "./compat/lacydon.css": "./compat/lacydon.css",
     "./compat/tranibor.css": "./compat/tranibor.css",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./titles.css": "./titles.css"
   },
   "files": [
     "preset.css",
     "base.css",
     "shadcn.css",
     "animate.css",
-    "compat"
+    "compat",
+    "titles.css"
   ],
   "scripts": {
     "typecheck": "tsc --noEmit",

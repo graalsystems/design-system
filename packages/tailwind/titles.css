@@ -1,0 +1,12 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
+/* Opt-in: titles take the theme's title font and weight; a utility class (`font-light`) still wins.
+   Kept out of base.css so that adopting the preset changes nothing visually. */
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--g-font-title);
+    font-weight: var(--g-font-title-weight);
+  }
+}
