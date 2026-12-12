@@ -6,8 +6,7 @@
     "types": ["node"],
     "noEmit": true,
     "module": "ESNext",
-    "moduleResolution": "bundler",
-    "paths": { "sonner": ["../../packages/react/node_modules/sonner"] }
+    "moduleResolution": "bundler"
   },
   "include": ["src", "e2e", "*.config.ts"]
 }

@@ -1,6 +1,6 @@
 {
   "name": "@graal/outputs",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Generated graal outputs: standalone CSS, Keycloak login theme, e-mail theme.",
   "license": "Apache-2.0",
   "type": "module",

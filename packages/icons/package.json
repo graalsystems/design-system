@@ -1,6 +1,6 @@
 {
   "name": "@graal/icons",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Technology icons for graal products (P2, off the critical path).",
   "license": "Apache-2.0",
   "type": "module",

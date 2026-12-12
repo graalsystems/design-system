@@ -39,3 +39,5 @@ const Toaster = ({ theme = 'system', ...props }: ToasterProps) => {
 };
 
 export { Toaster };
+// Re-exported so that an application triggers toasts without depending on `sonner` itself.
+export { toast } from 'sonner';

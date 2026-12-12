@@ -1,6 +1,6 @@
 {
   "name": "@graal/tailwind",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Tailwind 4 preset for graal roles, base styles and compatibility layers.",
   "license": "Apache-2.0",
   "type": "module",

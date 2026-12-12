@@ -2,7 +2,7 @@
 /* eslint-disable react-refresh/only-export-components -- a section file exports its demos as data. */
 import { useEffect } from 'react';
 import { InboxIcon, SearchXIcon, ServerIcon, TimerIcon, UsersIcon } from 'lucide-react';
-import { toast } from 'sonner';
+import { toast } from '@graal/react/sonner';
 import {
   Alert,
   Button,

@@ -3,7 +3,7 @@
 exports[`toCss: the shape of section 10 > snapshot of the example minified 1`] = `"@font-face{font-family:"Inter Display";src:url("/inter-display-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}[data-theme="acme"]:not([data-mode="light"]),[data-theme="acme"] [data-mode="dark"]{--g-ring:var(--g-primary-text);--g-primary:#2563eb;--g-primary-text:#9dbbff;--g-primary-subtle:color-mix(in oklab,var(--g-primary) 20%,var(--g-background));--g-primary-line:color-mix(in oklab,var(--g-primary) 40%,var(--g-background));--g-primary-hover:color-mix(in oklab,var(--g-primary) 85%,#000)}[data-theme="acme"][data-mode="light"],[data-theme="acme"] [data-mode="light"]{--g-ring:var(--g-primary);--g-primary:#0057ff;--g-primary-text:#0046cc;--g-primary-subtle:color-mix(in oklab,var(--g-primary) 10%,var(--g-background));--g-primary-line:color-mix(in oklab,var(--g-primary) 40%,var(--g-background));--g-primary-hover:color-mix(in oklab,var(--g-primary) 85%,#000)}[data-theme="acme"]{--g-radius-control:2px;--g-radius-surface:4px;--g-font-title:"Inter Display",var(--g-font-sans);--g-font-title-weight:600}"`;
 
 exports[`toCss: the shape of section 10 > snapshot of the example served by an API (:root:root, asset base) 1`] = `
-"/* @graal/theme 0.0.0 — theme "acme" — generated, do not edit */
+"/* @graal/theme 0.1.0 — theme "acme" — generated, do not edit */
 @font-face{font-family:"Inter Display";src:url("/api/v1/theme/files/inter-display-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
 :root:root:not([data-mode="light"]),:root:root [data-mode="dark"]{--g-ring:var(--g-primary-text);--g-primary:#2563eb;--g-primary-text:#9dbbff;--g-primary-subtle:color-mix(in oklab,var(--g-primary) 20%,var(--g-background));--g-primary-line:color-mix(in oklab,var(--g-primary) 40%,var(--g-background));--g-primary-hover:color-mix(in oklab,var(--g-primary) 85%,#000)}
 :root:root[data-mode="light"],:root:root [data-mode="light"]{--g-ring:var(--g-primary);--g-primary:#0057ff;--g-primary-text:#0046cc;--g-primary-subtle:color-mix(in oklab,var(--g-primary) 10%,var(--g-background));--g-primary-line:color-mix(in oklab,var(--g-primary) 40%,var(--g-background));--g-primary-hover:color-mix(in oklab,var(--g-primary) 85%,#000)}
@@ -12,7 +12,7 @@ exports[`toCss: the shape of section 10 > snapshot of the example served by an A
 `;
 
 exports[`toCss: the shape of section 10 > snapshot of the example with the default selector 1`] = `
-"/* @graal/theme 0.0.0 — theme "acme" (extends graal) — generated, do not edit */
+"/* @graal/theme 0.1.0 — theme "acme" (extends graal) — generated, do not edit */
 @font-face{font-family:"Inter Display";src:url("/inter-display-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
 [data-theme="acme"]:not([data-mode="light"]),[data-theme="acme"] [data-mode="dark"]{--g-ring:var(--g-primary-text);--g-primary:#2563eb;--g-primary-text:#9dbbff;--g-primary-subtle:color-mix(in oklab,var(--g-primary) 20%,var(--g-background));--g-primary-line:color-mix(in oklab,var(--g-primary) 40%,var(--g-background));--g-primary-hover:color-mix(in oklab,var(--g-primary) 85%,#000)}
 [data-theme="acme"][data-mode="light"],[data-theme="acme"] [data-mode="light"]{--g-ring:var(--g-primary);--g-primary:#0057ff;--g-primary-text:#0046cc;--g-primary-subtle:color-mix(in oklab,var(--g-primary) 10%,var(--g-background));--g-primary-line:color-mix(in oklab,var(--g-primary) 40%,var(--g-background));--g-primary-hover:color-mix(in oklab,var(--g-primary) 85%,#000)}
