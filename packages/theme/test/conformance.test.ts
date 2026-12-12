@@ -45,6 +45,10 @@ describe('the conformance suite', () => {
     ['legacy-tranibor-names', ['legacy.renamed']],
     ['legacy-lacydon-names', ['legacy.renamed']],
     ['legacy-tranibor-conflict', ['legacy.conflict', 'legacy.renamed']],
+    ['legacy-graal-names-without-schema-version', []],
+    ['legacy-mixed-with-colliding-names', ['legacy.renamed']],
+    ['legacy-graal-name-beats-its-alias', ['legacy.conflict', 'legacy.renamed']],
+    ['legacy-second-pass-is-a-no-op', []],
     ['extends-graal-night', []],
     ['extends-chain-at-the-limit', []],
     ['extends-chain-too-deep', ['extends.depth']],
@@ -58,6 +62,28 @@ describe('the conformance suite', () => {
     ['partial-light-only', []],
   ])('%s', (name, ids) => {
     expect(suite.verdicts[name]).toEqual(ids);
+  });
+
+  it('a document of graal names without schema_version is not renamed, a mixed one is', () => {
+    const themes = suite.themes as Record<string, { tokens: { dark: Record<string, string> } }>;
+    expect(themes['legacy-graal-names-without-schema-version']?.tokens.dark).toEqual({
+      danger: '#ff6363',
+      info: '#60a5fa',
+    });
+    expect(themes['legacy-mixed-with-colliding-names']?.tokens.dark).toEqual({
+      'danger-text': '#ff6363',
+      'success-text': '#35d399',
+    });
+    expect(themes['legacy-graal-name-beats-its-alias']?.tokens.dark).toEqual({ primary: '#222222' });
+  });
+
+  it('normalising twice never moves a colour, on every normalise case', () => {
+    for (const item of suite.cases) {
+      if (item.op !== 'normalise') continue;
+      const first = runCase(item);
+      const second = runCase({ ...item, theme: first.theme as typeof item.theme });
+      expect(second.theme, item.name).toEqual(first.theme);
+    }
   });
 
   it('every budget rule has a case that fails it', () => {

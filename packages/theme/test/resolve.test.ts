@@ -307,10 +307,55 @@ describe('normaliseLegacy', () => {
     expect(result.theme.tokens?.dark).toEqual({ danger: '#ff6363', 'accent-soft': '#112233' });
   });
 
-  it('knows that tranibor `danger` is graal `danger-text`', () => {
-    expect(normaliseLegacy(old({ danger: '#ff6363' })).theme.tokens.dark).toEqual({
+  it('knows that tranibor `danger` is graal `danger-text`, in a document that is legacy otherwise', () => {
+    expect(normaliseLegacy(old({ danger: '#ff6363', ok: '#35d399' })).theme.tokens.dark).toEqual({
       'danger-text': '#ff6363',
+      'success-text': '#35d399',
     });
+  });
+
+  it('reads a document of graal names without schema_version as graal (danger and info are solid roles)', () => {
+    const doc = old({ danger: '#FF6363', info: '#60A5FA' });
+    const result = normaliseLegacy(doc);
+    expect(result.theme.tokens.dark).toEqual({ danger: '#ff6363', info: '#60a5fa' });
+    expect(result.violations).toEqual([]);
+  });
+
+  it('reads a document with one legacy-only name as legacy, in either mode', () => {
+    const doc = {
+      id: 'x',
+      tokens: { dark: { danger: '#ff6363' }, light: { ok: '#35d399' } },
+    } as ResolvedTheme;
+    const result = normaliseLegacy(doc);
+    expect(result.theme.tokens.dark).toEqual({ 'danger-text': '#ff6363' });
+    expect(result.theme.tokens.light).toEqual({ 'success-text': '#35d399' });
+  });
+
+  it('normalising twice never moves a colour', () => {
+    const docs = [
+      old({ danger: '#ff6363', ok: '#35d399', info: '#60a5fa' }),
+      old({ danger: '#ff6363', info: '#60a5fa' }),
+      old({ accent: '#111111', primary: '#222222', 'ink-subtle': '#70757d' }),
+    ];
+    for (const doc of docs) {
+      const once = normaliseLegacy(doc);
+      const twice = normaliseLegacy(once.theme);
+      expect(twice.theme).toEqual(once.theme);
+      expect(twice.violations).toEqual([]);
+    }
+  });
+
+  it('a graal name set explicitly beats its legacy alias', () => {
+    const result = normaliseLegacy(old({ accent: '#111111', primary: '#222222' }));
+    expect(result.theme.tokens.dark).toEqual({ primary: '#222222' });
+    expect(new Set(result.violations.map((v) => v.id))).toEqual(
+      new Set(['legacy.renamed', 'legacy.conflict']),
+    );
+  });
+
+  it('an explicit from: tranibor still renames a document of graal names', () => {
+    const result = normaliseLegacy(old({ danger: '#ff6363' }), { from: 'tranibor' });
+    expect(result.theme.tokens.dark).toEqual({ 'danger-text': '#ff6363' });
   });
 
   it('the first legacy name of the table wins on a conflict, with a warning', () => {

@@ -82,6 +82,18 @@ const base = (extra: Record<string, unknown> = {}): SourceTheme =>
 const darkTokens = (tokens: Record<string, string>): SourceTheme => base({ tokens: { dark: tokens } });
 const lightTokens = (tokens: Record<string, string>): SourceTheme => base({ tokens: { light: tokens } });
 
+/** A `normaliseLegacy` case with the default `from: 'auto'`, on a document that has no `schema_version`. */
+const normaliseCase = (
+  name: string,
+  description: string,
+  theme: Record<string, unknown>,
+): ConformanceCase => ({
+  name,
+  description,
+  op: 'normalise',
+  theme: theme as unknown as ResolvedTheme,
+});
+
 const resolveCase = (
   name: string,
   description: string,
@@ -312,6 +324,57 @@ export function buildCases(): ConformanceCase[] {
       from: 'none',
       theme: base({ tokens: { dark: { primary: '#665EDF', surface: '#0C0D10' } } }),
     },
+
+    normaliseCase(
+      'legacy-graal-names-without-schema-version',
+      'No schema_version but only graal role names (danger, info are solid roles there): read as graal, nothing moves',
+      { id: 'graal-names', tokens: { dark: { danger: '#FF6363', info: '#60A5FA' }, light: {} } },
+    ),
+    normaliseCase(
+      'legacy-mixed-with-colliding-names',
+      'A name that exists only in the legacy table (ok) makes the whole document legacy: danger is the text colour',
+      { id: 'mixed', tokens: { dark: { danger: '#ff6363', ok: '#35d399' }, light: { info: '#2563EB' } } },
+    ),
+    normaliseCase(
+      'legacy-graal-name-beats-its-alias',
+      'accent (legacy alias of primary) and primary both set: the graal name wins, with a conflict warning',
+      { id: 'tie', tokens: { dark: { accent: '#111111', primary: '#222222' }, light: {} } },
+    ),
+    normaliseCase(
+      'legacy-second-pass-is-a-no-op',
+      'The output of the mixed case, still without schema_version: now graal-only, so it is not renamed again',
+      {
+        id: 'mixed',
+        tokens: {
+          dark: { 'danger-text': '#ff6363', 'success-text': '#35d399' },
+          light: { 'info-text': '#2563eb' },
+        },
+      },
+    ),
+    resolveCase(
+      'legacy-graal-names-resolve',
+      'resolve reads a document of graal names without schema_version as graal',
+      [
+        {
+          id: 'graal-names',
+          product_name: 'Graal names',
+          default_mode: 'dark',
+          tokens: { dark: { danger: '#FF6363', info: '#60A5FA' }, light: {} },
+        } as unknown as ResolvedTheme,
+      ],
+    ),
+    resolveCase(
+      'legacy-mixed-resolve',
+      'resolve reads a mixed document as legacy (danger becomes danger-text)',
+      [
+        {
+          id: 'mixed',
+          product_name: 'Mixed',
+          default_mode: 'dark',
+          tokens: { dark: { danger: '#ff6363', ok: '#35d399' }, light: {} },
+        } as unknown as ResolvedTheme,
+      ],
+    ),
 
     resolveCase('unknown-role', 'A name that is neither a role nor a legacy name', [
       darkTokens({ 'not-a-role': '#112233' }),
