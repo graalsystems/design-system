@@ -1,3 +1,3 @@
 // SPDX-License-Identifier: Apache-2.0
-// Placeholder: replaced by the package's implementation. See docs/contract.md.
-export {};
+// Placeholder: DS-3 replaces this with the implementations (see api.ts for the frozen signatures).
+export * from './api.js';
