@@ -1,0 +1,42 @@
+{
+  "name": "@graal/fonts",
+  "version": "0.0.0",
+  "description": "Self-hosted Geist and Geist Mono for graal.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/graalsystems/design-system.git",
+    "directory": "packages/fonts"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    "./fonts.css": "./fonts.css",
+    "./files/*": "./files/*",
+    "./LICENSE-OFL.txt": "./LICENSE-OFL.txt",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "fonts.css",
+    "files",
+    "LICENSE-OFL.txt"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "5.3.0",
+    "@fontsource-variable/geist-mono": "5.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.13.6",
+    "vitest": "5.0.1"
+  }
+}

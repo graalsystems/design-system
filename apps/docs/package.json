@@ -1,0 +1,39 @@
+{
+  "name": "@graal/docs",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "graal showcase: tokens, components x themes x modes. Not published.",
+  "scripts": {
+    "dev": "vite --port 5174 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --port 5174 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@graal/brand": "workspace:*",
+    "@graal/fonts": "workspace:*",
+    "@graal/react": "workspace:*",
+    "@graal/tailwind": "workspace:*",
+    "@graal/theme": "workspace:*",
+    "@graal/themes": "workspace:*",
+    "@graal/tokens": "workspace:*",
+    "lucide-react": "1.48.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@tailwindcss/vite": "4.3.3",
+    "@types/node": "24.13.6",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.1.1",
+    "tailwindcss": "4.3.3",
+    "vite": "8.3.1",
+    "vitest": "5.0.1"
+  }
+}

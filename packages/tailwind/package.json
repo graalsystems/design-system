@@ -1,0 +1,47 @@
+{
+  "name": "@graal/tailwind",
+  "version": "0.0.0",
+  "description": "Tailwind 4 preset for graal roles, base styles and compatibility layers.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/graalsystems/design-system.git",
+    "directory": "packages/tailwind"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    "./preset.css": "./preset.css",
+    "./base.css": "./base.css",
+    "./compat/lacydon.css": "./compat/lacydon.css",
+    "./compat/tranibor.css": "./compat/tranibor.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "preset.css",
+    "base.css",
+    "compat"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@graal/tokens": "workspace:*"
+  },
+  "peerDependencies": {
+    "tailwindcss": ">=4.3.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/node": "4.3.3",
+    "@types/node": "24.13.6",
+    "tailwindcss": "4.3.3",
+    "vitest": "5.0.1"
+  }
+}

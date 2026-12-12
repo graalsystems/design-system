@@ -1,0 +1,38 @@
+{
+  "name": "@graal/brand",
+  "version": "0.0.0",
+  "description": "graal logos and logo geometry.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/graalsystems/design-system.git",
+    "directory": "packages/brand"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./logos/*": "./logos/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "logos"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run --passWithNoTests",
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "devDependencies": {
+    "@types/node": "24.13.6",
+    "vitest": "5.0.1"
+  }
+}

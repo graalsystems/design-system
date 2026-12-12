@@ -1,0 +1,8 @@
+.packs/
+dist/
+node_modules/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+.vite/

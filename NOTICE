@@ -1,0 +1,28 @@
+graal design system
+Copyright 2026 GRAAL.SYSTEMS SAS and the graal design system contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+Source: https://github.com/graalsystems/design-system
+
+Third-party material included in this repository
+-------------------------------------------------
+
+Dependencies fetched at install time (npm) are not part of this source distribution and keep their
+own licenses. The material below is copied into the repository itself, or into the published
+packages.
+
+* Geist and Geist Mono fonts (@graal/fonts, packages/fonts/files/)
+  Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font)
+  Licensed under the SIL Open Font License, Version 1.1 (packages/fonts/LICENSE-OFL.txt).
+
+* Radix Colors scales, used as the source of the `cat-*` hues
+  Copyright (c) 2022 WorkOS. Licensed under the MIT License.
+
+* Design tokens, logos and component sources derived from the Lacydon project
+  Copyright (C) 2021-2026 LAYER4. Licensed under the Apache License, Version 2.0.
+  Source: https://github.com/graalsystems/lacydon
+
+* Technology icons (@graal/icons, added later)
+  Each icon set's origin and license is listed in the package's own third-party notice file.
+  Product and project logos are trademarks of their respective owners, used only to name a
+  technology (nominative use).

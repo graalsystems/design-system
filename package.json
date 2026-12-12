@@ -1,0 +1,39 @@
+{
+  "name": "graal-design-system",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "description": "The graal design system: tokens, theme contract, Tailwind preset, React components, generated outputs.",
+  "packageManager": "pnpm@12.4.2",
+  "engines": {
+    "node": ">=24.21.0",
+    "pnpm": ">=12.4.2"
+  },
+  "scripts": {
+    "build": "pnpm -r --if-present build",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "pnpm -r --if-present test",
+    "lint": "pnpm run lint:root && pnpm -r --if-present lint",
+    "lint:root": "eslint scripts eslint.config.js",
+    "lint:colors": "node scripts/check-color-literals.mjs",
+    "lint:terms": "node scripts/check-terms.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "schema:roles": "node scripts/gen-schema-roles.mjs",
+    "schema:roles:check": "node scripts/gen-schema-roles.mjs --check",
+    "version:set": "node scripts/version.mjs",
+    "pack:all": "pnpm -r pack --pack-destination .packs"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.5",
+    "@types/node": "24.13.6",
+    "eslint": "9.39.5",
+    "eslint-plugin-jsx-a11y": "6.10.2",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "eslint-plugin-react-refresh": "0.5.7",
+    "globals": "17.12.0",
+    "prettier": "3.9.9",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.70.1"
+  }
+}

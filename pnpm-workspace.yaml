@@ -1,0 +1,18 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Exact versions on add (pnpm add writes "1.2.3", never "^1.2.3").
+savePrefix: ''
+
+# pnpm 12 quarantines versions published less than `minimumReleaseAge` minutes ago (supply-chain
+# defence). The pnpm default is 1440 (24 h), which makes a same-day pin impossible; 60 minutes
+# closes the hot window without forbidding a same-day bump (same value as the other graal repos).
+minimumReleaseAge: 60
+
+# pnpm 12 replaces `onlyBuiltDependencies` / `ignoredBuiltDependencies` by `allowBuilds` and FAILS
+# (ERR_PNPM_IGNORED_BUILDS) while a package that asks for an install script is not arbitrated.
+# No install script is allowed here: esbuild only checks its binary (shipped by the platform
+# package).
+allowBuilds:
+  esbuild: false

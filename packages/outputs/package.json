@@ -1,0 +1,49 @@
+{
+  "name": "@graal/outputs",
+  "version": "0.0.0",
+  "description": "Generated graal outputs: standalone CSS, Keycloak login theme, e-mail theme.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/graalsystems/design-system.git",
+    "directory": "packages/outputs"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    "./standalone.css": "./dist/standalone.css",
+    "./standalone-auto.css": "./dist/standalone-auto.css",
+    "./keycloak/template/*": "./dist/keycloak/template/*",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "graal-outputs": "./dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run --passWithNoTests",
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "dependencies": {
+    "@graal/brand": "workspace:*",
+    "@graal/fonts": "workspace:*",
+    "@graal/theme": "workspace:*",
+    "@graal/tokens": "workspace:*",
+    "mjml": "5.4.1"
+  },
+  "devDependencies": {
+    "@graal/themes": "workspace:*",
+    "@types/mjml": "5.4.2",
+    "@types/node": "24.13.6",
+    "vitest": "5.0.1"
+  }
+}
