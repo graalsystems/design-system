@@ -62,8 +62,11 @@ graal-theme validate themes/_example/theme.json --strict
    graal-theme build themes/_example/theme.json --out theme/ --selector ':root:root' --asset-base /api/v1/theme/assets
    ```
 
-3. **A mounted folder.** One normalised folder (`theme.json` flattened, with its assets) that a deployment
-   mounts, for example as a ConfigMap, where the product reads it.
+3. **A mounted folder.** One normalised folder that a deployment mounts, for example as a ConfigMap, where the
+   product reads it: `theme.json` (the flattened source form, read by tranibor-ee), `theme.resolved.json` (the
+   resolved theme, what a console reads as a `ResolvedTheme`), `theme.css` (the stylesheet, selector
+   `[data-theme="<id>"]`, font URLs relative to the folder) and the assets. `--asset-base` and `--selector`
+   apply to the last two, as for `build`.
 
    ```sh
    graal-theme folder themes/_example/theme.json --out folder/

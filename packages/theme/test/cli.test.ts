@@ -1,5 +1,13 @@
 // SPDX-License-Identifier: Apache-2.0
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -246,8 +254,54 @@ describe('graal-theme folder', () => {
       logo: 'logo.svg',
     });
     expect(readFileSync(join(out, 'logo.svg'), 'utf8')).toBe('<svg/>');
+    expect(c.out()).toBe(`theme.json, theme.resolved.json, theme.css and 1 file(s) written to ${out}\n`);
     // The folder is itself a valid source theme, and resolves to the same theme.
     expect(run(['validate', join(out, 'theme.json')], capture().io)).toBe(0);
+  });
+
+  it('also writes theme.resolved.json and theme.css, next to the unchanged source theme.json', () => {
+    const { file } = project();
+    const out = join(tmp(), 'folder');
+    expect(run(['folder', file, '--out', out], capture().io)).toBe(0);
+    expect(readdirSync(out).sort()).toEqual([
+      'acme-logo-dark.svg',
+      'acme-logo.svg',
+      'favicon.svg',
+      'inter-display-600.woff2',
+      'theme.css',
+      'theme.json',
+      'theme.resolved.json',
+    ]);
+    // theme.json stays the source form (no tokens of the parent, no schema-resolved fields).
+    const source = JSON.parse(readFileSync(join(out, 'theme.json'), 'utf8')) as Record<string, unknown>;
+    expect(source['extends']).toBeUndefined();
+    expect(source['logo']).toBe('acme-logo.svg');
+    // theme.resolved.json is what `build` writes as <id>.resolved.json, a ResolvedTheme.
+    const built = join(tmp(), 'built');
+    expect(run(['build', file, '--out', built], capture().io)).toBe(0);
+    expect(JSON.parse(readFileSync(join(out, 'theme.resolved.json'), 'utf8'))).toEqual(
+      JSON.parse(readFileSync(join(built, 'acme.resolved.json'), 'utf8')),
+    );
+    // theme.css: the default selector, assets relative to the folder.
+    const css = readFileSync(join(out, 'theme.css'), 'utf8');
+    expect(css).toContain('[data-theme="acme"]:not([data-mode="light"])');
+    expect(css).toContain('url("./inter-display-600.woff2")');
+    expect(css).toBe(toCss(resolved(example), { assetBase: '.', extends: 'graal' }));
+  });
+
+  it('--asset-base and --selector apply to the resolved JSON and the stylesheet of the folder', () => {
+    const { file } = project();
+    const out = join(tmp(), 'folder');
+    const c = capture();
+    expect(
+      run(['folder', file, '--out', out, '--asset-base', '/theme/', '--selector', ':root:root'], c.io),
+      c.err(),
+    ).toBe(0);
+    const theme = JSON.parse(readFileSync(join(out, 'theme.resolved.json'), 'utf8')) as { logo: string };
+    expect(theme.logo).toBe('/theme/acme-logo.svg');
+    const css = readFileSync(join(out, 'theme.css'), 'utf8');
+    expect(css).toContain('url("/theme/inter-display-600.woff2")');
+    expect(css).toContain(':root:root:not([data-mode="light"])');
   });
 
   it('the folder of the example resolves to the same theme as the example', () => {

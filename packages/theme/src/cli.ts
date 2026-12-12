@@ -26,7 +26,7 @@ import { violation } from './violations.js';
 const USAGE = `Usage:
   graal-theme validate <theme.json...> [--strict] [--format text|json]
   graal-theme build <theme.json> --out <dir> [--selector <css selector>] [--asset-base <url prefix>]
-  graal-theme folder <theme.json> --out <dir>
+  graal-theme folder <theme.json> --out <dir> [--selector <css selector>] [--asset-base <url prefix>]
   graal-theme data --out <dir>
 `;
 
@@ -159,6 +159,22 @@ function writeJson(path: string, value: unknown): void {
   writeFileSync(path, `${JSON.stringify(value, null, 2)}\n`);
 }
 
+/** The theme with its asset paths under `assetBase` (unchanged without one), or the message that refuses them. */
+function withAssetBase(theme: ResolvedTheme, assetBase: string | undefined): ResolvedTheme | string {
+  if (assetBase === undefined) return theme;
+  const rewrite = (path: string): string => `${assetBase}/${basename(path)}`;
+  const served = structuredClone(theme);
+  for (const key of ['logo', 'logo_dark', 'favicon'] as const) {
+    const value = served[key];
+    if (typeof value === 'string') served[key] = rewrite(value);
+  }
+  const servedFonts = (served.fonts ?? {}) as Record<string, ThemeFont | undefined>;
+  for (const font of Object.values(servedFonts))
+    for (const face of font?.faces ?? []) face.src = rewrite(face.src);
+  const again = validate(served, { skipBudget: true });
+  return hasErrors(again) ? `--asset-base: the rewritten paths are refused:\n${render(again)}` : served;
+}
+
 function cmdBuild(args: string[], io: Io): number {
   const { values, positionals } = parseArgs({
     args,
@@ -176,23 +192,12 @@ function cmdBuild(args: string[], io: Io): number {
   }
 
   const assetBase = values['asset-base']?.replace(/\/+$/, '');
-  let served: ResolvedTheme = theme;
-  if (assetBase !== undefined) {
-    const rewrite = (path: string): string => `${assetBase}/${basename(path)}`;
-    served = structuredClone(theme);
-    for (const key of ['logo', 'logo_dark', 'favicon'] as const) {
-      const value = served[key];
-      if (typeof value === 'string') served[key] = rewrite(value);
-    }
-    const servedFonts = (served.fonts ?? {}) as Record<string, ThemeFont | undefined>;
-    for (const font of Object.values(servedFonts))
-      for (const face of font?.faces ?? []) face.src = rewrite(face.src);
-    const again = validate(served, { skipBudget: true });
-    if (hasErrors(again)) {
-      io.err(`--asset-base: the rewritten paths are refused:\n${render(again)}`);
-      return 1;
-    }
+  const rewritten = withAssetBase(theme, assetBase);
+  if (typeof rewritten === 'string') {
+    io.err(rewritten);
+    return 1;
   }
+  const served = rewritten;
   const parent = loaded.theme.extends === undefined ? 'graal' : loaded.theme.extends;
   const css = toCss(theme, {
     ...(values.selector === undefined ? {} : { selector: values.selector }),
@@ -214,7 +219,7 @@ function cmdFolder(args: string[], io: Io): number {
   const { values, positionals } = parseArgs({
     args,
     allowPositionals: true,
-    options: { out: { type: 'string' } },
+    options: { out: { type: 'string' }, selector: { type: 'string' }, 'asset-base': { type: 'string' } },
   });
   if (positionals.length !== 1) throw new UsageError('folder takes exactly one theme file');
   if (values.out === undefined) throw new UsageError('folder needs --out <dir>');
@@ -245,10 +250,30 @@ function cmdFolder(args: string[], io: Io): number {
     if (value !== undefined && !(isPlainObject(value) && Object.keys(value).length === 0))
       ordered[key] = value;
   }
+  // Next to the source form, what a consumer that mounts the folder reads without resolving anything: the
+  // resolved theme and its stylesheet. Assets are `/<file>` in the JSON (the resolved schema wants an absolute
+  // path) unless --asset-base says where the folder is served, and `./<file>` in the CSS (relative to the
+  // stylesheet, so to the folder) unless --asset-base is given.
+  const assetBase = values['asset-base']?.replace(/\/+$/, '');
+  const rewritten = withAssetBase(theme, assetBase);
+  if (typeof rewritten === 'string') {
+    io.err(rewritten);
+    return 1;
+  }
+  const parent = loaded.theme.extends === undefined ? 'graal' : loaded.theme.extends;
+  const css = toCss(theme, {
+    ...(values.selector === undefined ? {} : { selector: values.selector }),
+    assetBase: assetBase ?? '.',
+    ...(parent === null ? {} : { extends: parent }),
+  });
   mkdirSync(values.out, { recursive: true });
   writeJson(join(values.out, 'theme.json'), ordered);
+  writeJson(join(values.out, 'theme.resolved.json'), rewritten);
+  writeFileSync(join(values.out, 'theme.css'), css);
   copyFiles(files, values.out);
-  io.out(`theme.json${files.size > 0 ? ` and ${files.size} file(s)` : ''} written to ${values.out}\n`);
+  io.out(
+    `theme.json, theme.resolved.json, theme.css${files.size > 0 ? ` and ${files.size} file(s)` : ''} written to ${values.out}\n`,
+  );
   if (violations.length > 0) io.err(render(violations));
   return 0;
 }
