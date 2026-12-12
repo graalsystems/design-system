@@ -37,10 +37,11 @@
     "budget.json"
   ],
   "scripts": {
+    "sync-data": "node scripts/sync-data.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run --passWithNoTests",
-    "build": "tsc -p tsconfig.build.json"
+    "build": "tsc -p tsconfig.build.json && node scripts/build-data.mjs"
   },
   "dependencies": {
     "@graal/tokens": "workspace:*",
