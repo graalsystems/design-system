@@ -27,6 +27,7 @@
     "LICENSE-OFL.txt"
   ],
   "scripts": {
+    "build": "node scripts/copy-files.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run --passWithNoTests"

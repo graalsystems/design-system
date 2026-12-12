@@ -1,3 +1,3 @@
 // SPDX-License-Identifier: Apache-2.0
-// Placeholder: replaced by the package's implementation. See docs/contract.md.
-export {};
+export { LOGO_PARTS, LOGO_VIEWBOX, SIGLE_PATH, SIGLE_VIEWBOX } from './logo-paths.js';
+export type { LogoPart } from './logo-paths.js';
