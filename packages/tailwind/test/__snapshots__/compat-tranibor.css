@@ -1,0 +1,48 @@
+@layer theme {
+  :root, :host {
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --default-font-family: var(--g-font-sans);
+    --default-mono-font-family: var(--g-font-mono);
+  }
+}
+
+@layer utilities {
+  .rounded {
+    border-radius: var(--g-radius-control);
+  }
+  .rounded-md {
+    border-radius: var(--g-radius-surface);
+  }
+  .rounded-panel {
+    border-radius: min(14px, calc(var(--g-radius-surface) * 7 / 3));
+  }
+  .rounded-sm {
+    border-radius: var(--g-radius-control);
+  }
+  .border-line {
+    border-color: var(--g-border);
+  }
+  .bg-cat-3-soft {
+    background-color: var(--g-cat-3-subtle);
+  }
+  .bg-raised {
+    background-color: var(--g-surface-1);
+  }
+  .bg-running-soft {
+    background-color: var(--g-info-subtle);
+  }
+  .text-ink-muted {
+    color: var(--g-muted-foreground);
+  }
+  .text-succeeded-ink {
+    color: var(--g-success-text);
+  }
+  .shadow-raised {
+    --tw-shadow: var(--tranibor-shadow-raised);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .ease-standard {
+    --tw-ease: var(--tranibor-easing);
+    transition-timing-function: var(--tranibor-easing);
+  }
+}

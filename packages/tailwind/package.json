@@ -18,6 +18,8 @@
   "exports": {
     "./preset.css": "./preset.css",
     "./base.css": "./base.css",
+    "./shadcn.css": "./shadcn.css",
+    "./animate.css": "./animate.css",
     "./compat/lacydon.css": "./compat/lacydon.css",
     "./compat/tranibor.css": "./compat/tranibor.css",
     "./package.json": "./package.json"
@@ -25,12 +27,16 @@
   "files": [
     "preset.css",
     "base.css",
+    "shadcn.css",
+    "animate.css",
     "compat"
   ],
   "scripts": {
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
-    "test": "vitest run --passWithNoTests"
+    "test": "vitest run --passWithNoTests",
+    "gen": "node scripts/gen-css.mjs",
+    "gen:check": "node scripts/gen-css.mjs --check"
   },
   "dependencies": {
     "@graal/tokens": "workspace:*"

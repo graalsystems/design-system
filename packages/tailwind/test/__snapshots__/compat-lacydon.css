@@ -1,0 +1,24 @@
+@layer theme {
+  :root, :host {
+    --default-font-family: var(--g-font-sans);
+    --default-mono-font-family: var(--g-font-mono);
+  }
+}
+
+@layer utilities {
+  .bg-accent {
+    background-color: var(--g-surface-3);
+  }
+  .bg-signal {
+    background-color: var(--g-primary);
+  }
+  .bg-signal-subtle {
+    background-color: var(--g-primary-subtle);
+  }
+  .text-destructive {
+    color: var(--g-danger);
+  }
+  .text-signal-text {
+    color: var(--g-primary-text);
+  }
+}
