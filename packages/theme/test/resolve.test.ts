@@ -325,7 +325,7 @@ describe('normaliseLegacy', () => {
     const doc = {
       id: 'x',
       tokens: { dark: { danger: '#ff6363' }, light: { ok: '#35d399' } },
-    } as ResolvedTheme;
+    } as unknown as ResolvedTheme;
     const result = normaliseLegacy(doc);
     expect(result.theme.tokens.dark).toEqual({ 'danger-text': '#ff6363' });
     expect(result.theme.tokens.light).toEqual({ 'success-text': '#35d399' });
