@@ -1,0 +1,122 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/*
+ * Enter and exit animations for overlays (dialogs, menus, popovers, tooltips, drawers), in the manner
+ * of tw-animate-css, limited to what the components use. Imported by preset.css.
+ *
+ *   animate-in / animate-out        play the `enter` / `exit` keyframes
+ *   fade-in-N / fade-out-N          opacity N % at the start / end
+ *   zoom-in-N / zoom-out-N          scale N % at the start / end
+ *   slide-in-from-{top,bottom,left,right}-N   start N spacing steps away (or a length: `-[10px]`, `-1/2`)
+ *   slide-out-to-{top,bottom,left,right}-N    end N spacing steps away
+ *
+ * The keyframes read `--tw-enter-*` and `--tw-exit-*`; the utilities only set those variables, so they
+ * compose (`animate-in fade-in-0 zoom-in-95 slide-in-from-top-2`). The duration comes from
+ * `duration-*` (`--tw-duration`) and the timing from `ease-*` (`--tw-ease`).
+ */
+@utility animate-in {
+  animation-name: enter;
+  animation-duration: var(--tw-animation-duration, var(--tw-duration, 150ms));
+  animation-timing-function: var(--tw-ease, ease);
+  animation-delay: var(--tw-animation-delay, 0s);
+  animation-fill-mode: var(--tw-animation-fill-mode, none);
+  --tw-enter-opacity: initial;
+  --tw-enter-scale: initial;
+  --tw-enter-rotate: initial;
+  --tw-enter-translate-x: initial;
+  --tw-enter-translate-y: initial;
+}
+
+@utility animate-out {
+  animation-name: exit;
+  animation-duration: var(--tw-animation-duration, var(--tw-duration, 150ms));
+  animation-timing-function: var(--tw-ease, ease);
+  animation-delay: var(--tw-animation-delay, 0s);
+  animation-fill-mode: var(--tw-animation-fill-mode, forwards);
+  --tw-exit-opacity: initial;
+  --tw-exit-scale: initial;
+  --tw-exit-rotate: initial;
+  --tw-exit-translate-x: initial;
+  --tw-exit-translate-y: initial;
+}
+
+@utility fade-in-* {
+  --tw-enter-opacity: calc(--value(integer) / 100);
+}
+
+@utility fade-out-* {
+  --tw-exit-opacity: calc(--value(integer) / 100);
+}
+
+@utility zoom-in-* {
+  --tw-enter-scale: calc(--value(integer) * 1%);
+}
+
+@utility zoom-out-* {
+  --tw-exit-scale: calc(--value(integer) * 1%);
+}
+
+@utility slide-in-from-top-* {
+  --tw-enter-translate-y: calc(--value(integer) * var(--spacing) * -1);
+  --tw-enter-translate-y: calc(--value([length], [percentage]) * -1);
+  --tw-enter-translate-y: calc(--value(ratio) * -100%);
+}
+
+@utility slide-in-from-bottom-* {
+  --tw-enter-translate-y: calc(--value(integer) * var(--spacing));
+  --tw-enter-translate-y: --value([length], [percentage]);
+  --tw-enter-translate-y: calc(--value(ratio) * 100%);
+}
+
+@utility slide-in-from-left-* {
+  --tw-enter-translate-x: calc(--value(integer) * var(--spacing) * -1);
+  --tw-enter-translate-x: calc(--value([length], [percentage]) * -1);
+  --tw-enter-translate-x: calc(--value(ratio) * -100%);
+}
+
+@utility slide-in-from-right-* {
+  --tw-enter-translate-x: calc(--value(integer) * var(--spacing));
+  --tw-enter-translate-x: --value([length], [percentage]);
+  --tw-enter-translate-x: calc(--value(ratio) * 100%);
+}
+
+@utility slide-out-to-top-* {
+  --tw-exit-translate-y: calc(--value(integer) * var(--spacing) * -1);
+  --tw-exit-translate-y: calc(--value([length], [percentage]) * -1);
+  --tw-exit-translate-y: calc(--value(ratio) * -100%);
+}
+
+@utility slide-out-to-bottom-* {
+  --tw-exit-translate-y: calc(--value(integer) * var(--spacing));
+  --tw-exit-translate-y: --value([length], [percentage]);
+  --tw-exit-translate-y: calc(--value(ratio) * 100%);
+}
+
+@utility slide-out-to-left-* {
+  --tw-exit-translate-x: calc(--value(integer) * var(--spacing) * -1);
+  --tw-exit-translate-x: calc(--value([length], [percentage]) * -1);
+  --tw-exit-translate-x: calc(--value(ratio) * -100%);
+}
+
+@utility slide-out-to-right-* {
+  --tw-exit-translate-x: calc(--value(integer) * var(--spacing));
+  --tw-exit-translate-x: --value([length], [percentage]);
+  --tw-exit-translate-x: calc(--value(ratio) * 100%);
+}
+
+@keyframes enter {
+  from {
+    opacity: var(--tw-enter-opacity, 1);
+    transform: translate3d(var(--tw-enter-translate-x, 0), var(--tw-enter-translate-y, 0), 0)
+      scale3d(var(--tw-enter-scale, 1), var(--tw-enter-scale, 1), var(--tw-enter-scale, 1))
+      rotate(var(--tw-enter-rotate, 0));
+  }
+}
+
+@keyframes exit {
+  to {
+    opacity: var(--tw-exit-opacity, 1);
+    transform: translate3d(var(--tw-exit-translate-x, 0), var(--tw-exit-translate-y, 0), 0)
+      scale3d(var(--tw-exit-scale, 1), var(--tw-exit-scale, 1), var(--tw-exit-scale, 1))
+      rotate(var(--tw-exit-rotate, 0));
+  }
+}

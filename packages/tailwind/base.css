@@ -1,0 +1,66 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/*
+ * Base styles shared by the products. Import it AFTER preset.css.
+ * Only references to `--g-*` variables and to the preset's text sizes: no colour value here.
+ */
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--g-border);
+  }
+
+  html {
+    font-family: var(--g-font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--g-background);
+    color: var(--g-foreground);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+
+  /* Titles take the theme's title font and weight; a utility class (`font-light`) still wins. */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--g-font-title);
+    font-weight: var(--g-font-title-weight);
+  }
+
+  /* The selection is "alive": it takes the accent. */
+  ::selection {
+    background-color: color-mix(in oklch, var(--g-primary) 32%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--g-ring);
+    outline-offset: 2px;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--g-surface-3) transparent;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--g-subtle-foreground);
+  }
+
+  /* prefers-reduced-motion: animations and transitions stop. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

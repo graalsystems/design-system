@@ -1,0 +1,121 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/*
+ * Compatibility layer for code written against the former `--color-*` tokens of the console and the
+ * website: the same custom property names, now resolved from the graal roles.
+ *
+ * Import it AFTER preset.css:
+ *
+ *   @import "tailwindcss";
+ *   @import "@graal/tailwind/preset.css";
+ *   @import "@graal/tailwind/compat/lacydon.css";
+ *
+ * - Every former `--color-*` name, `signal*` included, is redeclared as `var(--g-<role>)` on
+ *   `:root, [data-mode], [data-theme]`. It is redeclared on every element that carries a mode or a
+ *   theme, so `var(--color-signal)` in a stylesheet re-resolves inside a nested island.
+ * - `signal*` becomes the `bg-signal`, `text-signal-text`, ... utilities; every other former name is
+ *   already a preset utility.
+ * - Fonts, text sizes, radii and motion keep their former names: the preset declares them and
+ *   Tailwind emits a variable on `:root` as soon as a stylesheet reads it with `var()`.
+ *
+ * The lines between the `gen:` markers are generated from packages/tokens/src/roles.json
+ * (`node scripts/gen-css.mjs`, `legacy.lacydon`); test/drift.test.ts fails if they are stale.
+ */
+@theme inline {
+  /* gen:lacydon-theme:begin */
+  --color-signal: var(--g-primary);
+  --color-signal-foreground: var(--g-primary-foreground);
+  --color-signal-subtle: var(--g-primary-subtle);
+  --color-signal-text: var(--g-primary-text);
+  /* gen:lacydon-theme:end */
+}
+
+@layer base {
+  :root,
+  [data-mode],
+  [data-theme] {
+    /* gen:lacydon-vars:begin */
+    --color-accent: var(--g-surface-3);
+    --color-accent-foreground: var(--g-foreground);
+    --color-agent: var(--g-agent);
+    --color-agent-foreground: var(--g-agent-foreground);
+    --color-agent-subtle: var(--g-agent-subtle);
+    --color-agent-text: var(--g-agent-text);
+    --color-ansi-black: var(--g-ansi-black);
+    --color-ansi-blue: var(--g-ansi-blue);
+    --color-ansi-bright-black: var(--g-ansi-bright-black);
+    --color-ansi-bright-blue: var(--g-ansi-bright-blue);
+    --color-ansi-bright-cyan: var(--g-ansi-bright-cyan);
+    --color-ansi-bright-green: var(--g-ansi-bright-green);
+    --color-ansi-bright-magenta: var(--g-ansi-bright-magenta);
+    --color-ansi-bright-red: var(--g-ansi-bright-red);
+    --color-ansi-bright-white: var(--g-ansi-bright-white);
+    --color-ansi-bright-yellow: var(--g-ansi-bright-yellow);
+    --color-ansi-cyan: var(--g-ansi-cyan);
+    --color-ansi-green: var(--g-ansi-green);
+    --color-ansi-magenta: var(--g-ansi-magenta);
+    --color-ansi-red: var(--g-ansi-red);
+    --color-ansi-white: var(--g-ansi-white);
+    --color-ansi-yellow: var(--g-ansi-yellow);
+    --color-background: var(--g-background);
+    --color-border: var(--g-border);
+    --color-card: var(--g-surface-1);
+    --color-card-foreground: var(--g-foreground);
+    --color-chart-1: var(--g-chart-1);
+    --color-chart-2: var(--g-chart-2);
+    --color-chart-3: var(--g-chart-3);
+    --color-chart-4: var(--g-chart-4);
+    --color-chart-5: var(--g-chart-5);
+    --color-danger: var(--g-danger);
+    --color-danger-foreground: var(--g-danger-foreground);
+    --color-danger-subtle: var(--g-danger-subtle);
+    --color-danger-text: var(--g-danger-text);
+    --color-destructive: var(--g-danger);
+    --color-destructive-foreground: var(--g-danger-foreground);
+    --color-foreground: var(--g-foreground);
+    --color-highlight: var(--g-highlight);
+    --color-info: var(--g-info);
+    --color-info-subtle: var(--g-info-subtle);
+    --color-info-text: var(--g-info-text);
+    --color-input: var(--g-input);
+    --color-muted: var(--g-surface-2);
+    --color-muted-foreground: var(--g-muted-foreground);
+    --color-overlay: var(--g-overlay);
+    --color-popover: var(--g-popover);
+    --color-popover-foreground: var(--g-foreground);
+    --color-primary: var(--g-primary);
+    --color-primary-foreground: var(--g-primary-foreground);
+    --color-primary-subtle: var(--g-primary-subtle);
+    --color-primary-text: var(--g-primary-text);
+    --color-ring: var(--g-ring);
+    --color-scheduled: var(--g-scheduled);
+    --color-scheduled-subtle: var(--g-scheduled-subtle);
+    --color-scheduled-text: var(--g-scheduled-text);
+    --color-secondary: var(--g-surface-2);
+    --color-secondary-foreground: var(--g-foreground);
+    --color-shadow: var(--g-shadow);
+    --color-shadow-soft: var(--g-shadow-soft);
+    --color-sidebar: var(--g-sidebar);
+    --color-sidebar-accent: var(--g-surface-3);
+    --color-sidebar-accent-foreground: var(--g-foreground);
+    --color-sidebar-border: var(--g-border);
+    --color-sidebar-foreground: var(--g-muted-foreground);
+    --color-sidebar-primary: var(--g-primary);
+    --color-sidebar-primary-foreground: var(--g-primary-foreground);
+    --color-sidebar-ring: var(--g-ring);
+    --color-signal: var(--g-primary);
+    --color-signal-foreground: var(--g-primary-foreground);
+    --color-signal-subtle: var(--g-primary-subtle);
+    --color-signal-text: var(--g-primary-text);
+    --color-subtle-foreground: var(--g-subtle-foreground);
+    --color-success: var(--g-success);
+    --color-success-subtle: var(--g-success-subtle);
+    --color-success-text: var(--g-success-text);
+    --color-surface-1: var(--g-surface-1);
+    --color-surface-2: var(--g-surface-2);
+    --color-surface-3: var(--g-surface-3);
+    --color-warning: var(--g-warning);
+    --color-warning-subtle: var(--g-warning-subtle);
+    --color-warning-text: var(--g-warning-text);
+    /* gen:lacydon-vars:end */
+  }
+}
