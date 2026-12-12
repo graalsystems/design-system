@@ -39,5 +39,7 @@ const Toaster = ({ theme = 'system', ...props }: ToasterProps) => {
 };
 
 export { Toaster };
+// The props type, so that a product wraps the Toaster without depending on `sonner` itself.
+export type { ToasterProps };
 // Re-exported so that an application triggers toasts without depending on `sonner` itself.
 export { toast } from 'sonner';
