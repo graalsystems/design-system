@@ -23,6 +23,10 @@ const font = (family: string, src = '/f.woff2') => ({
   fonts: { title: { family, weight: 600, faces: [{ src, weight: 600, style: 'normal' }] } },
 });
 
+// A theme states its whole palette (the defaults where it overrides nothing), so "dropped" reads: the output
+// is exactly the one of a theme that sets nothing.
+const nothing = (opts: Parameters<typeof toCss>[1] = {}): string => toCss(themed({}), opts);
+
 describe('toCss drops what the schema would refuse', () => {
   it.each([
     ['a family that closes the rule', font('"};body{background:red}/*')],
@@ -61,9 +65,9 @@ describe('toCss drops what the schema would refuse', () => {
     ],
   ])('%s: the whole font is dropped', (_label, extra) => {
     const css = toCss(themed(extra));
+    expect(css).toBe(nothing());
     expect(css).not.toContain('body');
     expect(css).not.toContain('@font-face');
-    expect(css).not.toContain('--g-font-title');
     expect(toCssVariables(themed(extra), 'scales')).toEqual({});
   });
 
@@ -82,8 +86,7 @@ describe('toCss drops what the schema would refuse', () => {
     ['an object', { a: 1 }],
   ])('a colour that is %s is dropped', (_label, value) => {
     const css = toCss(withTokens({ primary: value }, { primary: value }));
-    expect(css).not.toContain('--g-primary');
-    expect(css).not.toContain('body');
+    expect(css).toBe(nothing());
     expect(toCssVariables(withTokens({ primary: value }), 'dark')).toEqual({});
   });
 
@@ -117,7 +120,8 @@ describe('toCss drops what the schema would refuse', () => {
     );
     expect(css).toContain('--g-primary:#2563eb');
     expect(css).toContain('--g-radius-control:3px');
-    expect(css).not.toContain('--g-radius-surface');
+    expect(css).toContain('--g-radius-surface:8px');
+    expect(css).not.toContain('--g-radius-surface:99');
     expect(css).not.toContain('var(--x)');
     expect(css).not.toContain('body');
   });
@@ -129,7 +133,7 @@ describe('toCss drops what the schema would refuse', () => {
       tokens: { dark: { primary: '#2563eb;}body{' }, light: { 'cat-1': 'oklch(0.5 0.1 100)}' } },
     });
     const css = toCss(hostile, { minify: true });
-    expect(css).toBe('');
+    expect(css).toBe(nothing({ minify: true }));
   });
 
   it('applyServedThemeCss writes only what toCss returns, and ignores a hostile favicon', () => {
@@ -137,7 +141,7 @@ describe('toCss drops what the schema would refuse', () => {
     applyServedThemeCss(themed({ ...font('"};body{'), favicon: '/x" onerror="y' }), {
       document: doc.document,
     });
-    expect(doc.style()?.textContent).not.toContain('--g-');
+    expect(doc.style()?.textContent).toBe(nothing({ selector: ':root:root' }));
     expect(doc.style()?.textContent).not.toContain('body');
     expect(doc.icon()).toBeUndefined();
   });

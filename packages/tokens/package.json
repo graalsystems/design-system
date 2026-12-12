@@ -22,6 +22,7 @@
     "./roles.json": "./dist/roles.json",
     "./defaults.json": "./dist/defaults.json",
     "./derivations.json": "./dist/derivations.json",
+    "./css-values.json": "./dist/css-values.json",
     "./color": {
       "types": "./dist/color/index.d.ts",
       "default": "./dist/color/index.js"

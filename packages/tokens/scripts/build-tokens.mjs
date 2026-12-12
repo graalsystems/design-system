@@ -66,8 +66,9 @@ const sources = {
 writeFileSync(dist('tokens.css'), generate.buildTokensCss(sources, version));
 writeJson(dist('defaults.json'), generate.buildDefaults(sources));
 writeJson(dist('derivations.json'), generate.buildDerivations(roles));
+writeJson(dist('css-values.json'), generate.buildCssValues(sources));
 copyFileSync(src('roles.json'), dist('roles.json'));
 
 process.stdout.write(
-  `build-tokens: ${roles.roles.length} roles, dist/{tokens.css,defaults.json,derivations.json,roles.json,index.js} written\n`,
+  `build-tokens: ${roles.roles.length} roles, dist/{tokens.css,defaults.json,derivations.json,css-values.json,roles.json,index.js} written\n`,
 );

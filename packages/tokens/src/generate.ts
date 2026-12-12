@@ -124,6 +124,31 @@ export function buildDefaults(sources: TokenSources): {
   return out;
 }
 
+/**
+ * `css-values.json`: the value `tokens.css` declares for every role in each mode, as written there (an
+ * `oklch(...)` literal, a `var()` or a `color-mix(...)`). `@graal/theme` repeats these values in the block of
+ * every theme, so that a theme nested in another one starts again from the defaults.
+ */
+export function buildCssValues(sources: TokenSources): {
+  schema_version: 1;
+  dark: Record<string, string>;
+  light: Record<string, string>;
+} {
+  const out = {
+    schema_version: 1 as const,
+    dark: {} as Record<string, string>,
+    light: {} as Record<string, string>,
+  };
+  for (const mode of MODES) {
+    const literals = literalsFor(sources.roles, sources[mode], mode);
+    for (const role of sources.roles.roles) {
+      const formula = role.derivation?.[mode];
+      out[mode][role.name] = formula ? formulaToCss(formula) : (literals[role.name] as string);
+    }
+  }
+  return out;
+}
+
 /** `derivations.json`: the formulas of roles.json per mode, nothing else. */
 export function buildDerivations(roles: RolesFile): {
   schema_version: 1;

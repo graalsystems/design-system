@@ -98,6 +98,43 @@ describe('dist/ (run `pnpm -C packages/themes build` first)', () => {
     );
   });
 
+  // graal-night changes no colour: every declaration of its blocks is the one tokens.css makes, character for
+  // character, so a page whose root is graal-night computes what it computed before the blocks existed.
+  it.skipIf(!built)(
+    'graal-night.css repeats the tokens of tokens.css, and sets nothing else but the radii',
+    () => {
+      const tokens = readText(require.resolve('@graal/tokens/tokens.css'));
+      const declarationsIn = (css: string, opener: string): Map<string, string> => {
+        const start = css.indexOf(opener);
+        const body = css.slice(css.indexOf('{', start) + 1, css.indexOf('}', start));
+        return new Map(
+          body
+            .split(/;(?=\s*--g-)/)
+            .map((part) => part.trim().replace(/;$/, ''))
+            .filter((part) => part.startsWith('--g-'))
+            .map((part) => [part.slice(0, part.indexOf(':')), part.slice(part.indexOf(':') + 1).trim()]),
+        );
+      };
+      const css = readText(dist('graal-night.css'));
+      const blocks: [string, string][] = [
+        ['[data-theme="graal-night"]:not([data-mode="light"])', ':root,\n[data-mode="dark"] {'],
+        ['[data-theme="graal-night"][data-mode="light"]', '[data-mode="light"] {'],
+      ];
+      for (const [ours, theirs] of blocks) {
+        const base = declarationsIn(tokens, theirs);
+        const night = declarationsIn(css, ours);
+        expect(night.size).toBeGreaterThan(100);
+        for (const [name, value] of night) expect(base.get(name), `${ours} ${name}`).toBe(value);
+      }
+      const scales = declarationsIn(css, '[data-theme="graal-night"]{');
+      const base = declarationsIn(tokens, ':root {');
+      for (const [name, value] of scales) {
+        if (name === '--g-radius-control' || name === '--g-radius-surface') expect(value).toBe('0px');
+        else expect(base.get(name), name).toBe(value);
+      }
+    },
+  );
+
   it.skipIf(!built)('the resolved JSON files are the resolved themes', () => {
     for (const id of ['graal', 'graal-night']) {
       expect(readJson(dist(`${id}.json`))).toEqual({
@@ -119,6 +156,9 @@ describe('dist/ (run `pnpm -C packages/themes build` first)', () => {
     const folder = readJson<SourceTheme>(dist('example/folder/theme.json'));
     expect(folder.id).toBe('acme');
     expect(folder.extends).toBeUndefined();
+    // Next to the source form: the resolved theme and the stylesheet a mounted folder is read with.
+    expect(readJson(dist('example/folder/theme.resolved.json'))).toEqual(readJson(dist('example.json')));
+    expect(readText(dist('example/folder/theme.css'))).toContain('[data-theme="acme"]');
     // The font is the customer's own: never shipped, never an empty stand-in.
     expect(existsSync(dist('example/inter-display-600.woff2'))).toBe(false);
     expect(existsSync(dist('example/folder/inter-display-600.woff2'))).toBe(false);

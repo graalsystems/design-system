@@ -52,7 +52,8 @@ describe('applyServedThemeCss', () => {
       tokens: { dark: {}, light: {} },
     } as ResolvedTheme;
     applyServedThemeCss(plain, { document: dom.document });
-    expect(dom.style()?.textContent).not.toContain('--g-');
+    expect(dom.style()?.textContent).toBe(toCss(plain, { selector: ':root:root' }));
+    expect(dom.style()?.textContent).not.toContain('@font-face');
     expect(dom.icon()).toBeUndefined();
     expect(dom.root.getAttribute('data-default-mode')).toBe('dark');
   });

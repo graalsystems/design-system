@@ -4,6 +4,7 @@
  * names and the regular expressions of the schemas (read FROM the schemas, so that they cannot drift).
  */
 import type { Formula, RoleShape } from '@graal/tokens/derive';
+import cssValuesJson from '@graal/tokens/css-values.json' with { type: 'json' };
 import defaultsJson from '@graal/tokens/defaults.json' with { type: 'json' };
 import derivationsJson from '@graal/tokens/derivations.json' with { type: 'json' };
 import rolesJson from '@graal/tokens/roles.json' with { type: 'json' };
@@ -21,6 +22,7 @@ export interface RoleEntry {
 
 interface RolesFile {
   roles: RoleEntry[];
+  scales: { css: string; default: string; overridable: boolean }[];
   legacy: { lacydon: Record<string, string>; tranibor: Record<string, string> };
 }
 
@@ -34,6 +36,22 @@ export const ROLE_NAMES: readonly string[] = roles.roles.map((role) => role.name
 export const ROLE_ORDER: ReadonlyMap<string, number> = new Map(ROLE_NAMES.map((name, i) => [name, i]));
 export const OVERRIDABLE: ReadonlySet<string> = new Set(
   roles.roles.filter((role) => role.overridable).map((role) => role.name),
+);
+
+/** What `tokens.css` declares for every role of a mode, as written there (see `buildCssValues` of @graal/tokens). */
+export const CSS_VALUES = cssValuesJson as unknown as Readonly<
+  Record<Mode, Readonly<Record<string, string>>>
+>;
+
+/** The roles a theme block states again so that a nested theme starts from the defaults: the ones a theme can
+ * override and the derived ones (a role that is neither never changes). */
+export const RESET_ROLES: readonly string[] = roles.roles
+  .filter((role) => role.overridable || MODE_LIST.some((mode) => derivations[mode][role.name] !== undefined))
+  .map((role) => role.name);
+
+/** The defaults of the scales a theme can set, by CSS name (`--g-radius-control`). */
+export const SCALE_DEFAULTS: Readonly<Record<string, string>> = Object.fromEntries(
+  roles.scales.filter((scale) => scale.overridable).map((scale) => [scale.css, scale.default]),
 );
 
 /** The formulas of one mode (`derivations.json`). */

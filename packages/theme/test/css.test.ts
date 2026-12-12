@@ -38,8 +38,8 @@ describe('toCss: the shape of section 10', () => {
     );
     expect(lines.slice(1).map((line) => line.split('{')[0])).toEqual([
       '@font-face',
-      '[data-theme="acme"]:not([data-mode="light"]),[data-theme="acme"] [data-mode="dark"]',
-      '[data-theme="acme"][data-mode="light"],[data-theme="acme"] [data-mode="light"]',
+      '[data-theme="acme"]:not([data-mode="light"]),[data-theme="acme"] [data-mode="dark"]:not([data-theme])',
+      '[data-theme="acme"][data-mode="light"],[data-theme="acme"] [data-mode="light"]:not([data-theme]),[data-mode="light"] [data-theme="acme"]:not([data-mode])',
       '[data-theme="acme"]',
     ]);
   });
@@ -49,10 +49,14 @@ describe('toCss: the shape of section 10', () => {
       selector: ':root:root',
     });
     expect(css).toContain(
-      ':root:root:not([data-mode="light"]),:root:root [data-mode="dark"]{--g-primary:#2563eb;',
+      ':root:root:not([data-mode="light"]),:root:root [data-mode="dark"]:not([data-theme]){--g-background:',
     );
-    expect(css).not.toContain(':root:root[data-mode="light"]');
-    expect(css.split('\n').filter((line) => line.startsWith(':root:root'))).toHaveLength(1);
+    expect(css).toContain('--g-primary:#2563eb;');
+    // The override is in the dark block only: the light block carries the default primary.
+    const [dark, light] = css.split('\n').filter((line) => line.includes('--g-primary:'));
+    expect(dark).toContain('--g-primary:#2563eb;');
+    expect(light).toContain('--g-primary:oklch(0.51 0.2 281);');
+    expect(light).not.toContain('#2563eb');
   });
 
   it('re-emits every derived role that depends on an overridden role, in roles.json order, and nothing else', () => {
@@ -138,9 +142,14 @@ describe('toCss: the shape of section 10', () => {
     expect(css).toContain('--g-font-title:');
   });
 
-  it('a theme with nothing to emit gives an empty string when minified, the header otherwise', () => {
-    expect(toCss(bare(), { minify: true })).toBe('');
-    expect(toCss(bare())).toBe(`/* @graal/theme ${VERSION} — theme "case" — generated, do not edit */\n`);
+  it('a theme that overrides nothing still states its palette and scales (the defaults of tokens.css)', () => {
+    const css = toCss(bare(), { minify: true });
+    expect(css).toContain('--g-primary:oklch(0.56 0.19 281);');
+    expect(css).toContain('--g-primary:oklch(0.51 0.2 281);');
+    expect(css).toContain('[data-theme="case"]{--g-radius-control:6px;--g-radius-surface:8px;');
+    expect(
+      toCss(bare()).startsWith(`/* @graal/theme ${VERSION} — theme "case" — generated, do not edit */\n`),
+    ).toBe(true);
   });
 
   it('throws a RangeError for a default selector built from an invalid id, and for unsafe options', () => {
@@ -149,7 +158,9 @@ describe('toCss: the shape of section 10', () => {
     expect(() => toCss(bare(), { selector: 'a{}b' })).toThrow(RangeError);
     expect(() => toCss(bare(), { selector: ':root;x' })).toThrow(RangeError);
     expect(() => toCss(bare(), { assetBase: '/x");}' })).toThrow(RangeError);
-    expect(toCss(bare({ id: 'A b' }), { selector: ':root', minify: true })).toBe('');
+    expect(toCss(bare({ id: 'A b' }), { selector: ':root', minify: true })).toContain(
+      ':root:not([data-mode="light"])',
+    );
   });
 
   it('does not let the header comment be closed', () => {
@@ -162,5 +173,71 @@ describe('toCss: the shape of section 10', () => {
     const copy = clone(acme);
     toCss(acme);
     expect(acme).toEqual(copy);
+  });
+});
+
+// A theme nested in another one (a `graal` island inside an `acme` page, or the other way round) must
+// start again from its own values: every theme states the whole palette, so the nearest `data-theme`
+// wins whatever the outer theme overrode. The browser proof is in apps/docs/e2e/nested-themes.spec.ts.
+describe('toCss: nested themes', () => {
+  const graal = resolved({ schema_version: 1, id: 'graal', extends: null } as never);
+  const declared = (css: string, selectorStart: string): Map<string, string> => {
+    const line = css.split('\n').find((candidate) => candidate.startsWith(selectorStart));
+    const body = line?.slice(line.indexOf('{') + 1, -1) ?? '';
+    const found = new Map<string, string>();
+    for (const part of body.split(/;(?=--g-)/)) {
+      const at = part.indexOf(':');
+      found.set(part.slice(0, at), part.slice(at + 1));
+    }
+    return found;
+  };
+  const DARK = '[data-theme="graal"]:not([data-mode="light"])';
+  const LIGHT = '[data-theme="graal"][data-mode="light"]';
+
+  it('a theme that overrides nothing declares every role of acme, with the values of tokens.css', () => {
+    const base = declared(toCss(graal), DARK);
+    const outer = declared(toCss(acme).replaceAll('acme', 'graal'), DARK);
+    expect([...base.keys()]).toEqual([...outer.keys()]);
+    expect(base.get('--g-primary')).toBe('oklch(0.56 0.19 281)');
+    expect(base.get('--g-primary-subtle')).toBe(
+      'color-mix(in oklab,var(--g-primary) 20%,var(--g-background))',
+    );
+    expect(outer.get('--g-primary')).not.toBe(base.get('--g-primary'));
+    expect(declared(toCss(graal), LIGHT).get('--g-primary')).toBe('oklch(0.51 0.2 281)');
+  });
+
+  it('every overridable role is reset, in both modes, so nothing of an outer theme can leak', () => {
+    for (const selector of [DARK, LIGHT]) {
+      const names = [...declared(toCss(graal), selector).keys()];
+      for (const role of ['background', 'primary', 'primary-text', 'cat-8-line', 'chart-5', 'scroll-hint']) {
+        expect(names, `${selector} ${role}`).toContain(`--g-${role}`);
+      }
+      expect(names).toHaveLength(102);
+    }
+  });
+
+  it('the scales are reset too: radii and fonts of an outer theme do not leak into a graal island', () => {
+    const scales = declared(toCss(graal), '[data-theme="graal"]{');
+    expect(Object.fromEntries(scales)).toEqual({
+      '--g-radius-control': '6px',
+      '--g-radius-surface': '8px',
+      '--g-radius-pill': '9999px',
+      '--g-font-sans': '"Geist Variable", ui-sans-serif, system-ui, sans-serif',
+      '--g-font-title': 'var(--g-font-sans)',
+      '--g-font-title-weight': '600',
+    });
+    const outer = declared(toCss(acme), '[data-theme="acme"]{');
+    expect(outer.get('--g-radius-control')).toBe('2px');
+    expect(outer.get('--g-font-title-weight')).toBe('600');
+  });
+
+  it('a descendant rule skips an element that carries its own data-theme, so equal specificity never decides', () => {
+    const lines = toCss(graal).split('\n');
+    const dark = lines.find((line) => line.startsWith(DARK)) ?? '';
+    const light = lines.find((line) => line.startsWith(LIGHT)) ?? '';
+    expect(dark.split('{')[0]).toBe(`${DARK},[data-theme="graal"] [data-mode="dark"]:not([data-theme])`);
+    expect(light.split('{')[0]).toBe(
+      `${LIGHT},[data-theme="graal"] [data-mode="light"]:not([data-theme]),[data-mode="light"] [data-theme="graal"]:not([data-mode])`,
+    );
   });
 });

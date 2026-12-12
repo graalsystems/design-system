@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { duration, easeOut, panelSpring, popSpring } from '../src/motion.js';
 import { parseColor } from '../src/color/index.js';
 import {
+  buildCssValues,
   buildDefaults,
   buildDerivations,
   buildRolesList,
@@ -157,6 +158,20 @@ describe('token files', () => {
   });
 });
 
+describe('css-values.json', () => {
+  it('holds, per mode and for every role, the value tokens.css declares', () => {
+    const values = buildCssValues(sources);
+    for (const mode of MODES) {
+      expect(Object.keys(values[mode])).toEqual(roles.roles.map((role) => role.name));
+      const block = css.split(mode === 'dark' ? ':root,\n[data-mode="dark"] {' : '[data-mode="light"] {')[1];
+      const body = (block as string).slice(0, (block as string).indexOf('\n}'));
+      for (const [name, value] of Object.entries(values[mode])) {
+        expect(body, `${mode} ${name}`).toContain(`\n  --g-${name}: ${value};`);
+      }
+    }
+  });
+});
+
 describe('the package entry', () => {
   it('exports the role lists, in sync with roles.json (run the build to refresh src/roles-list.ts)', () => {
     expect(readFileSync(new URL('../src/roles-list.ts', import.meta.url), 'utf8')).toBe(
@@ -190,6 +205,7 @@ describe.skipIf(!existsSync(new URL('../dist/tokens.css', import.meta.url)))('di
     expect(dist('tokens.css')).toBe(buildTokensCss(sources, version));
     expect(JSON.parse(dist('defaults.json'))).toEqual(buildDefaults(sources));
     expect(JSON.parse(dist('derivations.json'))).toEqual(buildDerivations(roles));
+    expect(JSON.parse(dist('css-values.json'))).toEqual(buildCssValues(sources));
     expect(dist('roles.json')).toBe(readFileSync(new URL('../src/roles.json', import.meta.url), 'utf8'));
   });
 
