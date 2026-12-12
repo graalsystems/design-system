@@ -1,3 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
-// Placeholder: DS-1 replaces this with the implementations (see api.ts for the frozen signatures).
-export * from './api.js';
+// Public colour API (`@graal/tokens/color`). Re-exports the implementation modules, not the frozen
+// `api.ts`, which only holds the signatures (see docs/contract.md section 4).
+export type { Oklch, Rgb, Vision } from './api.js';
+export { isInSrgbGamut, mixOklab, oklchToSrgb, parseColor, toHex } from './oklab.js';
+export { contrastRatio, relativeLuminance } from './contrast.js';
+export { deltaE, pairDistances, simulateCvd, VISIONS, type PairDistance } from './cvd.js';
