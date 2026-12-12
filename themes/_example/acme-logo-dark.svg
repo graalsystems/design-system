@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 40" width="160" height="40" role="img" aria-label="Acme Data">
+  <!-- SPDX-License-Identifier: Apache-2.0 -->
+  <!-- Placeholder logo of the fictitious customer "acme", variant for dark surfaces: outline mark. -->
+  <path d="M5 35 L20 5 L35 35 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="14" y="24" width="12" height="4" fill="currentColor"/>
+  <text x="46" y="27" font-family="sans-serif" font-size="20" font-weight="600" fill="currentColor">Acme Data</text>
+</svg>

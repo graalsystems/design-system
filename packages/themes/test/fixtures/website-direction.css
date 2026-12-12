@@ -1,0 +1,10 @@
+/*
+ * Fixture: the three derived colours of the website's copy of the direction (comments removed), taken on
+ * 2026-12-12 and not edited. It tints with `agent` at 30% and 62%. matrix.test.ts checks that the tuning
+ * variables of themes/graal-night/direction.css reproduce them.
+ */
+@theme inline {
+  --color-line: color-mix(in oklch, var(--color-agent) 30%, var(--color-border));
+  --color-line-strong: color-mix(in oklch, var(--color-agent) 62%, var(--color-border));
+  --color-panel: color-mix(in oklch, var(--color-agent) 4%, var(--color-surface-1));
+}
