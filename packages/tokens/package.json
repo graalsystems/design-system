@@ -26,6 +26,10 @@
       "types": "./dist/color/index.d.ts",
       "default": "./dist/color/index.js"
     },
+    "./derive": {
+      "types": "./dist/derive.d.ts",
+      "default": "./dist/derive.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [
