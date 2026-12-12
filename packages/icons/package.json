@@ -1,6 +1,7 @@
 {
   "name": "@graal/icons",
   "version": "0.1.0",
+  "private": true,
   "description": "Technology icons for graal products (P2, off the critical path).",
   "license": "Apache-2.0",
   "type": "module",
@@ -8,9 +9,6 @@
     "type": "git",
     "url": "git+https://github.com/graalsystems/design-system.git",
     "directory": "packages/icons"
-  },
-  "publishConfig": {
-    "access": "public"
   },
   "sideEffects": false,
   "exports": {
