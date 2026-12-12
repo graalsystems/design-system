@@ -35,7 +35,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run --passWithNoTests",
-    "build": "tsc -p tsconfig.build.json"
+    "build": "node scripts/build-tokens.mjs"
   },
   "devDependencies": {
     "@types/node": "24.13.6",
