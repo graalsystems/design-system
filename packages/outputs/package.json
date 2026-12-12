@@ -16,6 +16,10 @@
     "*.css"
   ],
   "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
     "./standalone.css": "./dist/standalone.css",
     "./standalone-auto.css": "./dist/standalone-auto.css",
     "./keycloak/template/*": "./dist/keycloak/template/*",
@@ -31,7 +35,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run --passWithNoTests",
-    "build": "tsc -p tsconfig.build.json"
+    "build": "tsc -p tsconfig.build.json && node scripts/build-assets.mjs"
   },
   "dependencies": {
     "@graal/brand": "workspace:*",
