@@ -2,11 +2,12 @@
 
 This page is the self-contained reference of the interface that every package of the design system
 implements. It is **frozen**: do not edit it, nor the files listed in section 1. If something here looks
-wrong, stop and report it (a `contract-change` pull request is the only way to change it).
+wrong, stop and report it (a `contract-change` pull request is the only way to change it). Amended on
+2026-12-13, still version 1: see section 15.
 
 Contents: 1 Frozen files, 2 CSS conventions, 3 Roles, 4 Colour API, 5 Derivation formulas, 6 Theme
 schemas, 7 `resolve`, 8 Violations, 9 Budget, 10 `toCss`, 11 CLI, 12 Generated data files, 13 Python
-parity, 14 Choices made where the plan was silent.
+parity, 14 Choices made where the plan was silent, 15 Amendments.
 
 ## 1. What is frozen
 
@@ -303,9 +304,13 @@ organisation]`. Steps:
    not `""`, and for objects at least one key.
 4. **Normalise**: legacy names (section 3), via `normaliseLegacy` applied **to each layer before the
    merge** (so a legacy layer under a graal-named layer merges correctly), then colours lower-cased.
-   `normaliseLegacy` with `from: 'auto'`: a layer without `schema_version` is read with the tranibor
-   vocabulary; a layer with `schema_version: 1` is not renamed. Warnings `legacy.renamed` and
-   `legacy.conflict`.
+   `normaliseLegacy` with `from: 'auto'`: a layer with `schema_version` is never renamed. A layer
+   without it is read with the tranibor vocabulary **only if it holds, in either mode, a name that
+   exists only in the tranibor legacy table** (a legacy name that is not also an overridable graal
+   role); a layer that holds nothing but graal role names is left as it is, because `danger` and `info`
+   are both legacy text names and graal solid roles. In a layer that is renamed, a graal role name set
+   explicitly beats a legacy alias of the same role; the other ties keep the order of the role's
+   `legacy` list. Normalising twice changes nothing. Warnings `legacy.renamed` and `legacy.conflict`.
 5. **`id`** = the `id` given on the highest layer that has an explicit `layer.id`, else the `id` of the
    highest enabled layer.
 6. **Result** `{ theme: ResolvedTheme, violations }` with `schema_version: 1` set, `tokens.dark` and
@@ -362,15 +367,16 @@ max`. Violation id `budget.<rule id>`; message `fg on bg is N:1, at least/at mos
 ## 10. `toCss(theme, opts)` output
 
 `opts = { selector?, assetBase?, fonts?, minify?, extends? }`. `<S>` is `opts.selector`, default
-`[data-theme="<id>"]`. Blocks, in this order, each only when non-empty, one rule per line, joined by
-`\n`, with a final `\n`:
+`[data-theme="<id>"]`. Blocks, in this order, one rule per line, joined by `\n`, with a final `\n`. The
+header is omitted with `minify`, the `@font-face` rules exist only for a theme with fonts; the two mode
+blocks and the scale block are **always** written, even for a theme that overrides nothing:
 
 ```css
 /* @graal/theme 0.1.0 — theme "acme" (extends graal) — generated, do not edit */
 @font-face{font-family:"Inter Display";src:url("<assetBase>/inter-display-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
-<S>:not([data-mode="light"]),<S> [data-mode="dark"]{--g-primary:#2563eb;--g-primary-subtle:color-mix(in oklab,var(--g-primary) 20%,var(--g-background));...}
-<S>[data-mode="light"],<S> [data-mode="light"]{--g-primary:#0057ff;...}
-<S>{--g-radius-control:2px;--g-radius-surface:4px;--g-font-title:"Inter Display",var(--g-font-sans);--g-font-title-weight:600}
+<S>:not([data-mode="light"]),<S> [data-mode="dark"]:not([data-theme]){--g-background:oklch(0.16 0.006 264);...;--g-primary:#2563eb;...;--g-primary-subtle:color-mix(in oklab,var(--g-primary) 20%,var(--g-background));...}
+<S>[data-mode="light"],<S> [data-mode="light"]:not([data-theme]),[data-mode="light"] <S>:not([data-mode]){--g-background:oklch(0.99 0.002 264);...;--g-primary:#0057ff;...}
+<S>{--g-radius-control:2px;--g-radius-surface:4px;--g-radius-pill:9999px;--g-font-sans:"Geist Variable", ui-sans-serif, system-ui, sans-serif;--g-font-title:"Inter Display",var(--g-font-sans);--g-font-title-weight:600}
 ```
 
 - Header: version of `@graal/theme`, the theme `id`, `(extends X)` only when `opts.extends` is given.
@@ -378,16 +384,25 @@ max`. Violation id `budget.<rule id>`; message `fg on bg is N:1, at least/at mos
 - `@font-face` rules: title faces first, then sans; `format("woff2")` etc. from the extension;
   `font-display:swap`; the `src` is `<assetBase>/<file name>` when `assetBase` is given (the file name is
   the last segment of `src`), else the `src` itself. Skipped with `fonts: false`.
-- Mode blocks: overridden roles in `roles.json` order, **plus every derived role (overridable or not,
-  e.g. `scroll-hint`) that depends transitively on an overridden role and has a derivation in that mode
-  and is not itself overridden**, written as `var(--g-x)` or `color-mix(in oklab,var(--g-a) P%,var(--g-b))`
-  (operands that are roles become `var(--g-...)`; `#000` and `transparent` are written as is). This
-  keeps nested `data-theme` elements correct. The dark selector is `:not([data-mode="light"])`
-  (specificity (0,2,0)) so a dark override never leaks into light.
-- Scale block `<S>{...}`: `--g-radius-control|surface|pill: Npx`; for `fonts.sans`:
-  `--g-font-sans:"<family>",ui-sans-serif,system-ui,sans-serif`; for `fonts.title`:
-  `--g-font-title:"<family>",var(--g-font-sans)` and `--g-font-title-weight:<weight>`. A font whose
-  family or faces are invalid is dropped entirely.
+- Mode blocks: **every theme states its whole palette.** Each block writes, in `roles.json` order,
+  every role a theme can override and every derived role (overridable or not, e.g. `scroll-hint`): the
+  theme's override when it has one, else the value `tokens.css` declares for that role in that mode,
+  as written there (`@graal/tokens/css-values.json`, section 12): an `oklch(...)` literal, a
+  `var(--g-x)` or a `color-mix(in oklab,var(--g-a) P%,var(--g-b))` (operands that are roles are
+  `var(--g-...)`; `#000` and `transparent` are written as is). A role that is neither overridable nor
+  derived is not written. A theme nested in another one therefore starts again from its own values
+  instead of keeping what the outer theme overrode.
+- Mode selectors. Dark: `<S>:not([data-mode="light"])` (specificity (0,2,0), so a dark value never
+  leaks into light) and `<S> [data-mode="dark"]:not([data-theme])`. Light: `<S>[data-mode="light"]`,
+  `<S> [data-mode="light"]:not([data-theme])` and `[data-mode="light"] <S>:not([data-mode])` (a theme
+  element with no mode of its own inside a light element is light). A descendant rule skips an element
+  that carries its own `data-theme`, so the nearest theme wins whatever the order of the stylesheets.
+- Scale block `<S>{...}`: every scale a theme can set, the theme's value or the default of
+  `roles.json`: `--g-radius-control|surface|pill: Npx`, `--g-font-sans`, `--g-font-title`,
+  `--g-font-title-weight`. For `fonts.sans`: `--g-font-sans:"<family>",ui-sans-serif,system-ui,sans-serif`;
+  for `fonts.title`: `--g-font-title:"<family>",var(--g-font-sans)` and
+  `--g-font-title-weight:<weight>`. A font whose family or faces are invalid is dropped entirely (the
+  default is written).
 - `toCss` **re-applies the schema regexes** (role in the enum, colour regex, family regex, asset path
   regex without `..`, radius ranges) and silently drops what fails: the second wall.
 - With `selector: ':root:root'` the output is the one for a theme served by an API.
@@ -397,12 +412,12 @@ max`. Violation id `budget.<rule id>`; message `fg on bg is N:1, at least/at mos
 
 Implemented with `node:util` `parseArgs`. Exit code 1 on any error violation (or on a usage error).
 
-| Command                                                                      | Effect                                                                                                                                                                                                      |
-| ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `graal-theme validate <theme.json...> [--strict] [--format text\|json]`      | resolves each file (with `extends`, relative paths relative to the file) and validates the result including the budget. `text`: one line per violation `path id message`. `json`: `[{ file, violations }]`. |
-| `graal-theme build <theme.json> --out <dir> [--selector S] [--asset-base B]` | writes `<id>.css` (`toCss`) and `<id>.resolved.json` (assets rewritten to `<asset-base>/<file>` when given, else the bare name made absolute with `/`), and copies the referenced files                     |
-| `graal-theme folder <theme.json> --out <dir>`                                | a normalised deployment folder: `theme.json` (source form, flattened) plus the referenced files; read by tranibor-ee (`TRANIBOR_EE_THEME_DIR`) and the lacydon console (`/theme/`)                          |
-| `graal-theme data --out <dir>`                                               | copies what Python needs: both schemas, `budget.json`, `roles.json`, `defaults.json`, `derivations.json`, `shipped-themes.json`, `conformance/`                                                             |
+| Command                                                                       | Effect                                                                                                                                                                                                                                                                                                                                                                                                         |
+| ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `graal-theme validate <theme.json...> [--strict] [--format text\|json]`       | resolves each file (with `extends`, relative paths relative to the file) and validates the result including the budget. `text`: one line per violation `path id message`. `json`: `[{ file, violations }]`.                                                                                                                                                                                                    |
+| `graal-theme build <theme.json> --out <dir> [--selector S] [--asset-base B]`  | writes `<id>.css` (`toCss`) and `<id>.resolved.json` (assets rewritten to `<asset-base>/<file>` when given, else the bare name made absolute with `/`), and copies the referenced files                                                                                                                                                                                                                        |
+| `graal-theme folder <theme.json> --out <dir> [--selector S] [--asset-base B]` | a normalised deployment folder: `theme.json` (source form, flattened; read by tranibor-ee, `TRANIBOR_EE_THEME_DIR`), `theme.resolved.json` (the resolved theme; assets are `/<file>`, or `<asset-base>/<file>` when given), `theme.css` (`toCss`; assets are `./<file>`, relative to the stylesheet, or `<asset-base>/<file>`) and the referenced files; the lacydon console reads the last two from `/theme/` |
+| `graal-theme data --out <dir>`                                                | copies what Python needs: both schemas, `budget.json`, `roles.json`, `defaults.json`, `derivations.json`, `shipped-themes.json`, `conformance/`                                                                                                                                                                                                                                                                |
 
 ## 12. Generated data files
 
@@ -410,9 +425,14 @@ Implemented with `node:util` `parseArgs`. Exit code 1 on any error violation (or
 - `@graal/tokens/defaults.json`: `{ "schema_version": 1, "dark": { role: "#rrggbb" }, "light": { ... } }`,
   the 101 overridable roles, derived ones evaluated, lower-case hex.
 - `@graal/tokens/derivations.json`: section 5.
+- `@graal/tokens/css-values.json`: `{ "schema_version": 1, "dark": { role: "<css value>" }, "light": { ... } }`,
+  every role, the value `tokens.css` declares for it in that mode, as written there (section 10).
 - `@graal/theme/data/shipped-themes.json`: `{ "graal": SourceTheme, "graal-night": SourceTheme }`.
 - `@graal/theme/data/conformance/cases/*.json` and `verdicts.json`: `{ "<case>": [violation ids...] }`
-  sorted and de-duplicated; at least 30 cases.
+  sorted and de-duplicated; at least 30 cases. `hashes.json`: `{ "<case>": "<sha-256 hex>" | null }`, the
+  hash of the resolved theme of each case as canonical JSON (keys sorted recursively, no whitespace,
+  UTF-8), `null` when the case yields no theme. `themes.json`: the resolved themes themselves, for
+  debugging; no implementation has to read it.
 
 Shipped themes: `graal` (`extends: null`, no override) and `graal-night` (radii 0 plus a
 non-scoped `direction.css`).
@@ -421,8 +441,8 @@ non-scoped `direction.css`).
 
 `tranibor_api.theme` implements the same contract from the copied data (`jsonschema` Draft 2020-12 plus
 the budget plus `theme_color.py`). The conformance verdicts are produced by the JS implementation and
-checked in the Python test suite: same case, same set of violation ids. Anything that is not an `id`
-(messages) is free.
+checked in the Python test suite: same case, same set of violation ids, and the same hash of the
+resolved theme (`hashes.json`). Anything that is not an `id` (messages) is free.
 
 ## 14. Choices made where the plan was silent
 
@@ -447,3 +467,15 @@ checked in the Python test suite: same case, same set of violation ids. Anything
    `resolve`.
 9. **Fonts in the schema**: `family`, `weight` and `faces` are all required (tranibor's model).
    `radius` values are integers.
+
+## 15. Amendments
+
+The contract is still version 1: nothing was published under the former text. Each line is a change of
+this page made with its implementation and its tests.
+
+| Date       | Section            | Change                                                                                                                                                                       | Why                                                                                                                                              |
+| ---------- | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 2026-12-13 | 7 (step 4), api.ts | `normaliseLegacy` `auto`: a theme without `schema_version` is legacy only if it holds a name that exists only in the tranibor table; an explicit graal name beats its alias  | `danger` and `info` are legacy text names and graal solid roles: a theme already in graal names was renamed, and a second pass moved its colours |
+| 2026-12-13 | 10, 12             | `toCss` always writes both mode blocks and the scale block, each with the whole palette; descendant selectors skip `[data-theme]`; a third light selector; `css-values.json` | a `graal` element nested in a customer theme kept the customer's colours                                                                         |
+| 2026-12-13 | 11                 | `graal-theme folder` also writes `theme.resolved.json` and `theme.css`, and takes `--selector` and `--asset-base`                                                            | a consumer that mounts the folder applies the theme without resolving it                                                                         |
+| 2026-12-13 | 12, 13             | `conformance/hashes.json` and `themes.json` are described; parity covers the hash of the resolved theme                                                                      | the Python implementation already checks the hashes                                                                                              |

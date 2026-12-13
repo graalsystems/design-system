@@ -224,10 +224,11 @@ export function validate(theme: unknown, opts?: ValidateOptions): Violation[] {
 export interface NormaliseOptions {
   /**
    * Which legacy vocabulary the token names are in. `auto` (default): the tranibor vocabulary when the
-   * theme has no `schema_version` (that is what a pre-graal tranibor theme looks like), otherwise nothing
-   * is renamed (a `schema_version: 1` theme is already in graal names, and `accent`, `danger`, `info`
-   * mean something else there). `lacydon` is never chosen automatically. `none` disables renaming and
-   * only lower-cases colours.
+   * theme has no `schema_version` and holds a name that exists only in the tranibor legacy table (that
+   * is what a pre-graal tranibor theme looks like), otherwise nothing is renamed: a theme with
+   * `schema_version`, or one that holds only graal role names, is already in graal names, and `accent`,
+   * `danger`, `info` mean something else there. `lacydon` is never chosen automatically. `none` disables
+   * renaming and only lower-cases colours. (Amended 2026-12-13, contract section 15.)
    */
   from?: 'auto' | 'tranibor' | 'lacydon' | 'none';
 }
