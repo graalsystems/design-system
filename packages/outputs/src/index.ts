@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Public entry of @graal/outputs: the generators behind the `graal-outputs` command.
+// Public entry of @graalsystems/outputs: the generators behind the `graal-outputs` command.
 export { buildEmailTheme, buildMjHead, compileMjml, EMAIL_COLOURS, MJ_HEAD_PLACEHOLDER } from './email.js';
 export type { Compiled, EmailTheme } from './email.js';
 export { diffFileMap, writeFileMap } from './files.js';

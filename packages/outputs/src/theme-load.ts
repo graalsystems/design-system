@@ -12,11 +12,11 @@ import {
   type SourceTheme,
   type ThemeFont,
   type Violation,
-} from '@graal/theme';
+} from '@graalsystems/theme';
 
 const require = createRequire(import.meta.url);
 
-/** The shipped theme that carries the "electric night" direction (its `direction.css` in @graal/themes). */
+/** The shipped theme that carries the "electric night" direction (its `direction.css` in @graalsystems/themes). */
 const NIGHT = 'graal-night';
 
 export interface LoadedTheme {
@@ -50,12 +50,12 @@ function readTheme(file: string): SourceTheme {
   }
 }
 
-/** A shipped theme by id: the registry of @graal/theme, then `@graal/themes/<id>.json` when installed. */
+/** A shipped theme by id: the registry of @graalsystems/theme, then `@graalsystems/themes/<id>.json` when installed. */
 function shippedSource(id: string): { source: SourceTheme; dir?: string } | undefined {
   const registered = shippedThemes[id];
   if (registered !== undefined) return { source: registered };
   try {
-    const file = require.resolve(`@graal/themes/${id}.json`);
+    const file = require.resolve(`@graalsystems/themes/${id}.json`);
     return { source: readTheme(file), dir: dirname(file) };
   } catch {
     return undefined;

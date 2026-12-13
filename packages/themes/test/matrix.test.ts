@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: Apache-2.0
 // The matrix of the shipped themes: every theme validates in strict mode in both modes, the files agree
-// with the registry of @graal/theme, and the direction reproduces the console and the website formulas.
+// with the registry of @graalsystems/theme, and the direction reproduces the console and the website formulas.
 import { existsSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import roles from '@graal/tokens/roles.json' with { type: 'json' };
+import roles from '@graalsystems/tokens/roles.json' with { type: 'json' };
 import {
   hasErrors,
   resolve,
@@ -14,7 +14,7 @@ import {
   validate,
   type ResolvedTheme,
   type SourceTheme,
-} from '@graal/theme';
+} from '@graalsystems/theme';
 import { describe, expect, it } from 'vitest';
 import { compileCss, declarationsOf, parseRules } from './css.js';
 
@@ -60,7 +60,7 @@ describe('every theme validates in strict mode', () => {
   });
 });
 
-describe('the files agree with the registry of @graal/theme', () => {
+describe('the files agree with the registry of @graalsystems/theme', () => {
   it('graal and graal-night are the shipped themes the library knows', () => {
     expect(source('graal')).toEqual(shippedThemes['graal']);
     expect(source('graal-night')).toEqual(shippedThemes['graal-night']);
@@ -68,7 +68,7 @@ describe('the files agree with the registry of @graal/theme', () => {
 
   it('and the ones its data files give to Python', () => {
     const data = readJson<Record<string, SourceTheme>>(
-      require.resolve('@graal/theme/data/shipped-themes.json'),
+      require.resolve('@graalsystems/theme/data/shipped-themes.json'),
     );
     expect(Object.keys(data).sort()).toEqual(['graal', 'graal-night']);
     expect(source('graal')).toEqual(data['graal']);
@@ -103,7 +103,7 @@ describe('dist/ (run `pnpm -C packages/themes build` first)', () => {
   it.skipIf(!built)(
     'graal-night.css repeats the tokens of tokens.css, and sets nothing else but the radii',
     () => {
-      const tokens = readText(require.resolve('@graal/tokens/tokens.css'));
+      const tokens = readText(require.resolve('@graalsystems/tokens/tokens.css'));
       const declarationsIn = (css: string, opener: string): Map<string, string> => {
         const start = css.indexOf(opener);
         const body = css.slice(css.indexOf('{', start) + 1, css.indexOf('}', start));
@@ -307,7 +307,7 @@ describe('the compiled direction holds no colour literal', () => {
 describe('radii: the preset multiplies from control and surface, graal-night zeroes them', () => {
   it('no rounded utility reads anything but the two scale variables', async () => {
     const css = await compileCss(
-      '@import "tailwindcss";\n@import "@graal/tailwind/preset.css";\n',
+      '@import "tailwindcss";\n@import "@graalsystems/tailwind/preset.css";\n',
       packageRoot,
       ['rounded-xs', 'rounded-md', 'rounded-lg', 'rounded-xl', 'rounded-3xl'],
     );

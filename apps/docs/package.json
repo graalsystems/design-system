@@ -1,5 +1,5 @@
 {
-  "name": "@graal/docs",
+  "name": "@graalsystems/docs",
   "version": "0.1.0",
   "private": true,
   "license": "Apache-2.0",
@@ -14,13 +14,13 @@
     "e2e": "node scripts/e2e.mjs"
   },
   "dependencies": {
-    "@graal/brand": "workspace:*",
-    "@graal/fonts": "workspace:*",
-    "@graal/react": "workspace:*",
-    "@graal/tailwind": "workspace:*",
-    "@graal/theme": "workspace:*",
-    "@graal/themes": "workspace:*",
-    "@graal/tokens": "workspace:*",
+    "@graalsystems/brand": "workspace:*",
+    "@graalsystems/fonts": "workspace:*",
+    "@graalsystems/react": "workspace:*",
+    "@graalsystems/tailwind": "workspace:*",
+    "@graalsystems/theme": "workspace:*",
+    "@graalsystems/themes": "workspace:*",
+    "@graalsystems/tokens": "workspace:*",
     "lucide-react": "1.48.0",
     "react": "19.3.0",
     "react-dom": "19.3.0"

@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 import { MODES, THEMES, ready, url } from './helpers.js';
 
 /**
- * The effective value computed by `@graal/theme` (the swatches of the Tokens page) must be what the
+ * The effective value computed by `@graalsystems/theme` (the swatches of the Tokens page) must be what the
  * browser paints from the CSS (`tokens.css` + the theme's `toCss()` output): the two pipelines agree.
  */
 for (const theme of THEMES) {

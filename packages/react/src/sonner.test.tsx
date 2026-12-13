@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// `@graal/react/sonner` exports the props type of its Toaster. The assertions on types are checked by
+// `@graalsystems/react/sonner` exports the props type of its Toaster. The assertions on types are checked by
 // `tsc` (`pnpm typecheck`): without the export, this file does not compile.
 import type { ComponentProps } from 'react';
 import { describe, expect, expectTypeOf, it } from 'vitest';

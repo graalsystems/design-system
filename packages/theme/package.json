@@ -1,5 +1,5 @@
 {
-  "name": "@graal/theme",
+  "name": "@graalsystems/theme",
   "version": "0.1.0",
   "description": "graal theme contract: schemas, validate, resolve, toCss, budget and the graal-theme CLI.",
   "license": "Apache-2.0",
@@ -44,7 +44,7 @@
     "build": "tsc -p tsconfig.build.json && node scripts/build-data.mjs"
   },
   "dependencies": {
-    "@graal/tokens": "workspace:*",
+    "@graalsystems/tokens": "workspace:*",
     "ajv": "8.20.0",
     "ajv-formats": "3.0.1"
   },

@@ -34,7 +34,7 @@ describe('toCss: the shape of section 10', () => {
     const lines = toCss(acme, { extends: 'graal' }).split('\n');
     expect(lines.pop()).toBe('');
     expect(lines[0]).toBe(
-      `/* @graal/theme ${VERSION} — theme "acme" (extends graal) — generated, do not edit */`,
+      `/* @graalsystems/theme ${VERSION} — theme "acme" (extends graal) — generated, do not edit */`,
     );
     expect(lines.slice(1).map((line) => line.split('{')[0])).toEqual([
       '@font-face',
@@ -148,7 +148,9 @@ describe('toCss: the shape of section 10', () => {
     expect(css).toContain('--g-primary:oklch(0.51 0.2 281);');
     expect(css).toContain('[data-theme="case"]{--g-radius-control:6px;--g-radius-surface:8px;');
     expect(
-      toCss(bare()).startsWith(`/* @graal/theme ${VERSION} — theme "case" — generated, do not edit */\n`),
+      toCss(bare()).startsWith(
+        `/* @graalsystems/theme ${VERSION} — theme "case" — generated, do not edit */\n`,
+      ),
     ).toBe(true);
   });
 

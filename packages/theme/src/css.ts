@@ -4,7 +4,7 @@
  * value is checked again against the schema regexes and anything that does not match is dropped, so a
  * theme that slipped past validation (or a hand-written one) can never inject CSS.
  */
-import { formulaToCss, type Formula } from '@graal/tokens/derive';
+import { formulaToCss, type Formula } from '@graalsystems/tokens/derive';
 import type { Mode, ResolvedTheme, ToCssOptions, VariableGroup } from './api.js';
 import {
   CSS_VALUES,
@@ -176,6 +176,6 @@ export function toCss(theme: ResolvedTheme, opts: ToCssOptions = {}): string {
   if (opts.minify) return rules.join('');
   const parent =
     opts.extends !== undefined && EXTENDS_LABEL.test(opts.extends) ? ` (extends ${opts.extends})` : '';
-  const header = `/* @graal/theme ${VERSION} — theme "${validId ? id : '?'}"${parent} — generated, do not edit */`;
+  const header = `/* @graalsystems/theme ${VERSION} — theme "${validId ? id : '?'}"${parent} — generated, do not edit */`;
   return `${[header, ...rules].join('\n')}\n`;
 }

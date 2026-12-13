@@ -6,7 +6,7 @@ import {
   toCss,
   type ResolvedTheme,
   type SourceTheme,
-} from '@graal/theme';
+} from '@graalsystems/theme';
 import example from '../../../themes/_example/theme.json';
 
 export const THEME_IDS = ['graal', 'graal-night', 'acme'] as const;
@@ -20,7 +20,7 @@ export const EXAMPLE_SOURCE = example as SourceTheme;
 function source(id: ThemeId): SourceTheme {
   if (id === 'acme') return EXAMPLE_SOURCE;
   const shipped = shippedThemes[id];
-  if (!shipped) throw new Error(`The shipped theme "${id}" is not registered in @graal/theme.`);
+  if (!shipped) throw new Error(`The shipped theme "${id}" is not registered in @graalsystems/theme.`);
   return shipped;
 }
 

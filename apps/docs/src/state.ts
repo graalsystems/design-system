@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import { useSyncExternalStore } from 'react';
-import { applyTheme } from '@graal/theme/dom';
+import { applyTheme } from '@graalsystems/theme/dom';
 import { THEME_IDS, MODES, loadTheme, type Mode, type ThemeId } from './themes.js';
 
 export const PAGES = ['tokens', 'scales', 'components', 'theming'] as const;

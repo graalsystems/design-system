@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Publishes every public @graal/* package to the public npm registry when a version tag is pushed.
+# Publishes every public @graalsystems/* package to the public npm registry when a version tag is pushed.
 # Authentication is npm Trusted Publishing (OIDC): no token secret. Each package must have this
 # workflow (release.yml, environment "npm") declared as its Trusted Publisher on npmjs.com.
 # A prerelease version (one carrying a "-") goes to the dist-tag "next", a stable one to "latest".

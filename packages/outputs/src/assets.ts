@@ -13,7 +13,7 @@ function findPackageRoot(): string {
   for (;;) {
     if (existsSync(join(dir, 'package.json'))) return dir;
     const parent = dirname(dir);
-    if (parent === dir) throw new Error('@graal/outputs: package.json not found');
+    if (parent === dir) throw new Error('@graalsystems/outputs: package.json not found');
     dir = parent;
   }
 }
@@ -26,10 +26,10 @@ export function assetPath(relative: string): string {
     const candidate = join(base, relative);
     if (existsSync(candidate)) return candidate;
   }
-  throw new Error(`@graal/outputs: missing package file ${relative} (run the build first)`);
+  throw new Error(`@graalsystems/outputs: missing package file ${relative} (run the build first)`);
 }
 
-/** Resolves a file of a dependency through its exports map, e.g. `@graal/fonts/files/x.woff2`. */
+/** Resolves a file of a dependency through its exports map, e.g. `@graalsystems/fonts/files/x.woff2`. */
 export const dependencyPath = (specifier: string): string => require.resolve(specifier);
 
 export const readDependency = (specifier: string): Buffer => readFileSync(dependencyPath(specifier));

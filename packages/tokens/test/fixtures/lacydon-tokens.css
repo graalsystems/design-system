@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 /*
- * @graal/tokens — source unique des design tokens (console, site, thème Keycloak).
+ * @graalsystems/tokens — source unique des design tokens (console, site, thème Keycloak).
  *
  * Tailwind 4 « CSS-first » : les blocs @theme génèrent les utilitaires
  * (bg-background, text-muted-foreground, border-border, bg-signal, bg-agent-subtle…).

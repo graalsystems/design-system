@@ -5,8 +5,8 @@ import { MODES, THEMES, reactModules, ready, url, watchErrors } from './helpers.
 
 const MODULES = reactModules();
 
-test('every module of @graal/react has its Components section', async ({ page }) => {
-  expect(MODULES.length, 'the modules of @graal/react').toBeGreaterThanOrEqual(57);
+test('every module of @graalsystems/react has its Components section', async ({ page }) => {
+  expect(MODULES.length, 'the modules of @graalsystems/react').toBeGreaterThanOrEqual(57);
   await page.goto('/?page=components&bare=1');
   await ready(page);
   const sections = await page

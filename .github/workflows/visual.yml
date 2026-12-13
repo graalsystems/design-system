@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 name: visual
 
-# The showcase (apps/docs) rendered in a real browser: every component of @graal/react in every theme
+# The showcase (apps/docs) rendered in a real browser: every component of @graalsystems/react in every theme
 # and mode, with the guards of apps/docs/e2e. Screenshots are attached to the report, not committed.
 on:
   pull_request:

@@ -23,7 +23,7 @@ import {
   SelectValue,
   Switch,
   Textarea,
-} from '@graal/react';
+} from '@graalsystems/react';
 import { useUrlState } from '../state.js';
 import { Block, Demo, Row } from '../ui.js';
 import type { Section } from './types.js';

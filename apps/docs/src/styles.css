@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 @import "tailwindcss";
-@import "@graal/tailwind/preset.css";
-@import "@graal/tailwind/base.css";
-@import "@graal/fonts/fonts.css";
-@import "@graal/react/styles.css";
+@import "@graalsystems/tailwind/preset.css";
+@import "@graalsystems/tailwind/base.css";
+@import "@graalsystems/fonts/fonts.css";
+@import "@graalsystems/react/styles.css";

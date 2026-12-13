@@ -10,7 +10,7 @@ export type Mode = (typeof MODES)[number];
 
 const here = (relative: string): string => fileURLToPath(new URL(relative, import.meta.url));
 
-/** The modules of @graal/react: one Components section each (the file name is the section id). */
+/** The modules of @graalsystems/react: one Components section each (the file name is the section id). */
 export function reactModules(): string[] {
   return readdirSync(here('../../../packages/react/src'))
     .filter((file) => /\.tsx?$/.test(file) && !/\.test\.tsx?$/.test(file) && file !== 'index.ts')

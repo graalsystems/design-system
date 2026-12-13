@@ -1,7 +1,17 @@
 // SPDX-License-Identifier: Apache-2.0
 /* eslint-disable react-refresh/only-export-components -- a section file exports its demos as data. */
 import { ActivityIcon, BotIcon, DatabaseIcon, GitBranchIcon, InboxIcon, ShieldCheckIcon } from 'lucide-react';
-import { AgentBadge, Dot, IconTile, Logo, Sigle, StepNumber, Wordmark, HUES, type Tone } from '@graal/react';
+import {
+  AgentBadge,
+  Dot,
+  IconTile,
+  Logo,
+  Sigle,
+  StepNumber,
+  Wordmark,
+  HUES,
+  type Tone,
+} from '@graalsystems/react';
 import { loadTheme, THEME_IDS } from '../themes.js';
 import { Block, Demo, Row } from '../ui.js';
 import type { Section } from './types.js';

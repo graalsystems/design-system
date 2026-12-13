@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import { useEffect } from 'react';
-import { Container, Logo, Toaster, TooltipProvider, cn } from '@graal/react';
+import { Container, Logo, Toaster, TooltipProvider, cn } from '@graalsystems/react';
 import { ComponentsPage } from './pages/components.js';
 import { ScalesPage } from './pages/scales.js';
 import { ThemingPage } from './pages/theming.js';

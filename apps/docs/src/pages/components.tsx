@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import { Code, Heading, Lead } from '@graal/react';
+import { Code, Heading, Lead } from '@graalsystems/react';
 import { SECTIONS } from '../sections/index.js';
 import { navigate } from '../state.js';
 
@@ -15,7 +15,7 @@ export function ComponentsPage({ section, bare }: { section: string | null; bare
             Components
           </Heading>
           <Lead>
-            One section per module of <Code>@graal/react</Code> ({SECTIONS.length} modules), with its
+            One section per module of <Code>@graalsystems/react</Code> ({SECTIONS.length} modules), with its
             variants, tones, sizes and states.
           </Lead>
           {!bare && (
@@ -45,7 +45,7 @@ export function ComponentsPage({ section, bare }: { section: string | null; bare
                   <Heading as="h3" size="md">
                     {item.title}
                   </Heading>
-                  <Code>@graal/react/{item.id}</Code>
+                  <Code>@graalsystems/react/{item.id}</Code>
                   {!bare && !section && (
                     <a
                       className="text-xs text-muted-foreground hover:text-foreground hover:underline"

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 /**
- * FROZEN INTERFACE (contract v1): the colour-science API of @graal/tokens (`@graal/tokens/color`).
+ * FROZEN INTERFACE (contract v1): the colour-science API of @graalsystems/tokens (`@graalsystems/tokens/color`).
  *
  * Types and signatures only: every body throws. The implementation lives in sibling modules of
  * `src/color/` (contrast, cvd, oklab, ...) and `src/color/index.ts` re-exports THEM, not this file.

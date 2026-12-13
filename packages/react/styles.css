@@ -1,8 +1,8 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 /*
  * Tells Tailwind to scan the compiled components for class names. Import it after the preset:
- *   @import "@graal/tailwind/preset.css";
- *   @import "@graal/react/styles.css";
- * The path is relative to this file, so it resolves inside node_modules/@graal/react.
+ *   @import "@graalsystems/tailwind/preset.css";
+ *   @import "@graalsystems/react/styles.css";
+ * The path is relative to this file, so it resolves inside node_modules/@graalsystems/react.
  */
 @source "./dist";

@@ -11,7 +11,7 @@ import {
   relativeLuminance,
   type Rgb,
   type Vision,
-} from '@graal/tokens/color';
+} from '@graalsystems/tokens/color';
 import type { Budget, BudgetRule, ContrastRule, Mode, ResolvedTheme, Violation } from './api.js';
 import { effectiveHex, hexToRgb, usableOverrides } from './effective.js';
 import { isPlainObject, MODE_LIST } from './model.js';

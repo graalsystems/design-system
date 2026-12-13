@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // The barrel re-exports every module; a product that cares about bundle size imports the per-module
-// subpaths (`@graal/react/button`).
+// subpaths (`@graalsystems/react/button`).
 export * from './agent-badge.js';
 export * from './alert.js';
 export * from './avatar.js';

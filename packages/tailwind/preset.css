@@ -1,14 +1,14 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 /*
- * @graal/tailwind preset: the graal roles as Tailwind 4 utilities.
+ * @graalsystems/tailwind preset: the graal roles as Tailwind 4 utilities.
  *
  * Import it AFTER Tailwind and BEFORE the components' stylesheet:
  *
  *   @import "tailwindcss";
- *   @import "@graal/tailwind/preset.css";
- *   @import "@graal/tailwind/base.css";
+ *   @import "@graalsystems/tailwind/preset.css";
+ *   @import "@graalsystems/tailwind/base.css";
  *
- * - `@graal/tokens/tokens.css` declares the runtime variables (`--g-<role>`, `--g-radius-*`,
+ * - `@graalsystems/tokens/tokens.css` declares the runtime variables (`--g-<role>`, `--g-radius-*`,
  *   `--g-font-*`) on `:root`, `[data-mode="dark"]` and `[data-mode="light"]`.
  * - Every colour, font and radius utility is declared `inline`: it reads `var(--g-*)` on the element
  *   that carries it, so a nested `data-mode` or `data-theme` island recolours its own subtree.
@@ -20,7 +20,7 @@
  * The `--color-<role>` lines are generated from packages/tokens/src/roles.json
  * (`node scripts/gen-css.mjs`); test/drift.test.ts fails if they are stale.
  */
-@import "@graal/tokens/tokens.css";
+@import "@graalsystems/tokens/tokens.css";
 @import "./shadcn.css";
 @import "./animate.css";
 

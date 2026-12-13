@@ -6,8 +6,8 @@
  * Import it AFTER preset.css:
  *
  *   @import "tailwindcss";
- *   @import "@graal/tailwind/preset.css";
- *   @import "@graal/tailwind/compat/lacydon.css";
+ *   @import "@graalsystems/tailwind/preset.css";
+ *   @import "@graalsystems/tailwind/compat/lacydon.css";
  *
  * - Every former `--color-*` name, `signal*` included, is redeclared as `var(--g-<role>)` on
  *   `:root, [data-mode], [data-theme]`. It is redeclared on every element that carries a mode or a

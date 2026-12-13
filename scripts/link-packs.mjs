@@ -7,12 +7,12 @@
 // Prerequisite, from the design-system repository: `pnpm -r pack --pack-destination .packs`.
 //
 // Default (pnpm): writes a marked block of `overrides` into <root>/pnpm-workspace.yaml that points
-// every `@graal/*` package at `file:<.packs>/<tarball>`, then runs `pnpm install --no-frozen-lockfile`.
-// Overrides are required: a tarball depends on other, unpublished `@graal/*` packages.
+// every `@graalsystems/*` package at `file:<.packs>/<tarball>`, then runs `pnpm install --no-frozen-lockfile`.
+// Overrides are required: a tarball depends on other, unpublished `@graalsystems/*` packages.
 //
 //   # >>> link-packs (managed by scripts/link-packs.mjs, remove with --undo)
 //   overrides:
-//     "@graal/theme": file:/home/user/design-system/.packs/graal-theme-0.1.0.tgz
+//     "@graalsystems/theme": file:/home/user/design-system/.packs/graalsystems-theme-0.1.0.tgz
 //   # <<< link-packs
 //
 // If the file already has a top-level `overrides:` mapping, only the entries are wrapped by the
@@ -24,7 +24,7 @@
 //
 // --undo: removes the block (or the npm overrides and the marker key) and restores the lockfile
 // (pnpm-lock.yaml, or package-lock.json with --npm) from git HEAD. `package.json` dependencies are not
-// touched: they keep their final `"@graal/x": "0.1.0"` specifications.
+// touched: they keep their final `"@graalsystems/x": "0.1.0"` specifications.
 //
 // --no-install: write (or undo) the files without running the package manager.
 // Environment: PACKS_DIR overrides the tarball folder (default: <design-system>/.packs).
@@ -65,7 +65,7 @@ function run(cmd, args) {
 if (!existsSync(root)) fail(`${root} does not exist`);
 
 // ---------------------------------------------------------------------------------------------
-// Tarballs -> { "@graal/x": "/abs/file.tgz" }
+// Tarballs -> { "@graalsystems/x": "/abs/file.tgz" }
 // ---------------------------------------------------------------------------------------------
 const semverKey = (v) => v.split(/[.+-]/).map((p) => (/^\d+$/.test(p) ? Number(p) : -1));
 function newer(a, b) {

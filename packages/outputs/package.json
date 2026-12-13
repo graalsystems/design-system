@@ -1,5 +1,5 @@
 {
-  "name": "@graal/outputs",
+  "name": "@graalsystems/outputs",
   "version": "0.1.0",
   "description": "Generated graal outputs: standalone CSS, Keycloak login theme, e-mail theme.",
   "license": "Apache-2.0",
@@ -38,14 +38,14 @@
     "build": "tsc -p tsconfig.build.json && node scripts/build-assets.mjs"
   },
   "dependencies": {
-    "@graal/brand": "workspace:*",
-    "@graal/fonts": "workspace:*",
-    "@graal/theme": "workspace:*",
-    "@graal/tokens": "workspace:*",
+    "@graalsystems/brand": "workspace:*",
+    "@graalsystems/fonts": "workspace:*",
+    "@graalsystems/theme": "workspace:*",
+    "@graalsystems/tokens": "workspace:*",
     "mjml": "5.4.1"
   },
   "devDependencies": {
-    "@graal/themes": "workspace:*",
+    "@graalsystems/themes": "workspace:*",
     "@types/mjml": "5.4.2",
     "@types/node": "24.13.6",
     "vitest": "5.0.1"

@@ -3,7 +3,7 @@ import type { SourceTheme } from './api.js';
 
 /**
  * The registry of the shipped themes that `extends: "<id>"` can name. `graal` has no override: it is
- * the base of everything. `@graal/themes` feeds the real ones later through `registerShippedThemes`.
+ * the base of everything. `@graalsystems/themes` feeds the real ones later through `registerShippedThemes`.
  */
 export const shippedThemes: Record<string, SourceTheme> = {
   graal: { schema_version: 1, id: 'graal', extends: null },

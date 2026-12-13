@@ -8,7 +8,7 @@ import { flatten, resolve } from '../src/resolve.js';
 import { registerShippedThemes, shippedThemes } from '../src/shipped.js';
 import { validate } from '../src/validate.js';
 import { clone, example, idsOf, theme } from './helpers.js';
-import defaults from '@graal/tokens/defaults.json' with { type: 'json' };
+import defaults from '@graalsystems/tokens/defaults.json' with { type: 'json' };
 
 const face = (src: string, weight = 400) => ({ src, weight, style: 'normal' as const });
 

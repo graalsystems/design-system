@@ -13,7 +13,7 @@ import {
   buttonClasses,
   type StatusTone,
   type Tone,
-} from '@graal/react';
+} from '@graalsystems/react';
 import { Block, Demo, Row } from '../ui.js';
 import type { Section } from './types.js';
 

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
-import type { Formula } from '@graal/tokens/derive';
-import { evaluateRoles, toHexColor } from '@graal/tokens/derive';
-import { parseColor, type Rgb } from '@graal/tokens/color';
+import type { Formula } from '@graalsystems/tokens/derive';
+import { evaluateRoles, toHexColor } from '@graalsystems/tokens/derive';
+import { parseColor, type Rgb } from '@graalsystems/tokens/color';
 import type { Mode, ResolvedTheme } from './api.js';
 import { DEFAULTS, DERIVATIONS, EVAL_ROLES, isPlainObject, OVERRIDABLE, PATTERNS } from './model.js';
 

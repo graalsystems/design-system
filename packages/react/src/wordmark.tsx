@@ -2,7 +2,7 @@
 import { cn } from './cn.js';
 
 /**
- * What `Wordmark` reads of a resolved theme (`ResolvedTheme` of @graal/theme is assignable to it):
+ * What `Wordmark` reads of a resolved theme (`ResolvedTheme` of @graalsystems/theme is assignable to it):
  * the product's name and its two logo files, served same-origin.
  */
 export interface WordmarkTheme {

@@ -1,5 +1,5 @@
 {
-  "name": "@graal/themes",
+  "name": "@graalsystems/themes",
   "version": "0.1.0",
   "description": "Shipped graal themes (graal, graal-night) and the example theme.",
   "license": "Apache-2.0",
@@ -34,9 +34,9 @@
     "test": "vitest run --passWithNoTests"
   },
   "devDependencies": {
-    "@graal/tailwind": "workspace:*",
-    "@graal/theme": "workspace:*",
-    "@graal/tokens": "workspace:*",
+    "@graalsystems/tailwind": "workspace:*",
+    "@graalsystems/theme": "workspace:*",
+    "@graalsystems/tokens": "workspace:*",
     "@tailwindcss/node": "4.3.3",
     "@types/node": "24.13.6",
     "tailwindcss": "4.3.3",

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// A tiny stand-in for the part of the DOM `@graal/theme/dom` touches (no jsdom dependency).
+// A tiny stand-in for the part of the DOM `@graalsystems/theme/dom` touches (no jsdom dependency).
 
 class FakeElement {
   attributes = new Map<string, string>();

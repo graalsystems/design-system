@@ -3,11 +3,11 @@
  * Static data of the contract, loaded once: the roles, their derivations, the defaults, the legacy
  * names and the regular expressions of the schemas (read FROM the schemas, so that they cannot drift).
  */
-import type { Formula, RoleShape } from '@graal/tokens/derive';
-import cssValuesJson from '@graal/tokens/css-values.json' with { type: 'json' };
-import defaultsJson from '@graal/tokens/defaults.json' with { type: 'json' };
-import derivationsJson from '@graal/tokens/derivations.json' with { type: 'json' };
-import rolesJson from '@graal/tokens/roles.json' with { type: 'json' };
+import type { Formula, RoleShape } from '@graalsystems/tokens/derive';
+import cssValuesJson from '@graalsystems/tokens/css-values.json' with { type: 'json' };
+import defaultsJson from '@graalsystems/tokens/defaults.json' with { type: 'json' };
+import derivationsJson from '@graalsystems/tokens/derivations.json' with { type: 'json' };
+import rolesJson from '@graalsystems/tokens/roles.json' with { type: 'json' };
 import resolvedSchema from './data/theme.resolved.schema.json' with { type: 'json' };
 import sourceSchema from './data/theme.schema.json' with { type: 'json' };
 import type { Mode } from './api.js';
@@ -38,7 +38,7 @@ export const OVERRIDABLE: ReadonlySet<string> = new Set(
   roles.roles.filter((role) => role.overridable).map((role) => role.name),
 );
 
-/** What `tokens.css` declares for every role of a mode, as written there (see `buildCssValues` of @graal/tokens). */
+/** What `tokens.css` declares for every role of a mode, as written there (see `buildCssValues` of @graalsystems/tokens). */
 export const CSS_VALUES = cssValuesJson as unknown as Readonly<
   Record<Mode, Readonly<Record<string, string>>>
 >;

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: Apache-2.0
-// Builds @graal/tokens: compiles src/ with tsc, then writes the generated files of dist/ from
+// Builds @graalsystems/tokens: compiles src/ with tsc, then writes the generated files of dist/ from
 // src/roles.json and the DTCG token files (tokens.css, defaults.json, derivations.json, roles.json).
 //
 // Plain ESM on purpose: it runs on Node 22 and on Node 24 alike, importing the generation logic from

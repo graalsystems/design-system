@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import { LOGO_PARTS, SIGLE_PATH } from '@graal/brand';
+import { LOGO_PARTS, SIGLE_PATH } from '@graalsystems/brand';
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { renderWithProviders } from '../test/render.js';

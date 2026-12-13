@@ -1,5 +1,5 @@
 {
-  "name": "@graal/react",
+  "name": "@graalsystems/react",
   "version": "0.1.0",
   "description": "graal React components (shadcn radix-nova base plus the graal primitives).",
   "license": "Apache-2.0",
@@ -262,9 +262,9 @@
     "build": "tsc -p tsconfig.build.json"
   },
   "dependencies": {
-    "@graal/brand": "workspace:*",
-    "@graal/theme": "workspace:*",
-    "@graal/tokens": "workspace:*",
+    "@graalsystems/brand": "workspace:*",
+    "@graalsystems/theme": "workspace:*",
+    "@graalsystems/tokens": "workspace:*",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
     "cmdk": "1.1.1",
@@ -278,7 +278,7 @@
     "react-dom": ">=19"
   },
   "devDependencies": {
-    "@graal/tailwind": "workspace:*",
+    "@graalsystems/tailwind": "workspace:*",
     "@tailwindcss/node": "4.3.3",
     "@testing-library/dom": "10.4.2",
     "@testing-library/react": "16.3.3",

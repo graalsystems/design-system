@@ -4,8 +4,8 @@
  * the web console. Import it AFTER preset.css:
  *
  *   @import "tailwindcss";
- *   @import "@graal/tailwind/preset.css";
- *   @import "@graal/tailwind/compat/tranibor.css";
+ *   @import "@graalsystems/tailwind/preset.css";
+ *   @import "@graalsystems/tailwind/compat/tranibor.css";
  *
  * - `--tranibor-<name>` (every colour role the console declared, plus the font, easing and leading
  *   aliases) is redeclared as `var(--g-<role>)` on `:root, [data-mode], [data-theme]`, so it

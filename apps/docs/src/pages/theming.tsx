@@ -11,26 +11,26 @@ import {
   Code,
   Heading,
   Lead,
-} from '@graal/react';
-import { hasErrors } from '@graal/theme';
+} from '@graalsystems/react';
+import { hasErrors } from '@graalsystems/theme';
 import { EXAMPLE_SOURCE, loadTheme, THEME_IDS, MODES } from '../themes.js';
 import { Block } from '../ui.js';
 
 const STATIC_SNIPPET = `/* 1. Static: the theme is a stylesheet shipped with the app. */
-@import "@graal/themes/graal-night.css";
+@import "@graalsystems/themes/graal-night.css";
 
 <html data-theme="graal-night" data-mode="dark">`;
 
 const RUNTIME_SNIPPET = `/* 2. Scoped at run time: this showcase. toCss() output, one block per theme. */
-import { resolve, toCss } from '@graal/theme';
-import { applyTheme } from '@graal/theme/dom';
+import { resolve, toCss } from '@graalsystems/theme';
+import { applyTheme } from '@graalsystems/theme/dom';
 
 const { theme, violations } = resolve([{ theme: source }]);
 style.textContent = toCss(theme);      // [data-theme="acme"] { ... }
 applyTheme('acme', 'light');           // data-theme + data-mode on <html>`;
 
 const SERVED_SNIPPET = `/* 3. Served by an API (a customer theme): the :root:root form wins whatever the order. */
-import { applyServedThemeCss } from '@graal/theme/dom';
+import { applyServedThemeCss } from '@graalsystems/theme/dom';
 
 applyServedThemeCss(resolvedThemeFromApi);   // <style id="graal-theme"> + favicon + data-default-mode`;
 

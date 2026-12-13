@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
-// Public entry of @graal/theme. The types and `hasErrors` are those of the frozen api.ts; the
-// implementations live in the sibling modules. The DOM helpers are in `@graal/theme/dom`.
+// Public entry of @graalsystems/theme. The types and `hasErrors` are those of the frozen api.ts; the
+// implementations live in the sibling modules. The DOM helpers are in `@graalsystems/theme/dom`.
 export { hasErrors } from './api.js';
 export type {
   ApplyServedThemeOptions,

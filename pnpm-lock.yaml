@@ -199,25 +199,25 @@ importers:
 
   apps/docs:
     dependencies:
-      '@graal/brand':
+      '@graalsystems/brand':
         specifier: workspace:*
         version: link:../../packages/brand
-      '@graal/fonts':
+      '@graalsystems/fonts':
         specifier: workspace:*
         version: link:../../packages/fonts
-      '@graal/react':
+      '@graalsystems/react':
         specifier: workspace:*
         version: link:../../packages/react
-      '@graal/tailwind':
+      '@graalsystems/tailwind':
         specifier: workspace:*
         version: link:../../packages/tailwind
-      '@graal/theme':
+      '@graalsystems/theme':
         specifier: workspace:*
         version: link:../../packages/theme
-      '@graal/themes':
+      '@graalsystems/themes':
         specifier: workspace:*
         version: link:../../packages/themes
-      '@graal/tokens':
+      '@graalsystems/tokens':
         specifier: workspace:*
         version: link:../../packages/tokens
       lucide-react:
@@ -285,7 +285,7 @@ importers:
 
   packages/icons:
     dependencies:
-      '@graal/react':
+      '@graalsystems/react':
         specifier: workspace:*
         version: link:../react
       lucide-react:
@@ -364,23 +364,23 @@ importers:
 
   packages/outputs:
     dependencies:
-      '@graal/brand':
+      '@graalsystems/brand':
         specifier: workspace:*
         version: link:../brand
-      '@graal/fonts':
+      '@graalsystems/fonts':
         specifier: workspace:*
         version: link:../fonts
-      '@graal/theme':
+      '@graalsystems/theme':
         specifier: workspace:*
         version: link:../theme
-      '@graal/tokens':
+      '@graalsystems/tokens':
         specifier: workspace:*
         version: link:../tokens
       mjml:
         specifier: 5.4.1
         version: 5.4.1(svgo@4.1.0)(typescript@6.0.3)
     devDependencies:
-      '@graal/themes':
+      '@graalsystems/themes':
         specifier: workspace:*
         version: link:../themes
       '@types/mjml':
@@ -395,13 +395,13 @@ importers:
 
   packages/react:
     dependencies:
-      '@graal/brand':
+      '@graalsystems/brand':
         specifier: workspace:*
         version: link:../brand
-      '@graal/theme':
+      '@graalsystems/theme':
         specifier: workspace:*
         version: link:../theme
-      '@graal/tokens':
+      '@graalsystems/tokens':
         specifier: workspace:*
         version: link:../tokens
       class-variance-authority:
@@ -426,7 +426,7 @@ importers:
         specifier: 3.7.0
         version: 3.7.0
     devDependencies:
-      '@graal/tailwind':
+      '@graalsystems/tailwind':
         specifier: workspace:*
         version: link:../tailwind
       '@tailwindcss/node':
@@ -474,7 +474,7 @@ importers:
 
   packages/tailwind:
     dependencies:
-      '@graal/tokens':
+      '@graalsystems/tokens':
         specifier: workspace:*
         version: link:../tokens
     devDependencies:
@@ -493,7 +493,7 @@ importers:
 
   packages/theme:
     dependencies:
-      '@graal/tokens':
+      '@graalsystems/tokens':
         specifier: workspace:*
         version: link:../tokens
       ajv:
@@ -512,13 +512,13 @@ importers:
 
   packages/themes:
     devDependencies:
-      '@graal/tailwind':
+      '@graalsystems/tailwind':
         specifier: workspace:*
         version: link:../tailwind
-      '@graal/theme':
+      '@graalsystems/theme':
         specifier: workspace:*
         version: link:../theme
-      '@graal/tokens':
+      '@graalsystems/tokens':
         specifier: workspace:*
         version: link:../tokens
       '@tailwindcss/node':

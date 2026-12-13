@@ -10,7 +10,7 @@ const WOFF2 = ['geist-latin-wght-normal.woff2', 'geist-mono-latin-wght-normal.wo
 type Manifest = { exports: Record<string, string>; files: string[]; scripts: Record<string, string> };
 const manifest = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as Manifest;
 
-describe('@graal/fonts files (run `pnpm build` first)', () => {
+describe('@graalsystems/fonts files (run `pnpm build` first)', () => {
   it.each(WOFF2)('exports %s as a real woff2 file', (name) => {
     const path = join(root, 'files', name);
     expect(existsSync(path), `${path} is missing: run pnpm -C packages/fonts build`).toBe(true);

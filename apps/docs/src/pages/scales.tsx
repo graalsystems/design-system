@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import { useState } from 'react';
-import { duration, easeOut } from '@graal/tokens';
-import { Button, Code, Heading, Lead, Spinner, cn } from '@graal/react';
+import { duration, easeOut } from '@graalsystems/tokens';
+import { Button, Code, Heading, Lead, Spinner, cn } from '@graalsystems/react';
 import { Block, Cap } from '../ui.js';
 
 const RADII = [

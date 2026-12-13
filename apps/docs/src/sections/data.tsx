@@ -37,7 +37,7 @@ import {
   TimelineItem,
   TimelineMarker,
   type TimelineTone,
-} from '@graal/react';
+} from '@graalsystems/react';
 import { Block, Demo } from '../ui.js';
 import type { Section } from './types.js';
 

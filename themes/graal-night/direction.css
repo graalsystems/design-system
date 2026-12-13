@@ -7,9 +7,9 @@
  * Import it AFTER the preset and the theme, in the product's entry stylesheet:
  *
  *   @import "tailwindcss";
- *   @import "@graal/tailwind/preset.css";
- *   @import "@graal/themes/graal-night.css";
- *   @import "@graal/themes/graal-night/direction.css";
+ *   @import "@graalsystems/tailwind/preset.css";
+ *   @import "@graalsystems/themes/graal-night.css";
+ *   @import "@graalsystems/themes/graal-night/direction.css";
  *
  * - NOT scoped by `data-theme`: a customer theme that extends graal-night keeps the direction, and
  *   a product that wants it without the theme's radii can import this file alone.

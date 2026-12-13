@@ -12,12 +12,12 @@ const HEX_ONLY = String.raw`/^\s*#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]
 const HEX_ARBITRARY = String.raw`/\[#[0-9a-fA-F]{3,8}\]/`;
 const COLOR_FN = String.raw`/\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\(/`;
 const COLOR_MESSAGE =
-  'Hard-coded colour forbidden: use a role of @graal/tokens (e.g. bg-card, text-muted-foreground).';
+  'Hard-coded colour forbidden: use a role of @graalsystems/tokens (e.g. bg-card, text-muted-foreground).';
 
 /** Hard-coded UI text: two consecutive letters or more in JSX. Components take their labels from props or `useLabels()`. */
 const LETTERS = String.raw`/[A-Za-zÀ-ÖØ-öø-ÿ]{2,}/`;
 const TEXT_MESSAGE =
-  'Hard-coded text forbidden: take it from props or from useLabels() (GraalLabelsProvider, @graal/react/labels).';
+  'Hard-coded text forbidden: take it from props or from useLabels() (GraalLabelsProvider, @graalsystems/react/labels).';
 
 const colorRules = [
   { selector: `Literal[value=${HEX_ONLY}]`, message: COLOR_MESSAGE },

@@ -1,16 +1,16 @@
-# @graal/tailwind
+# @graalsystems/tailwind
 
-The Tailwind 4 preset of the graal design system: the roles of `@graal/tokens` as utilities, base styles,
+The Tailwind 4 preset of the graal design system: the roles of `@graalsystems/tokens` as utilities, base styles,
 the helpers the React components rely on, and two compatibility layers for code written against the former
 token names.
 
 ```css
 @import 'tailwindcss';
-@import '@graal/tailwind/preset.css';
-@import '@graal/tailwind/base.css';
+@import '@graalsystems/tailwind/preset.css';
+@import '@graalsystems/tailwind/base.css';
 /* during a migration, one of: */
-@import '@graal/tailwind/compat/lacydon.css';
-@import '@graal/tailwind/compat/tranibor.css';
+@import '@graalsystems/tailwind/compat/lacydon.css';
+@import '@graalsystems/tailwind/compat/tranibor.css';
 ```
 
 | File                  | Content                                                                                                                                                                                                      |
@@ -38,21 +38,21 @@ to `primary-subtle`, `accent-line` to `primary-line`, `accent-hover` to `primary
 
 ## Experiment: `@source` in a stylesheet imported from another package directory
 
-Question: is `@source "./dist"`, written in `node_modules/@graal/react/styles.css` and imported from the
+Question: is `@source "./dist"`, written in `node_modules/@graalsystems/react/styles.css` and imported from the
 app's stylesheet, resolved relative to that file? Test: `test/source.test.ts`, with a temporary tree that
-stands in for `node_modules/@graal/react` (Tailwind 4.3.3, `@tailwindcss/node` `compile()`, and the oxide
+stands in for `node_modules/@graalsystems/react` (Tailwind 4.3.3, `@tailwindcss/node` `compile()`, and the oxide
 `Scanner`).
 
 Result: **yes.** `compile().sources` reports `{ base: <directory of the imported styles.css>, pattern:
-"./dist" }`, both when the import is a bare package specifier (`@graal/react/styles.css`, resolved through
+"./dist" }`, both when the import is a bare package specifier (`@graalsystems/react/styles.css`, resolved through
 `node_modules`) and when it is an absolute path. Fed to the scanner, the classes in `dist/` are found,
 whereas the same directory reached by automatic detection (no `@source`) is not scanned, because it sits in
-`node_modules`. So `@graal/react/styles.css` can carry `@source "./dist";` and the consumer needs no
+`node_modules`. So `@graalsystems/react/styles.css` can carry `@source "./dist";` and the consumer needs no
 `@source` of its own.
 
 ## Tests
 
 `pnpm test`: the console's and the web console's utility classes (fixtures extracted by
 `scripts/extract-classes.mjs`), the roles drift, the radius scale at 0, `[data-mode]` redeclaration, CSS
-snapshots (`test/__snapshots__`), the `@source` experiment, and every class string of `@graal/react`
+snapshots (`test/__snapshots__`), the `@source` experiment, and every class string of `@graalsystems/react`
 (`test/react.test.ts` lists what produces no CSS: markers and prop values).

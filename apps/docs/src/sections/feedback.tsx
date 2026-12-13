@@ -2,7 +2,7 @@
 /* eslint-disable react-refresh/only-export-components -- a section file exports its demos as data. */
 import { useEffect } from 'react';
 import { InboxIcon, SearchXIcon, ServerIcon, TimerIcon, UsersIcon } from 'lucide-react';
-import { toast } from '@graal/react/sonner';
+import { toast } from '@graalsystems/react/sonner';
 import {
   Alert,
   Button,
@@ -15,7 +15,7 @@ import {
   TooltipContent,
   TooltipTrigger,
   type Tone,
-} from '@graal/react';
+} from '@graalsystems/react';
 import { useUrlState } from '../state.js';
 import { Block, Row } from '../ui.js';
 import type { Section } from './types.js';

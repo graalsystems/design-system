@@ -41,7 +41,7 @@ import {
   TabsList,
   TabsTrigger,
   Wordmark,
-} from '@graal/react';
+} from '@graalsystems/react';
 import { Block, Demo } from '../ui.js';
 import type { Section } from './types.js';
 

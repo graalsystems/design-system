@@ -51,7 +51,7 @@ export interface Verdict {
 
 /** The example theme (themes/_example/theme.json); a test keeps this copy equal to the file. */
 export const ACME: SourceTheme = {
-  $schema: 'https://unpkg.com/@graal/theme@0.1/theme.schema.json',
+  $schema: 'https://unpkg.com/@graalsystems/theme@0.1/theme.schema.json',
   schema_version: 1,
   id: 'acme',
   extends: 'graal',

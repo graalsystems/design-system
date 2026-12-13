@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: Apache-2.0
 /**
  * The Keycloak login theme: the shipped template (keycloak/template/) with its colour block generated
- * from a resolved theme in dark mode, the logo drawn from @graal/brand, the Geist fonts from @graal/fonts
+ * from a resolved theme in dark mode, the logo drawn from @graalsystems/brand, the Geist fonts from @graalsystems/fonts
  * and the theme's own font and logo files.
  */
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, join } from 'node:path';
-import { LOGO_PARTS, LOGO_VIEWBOX } from '@graal/brand';
-import { effectiveTokens } from '@graal/theme';
+import { LOGO_PARTS, LOGO_VIEWBOX } from '@graalsystems/brand';
+import { effectiveTokens } from '@graalsystems/theme';
 import { assetPath, readDependency } from './assets.js';
 import { radii } from './email.js';
 import type { FileMap } from './files.js';
@@ -202,10 +202,10 @@ export function buildKeycloak(loaded: LoadedTheme, options: KeycloakOptions): Fi
   files.set('login/theme.properties', properties);
 
   files.set('login/resources/img/graal-logo-graphite.svg', graphiteLogo(loaded.theme, hexOf));
-  files.set('login/resources/img/graal-logo.svg', readDependency('@graal/brand/logos/graal-logo.svg'));
+  files.set('login/resources/img/graal-logo.svg', readDependency('@graalsystems/brand/logos/graal-logo.svg'));
   for (const name of GEIST_FILES)
-    files.set(`login/resources/fonts/${name}`, readDependency(`@graal/fonts/files/${name}`));
-  files.set('login/resources/fonts/LICENSE-OFL.txt', readDependency('@graal/fonts/LICENSE-OFL.txt'));
+    files.set(`login/resources/fonts/${name}`, readDependency(`@graalsystems/fonts/files/${name}`));
+  files.set('login/resources/fonts/LICENSE-OFL.txt', readDependency('@graalsystems/fonts/LICENSE-OFL.txt'));
 
   let messages: string[];
   try {

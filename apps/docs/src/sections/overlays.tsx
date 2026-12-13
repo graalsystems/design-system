@@ -50,7 +50,7 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from '@graal/react';
+} from '@graalsystems/react';
 import { useUrlState } from '../state.js';
 import { Row } from '../ui.js';
 import type { Section } from './types.js';

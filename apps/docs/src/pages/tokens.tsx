@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
-import roles from '@graal/tokens/roles.json';
-import { contrastRatio, oklchToSrgb, parseColor } from '@graal/tokens/color';
-import { Code, Heading, Lead } from '@graal/react';
+import roles from '@graalsystems/tokens/roles.json';
+import { contrastRatio, oklchToSrgb, parseColor } from '@graalsystems/tokens/color';
+import { Code, Heading, Lead } from '@graalsystems/react';
 import { effective, MODES, type Mode, type ThemeId } from '../themes.js';
 import { Block } from '../ui.js';
 
@@ -80,7 +80,7 @@ export function TokensPage({ theme, mode }: { theme: ThemeId; mode: Mode }) {
           Every role of the contract with its effective value in each mode (the defaults, overridden by the
           theme, derived roles recomputed). The live swatch reads the CSS variable of the current mode; the
           dark and light swatches are the values computed by <Code>effectiveTokens()</Code>. Contrast is the
-          WCAG ratio measured with <Code>@graal/tokens/color</Code> in the mode being shown.
+          WCAG ratio measured with <Code>@graalsystems/tokens/color</Code> in the mode being shown.
         </Lead>
       </div>
       {FAMILIES.map((family) => {

@@ -6,7 +6,7 @@
 import { readFileSync } from 'node:fs';
 import { basename } from 'node:path';
 import { createRequire } from 'node:module';
-import { effectiveTokens, type Mode } from '@graal/theme';
+import { effectiveTokens, type Mode } from '@graalsystems/theme';
 import mjml2html from 'mjml';
 import { OutputsError, type LoadedTheme } from './theme-load.js';
 
@@ -63,7 +63,7 @@ function family(name: string): string {
 
 /** The default radii of tokens.css (the single source of the scale), overridden by the theme's `radius`. */
 export function radii(loaded: LoadedTheme): EmailTheme['radius'] {
-  const tokens = readFileSync(require.resolve('@graal/tokens/tokens.css'), 'utf8');
+  const tokens = readFileSync(require.resolve('@graalsystems/tokens/tokens.css'), 'utf8');
   const read = (name: string): number => {
     const match = new RegExp(`--g-radius-${name}:\\s*(\\d+)px`).exec(tokens);
     if (match?.[1] === undefined) throw new OutputsError(`tokens.css has no --g-radius-${name} in px`);

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Evaluates the whole contrast budget (packages/theme/budget.json, read-only, docs/contract.md section 9)
 // against the default graal values, in both modes. This is a reference evaluator written for the tests of
-// this package; the product evaluator lives in @graal/theme. Failing rules, if any, are listed in
+// this package; the product evaluator lives in @graalsystems/theme. Failing rules, if any, are listed in
 // KNOWN_FAILURES so that a new regression still turns the suite red.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';

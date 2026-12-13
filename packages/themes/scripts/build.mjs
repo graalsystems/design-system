@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Builds dist/ from themes/: the resolved JSON and CSS of the shipped themes, the direction, and the
 // example theme (CSS, resolved JSON, assets and the deployment folder). Everything goes through the
-// `graal-theme` CLI of @graal/theme, so dist/ holds what a customer would get with the same commands.
+// `graal-theme` CLI of @graalsystems/theme, so dist/ holds what a customer would get with the same commands.
 //
 //   dist/graal.json  dist/graal-night.json  dist/graal-night.css  dist/graal-night/direction.css
 //   dist/example.json  dist/example/{acme.css, acme.resolved.json, <assets>, folder/}
@@ -30,7 +30,7 @@ const packageRoot = fileURLToPath(new URL('..', import.meta.url));
 const themesRoot = join(packageRoot, '..', '..', 'themes');
 const dist = join(packageRoot, 'dist');
 const require = createRequire(import.meta.url);
-const cli = join(dirname(require.resolve('@graal/theme/package.json')), 'dist', 'cli.js');
+const cli = join(dirname(require.resolve('@graalsystems/theme/package.json')), 'dist', 'cli.js');
 
 function graalTheme(...args) {
   const result = spawnSync(process.execPath, [cli, ...args], { encoding: 'utf8' });

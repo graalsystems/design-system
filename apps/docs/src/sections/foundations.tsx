@@ -22,7 +22,7 @@ import {
   useIsMobile,
   useLabels,
   type Tone,
-} from '@graal/react';
+} from '@graalsystems/react';
 import { Block, Cap, Row } from '../ui.js';
 import type { Section } from './types.js';
 

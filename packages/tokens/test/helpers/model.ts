@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Shared loading of the sources of @graal/tokens for the tests (read from src/, not from dist/).
+// Shared loading of the sources of @graalsystems/tokens for the tests (read from src/, not from dist/).
 import { readFileSync } from 'node:fs';
 import type { Oklch } from '../../src/color/index.js';
 import { formatOklch } from '../../src/derive.js';

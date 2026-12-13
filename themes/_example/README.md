@@ -20,14 +20,14 @@ font and is not copied here, and a different font must not be renamed to stand i
 its own licensed file next to `theme.json` under that name (or changes `fonts.title.faces[].src`).
 Without it the theme validates, the CSS and the resolved JSON are built, and the title font falls back to
 the sans font; `graal-theme build` and `graal-theme folder` refuse a theme whose file is missing
-(`asset.missing`), and the `@graal/themes` build leaves the file out of `dist/example` with a warning.
+(`asset.missing`), and the `@graalsystems/themes` build leaves the file out of `dist/example` with a warning.
 
 The logos use `currentColor`: inlined in a page they follow the text colour; served through an `<img>` they
 render in the browser's default colour, so a real customer ships coloured files.
 
 ## Three ways to integrate a customer theme
 
-All commands are those of `graal-theme` (package `@graal/theme`). Validate first; `--strict` makes the
+All commands are those of `graal-theme` (package `@graalsystems/theme`). Validate first; `--strict` makes the
 colour-blindness budget an error.
 
 ```sh
@@ -43,7 +43,7 @@ graal-theme validate themes/_example/theme.json --strict
 
    ```css
    @import 'tailwindcss';
-   @import '@graal/tailwind/preset.css';
+   @import '@graalsystems/tailwind/preset.css';
    @import './theme/acme.css';
    ```
 

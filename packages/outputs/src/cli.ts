@@ -8,7 +8,7 @@ import { mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve as resolvePath } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import type { Mode } from '@graal/theme';
+import type { Mode } from '@graalsystems/theme';
 import { buildEmailTheme, buildMjHead, compileMjml } from './email.js';
 import { diffFileMap, writeFileMap } from './files.js';
 import { buildKeycloak } from './keycloak.js';

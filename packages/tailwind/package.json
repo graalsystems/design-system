@@ -1,5 +1,5 @@
 {
-  "name": "@graal/tailwind",
+  "name": "@graalsystems/tailwind",
   "version": "0.1.0",
   "description": "Tailwind 4 preset for graal roles, base styles and compatibility layers.",
   "license": "Apache-2.0",
@@ -41,7 +41,7 @@
     "gen:check": "node scripts/gen-css.mjs --check"
   },
   "dependencies": {
-    "@graal/tokens": "workspace:*"
+    "@graalsystems/tokens": "workspace:*"
   },
   "peerDependencies": {
     "tailwindcss": ">=4.3.3"

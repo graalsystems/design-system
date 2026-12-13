@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 /**
- * FROZEN INTERFACE (contract v1): the public API of @graal/theme.
+ * FROZEN INTERFACE (contract v1): the public API of @graalsystems/theme.
  *
  * Types and signatures only: every body throws. The implementation lives in sibling modules
  * (`validate.ts`, `resolve.ts`, `css.ts`, `dom.ts`, ...) and `src/index.ts` / `src/dom.ts`
@@ -9,7 +9,7 @@
  * The semantics of every function are specified in docs/contract.md; this file gives the shapes.
  *
  * Role names are plain strings here (no `--g-` prefix): the list lives in
- * `@graal/tokens/roles.json`, and the schemas enumerate it.
+ * `@graalsystems/tokens/roles.json`, and the schemas enumerate it.
  */
 
 /** Placeholder body of the frozen signatures: replaced by the real implementation, never by a caller. */
@@ -255,7 +255,7 @@ export function normaliseLegacy<T extends SourceTheme | ResolvedTheme>(
 export interface ResolveOptions {
   /**
    * The shipped themes, by id, for `extends: "graal" | "graal-night"`. Default: the ones bundled in
-   * `@graal/theme` (`data/shipped-themes.json`).
+   * `@graalsystems/theme` (`data/shipped-themes.json`).
    */
   shipped?: Record<string, SourceTheme>;
   /**
@@ -315,8 +315,8 @@ export function resolve(layers: Layer[], opts?: ResolveOptions): ResolveResult {
 
 /**
  * The complete, evaluated colours of a resolved theme in one mode: defaults of the mode
- * (`@graal/tokens/defaults.json`), overridden by `theme.tokens[mode]`, with every derived role
- * re-evaluated from `@graal/tokens/derivations.json` unless it is itself overridden. Keys: the 101
+ * (`@graalsystems/tokens/defaults.json`), overridden by `theme.tokens[mode]`, with every derived role
+ * re-evaluated from `@graalsystems/tokens/derivations.json` unless it is itself overridden. Keys: the 101
  * overridable roles. Values: lower-case `#rrggbb` (an oklch() override is converted and clamped to
  * sRGB). Alpha roles (`overlay`, `highlight`, `shadow`, `shadow-soft`, `scroll-hint`) are not included.
  */
@@ -368,7 +368,7 @@ export function toCssVariables(theme: ResolvedTheme, group: VariableGroup): Reco
 }
 
 // ---------------------------------------------------------------------------------------------
-// DOM (`@graal/theme/dom`)
+// DOM (`@graalsystems/theme/dom`)
 // ---------------------------------------------------------------------------------------------
 
 /**

@@ -1,5 +1,5 @@
 {
-  "name": "@graal/icons",
+  "name": "@graalsystems/icons",
   "version": "0.1.0",
   "private": true,
   "description": "Technology icons for graal products (P2, off the critical path).",
@@ -28,7 +28,7 @@
     "build": "tsc -p tsconfig.build.json"
   },
   "dependencies": {
-    "@graal/react": "workspace:*",
+    "@graalsystems/react": "workspace:*",
     "lucide-react": "1.48.0"
   },
   "peerDependencies": {

@@ -4,7 +4,7 @@
 
 ## What this repository is
 
-A pnpm monorepo (`@graal/*` packages, scope in `scope.json`) that holds the design tokens, the theme
+A pnpm monorepo (`@graalsystems/*` packages, scope in `scope.json`) that holds the design tokens, the theme
 contract, the Tailwind 4 preset, the React components and the generated outputs shared by the graal
 products. Apache-2.0. The full reference of the frozen interface is **`docs/contract.md`**: read it
 first.

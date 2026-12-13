@@ -47,7 +47,7 @@ const EXPECTED_LEFTOVERS = [
   'xs',
 ];
 
-describe('classes used by @graal/react', () => {
+describe('classes used by @graalsystems/react', () => {
   it('has a meaningful fixture', () => {
     expect(classes.length).toBeGreaterThan(500);
   });
