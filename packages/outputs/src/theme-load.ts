@@ -16,11 +16,16 @@ import {
 
 const require = createRequire(import.meta.url);
 
+/** The shipped theme that carries the "electric night" direction (its `direction.css` in @graal/themes). */
+const NIGHT = 'graal-night';
+
 export interface LoadedTheme {
   /** The resolved theme. */
   theme: ResolvedTheme;
   /** Where the theme's own files (fonts, logo) may be found: the theme file's directory first, then its parents'. */
   dirs: string[];
+  /** The theme is `graal-night` or extends it, at any depth: it wants the "electric night" direction. */
+  night: boolean;
   /** Non-fatal violations (warnings). */
   warnings: Violation[];
 }
@@ -63,6 +68,7 @@ export function loadTheme(spec: string): LoadedTheme {
   let source: SourceTheme;
   const dirs: string[] = [];
   const options: ResolveOptions = {};
+  let night = spec === NIGHT;
   if (isFile) {
     const entry = resolvePath(spec);
     const entryDir = dirname(entry);
@@ -72,7 +78,9 @@ export function loadTheme(spec: string): LoadedTheme {
       const target = resolvePath(entryDir, dirname(fromPath ?? '.'), relative);
       const dir = dirname(target);
       if (!dirs.includes(dir)) dirs.push(dir);
-      return readTheme(target);
+      const parent = readTheme(target);
+      night ||= parent.extends === NIGHT;
+      return parent;
     };
   } else {
     const shipped = shippedSource(spec);
@@ -80,11 +88,12 @@ export function loadTheme(spec: string): LoadedTheme {
     source = shipped.source;
     if (shipped.dir !== undefined) dirs.push(shipped.dir);
   }
+  night ||= source.extends === NIGHT;
   const result = resolve([{ theme: source }], options);
   if (hasErrors(result.violations)) {
     throw new OutputsError(`${spec}: the theme is refused:\n${render(result.violations)}`);
   }
-  return { theme: result.theme, dirs, warnings: result.violations };
+  return { theme: result.theme, dirs, night, warnings: result.violations };
 }
 
 /** The file called `name` in the first of `dirs` that has it. */

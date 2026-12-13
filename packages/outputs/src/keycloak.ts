@@ -9,6 +9,7 @@ import { basename, join } from 'node:path';
 import { LOGO_PARTS, LOGO_VIEWBOX } from '@graal/brand';
 import { effectiveTokens } from '@graal/theme';
 import { assetPath, readDependency } from './assets.js';
+import { radii } from './email.js';
 import type { FileMap } from './files.js';
 import { findThemeFile, OutputsError, themeFonts, type LoadedTheme } from './theme-load.js';
 
@@ -94,6 +95,54 @@ export function injectColours(css: string, lines: readonly string[]): string {
   return `${css.slice(0, headerEnd)}\n${lines.join('\n')}\n  ${css.slice(end)}`;
 }
 
+/**
+ * The template is drawn in the direction of `graal-night`: aurora, grain, gradient button in mono, offset
+ * shadow, square corners. That look belongs to graal. A theme that does not extend `graal-night` gets the
+ * same page without it: flat colours, its own corners.
+ */
+function plainDirection(loaded: LoadedTheme): string {
+  const { control, surface } = radii(loaded);
+  return `
+/* Plain direction: the theme does not extend graal-night. */
+:root,
+.pf-v5-theme-dark {
+  --pf-v5-global--BorderRadius--sm: ${control}px;
+  --pf-v5-global--BorderRadius--lg: ${surface}px;
+}
+
+body#keycloak-bg {
+  background-image: none;
+}
+body#keycloak-bg::after {
+  content: none;
+}
+
+.pf-v5-c-login__main {
+  border-color: var(--graal-border);
+  border-radius: ${surface}px;
+  box-shadow: none;
+}
+
+.pf-v5-c-form-control,
+.pf-v5-c-form-control > input,
+input.pf-v5-c-form-control,
+.pf-v5-c-button,
+.pf-v5-c-button.pf-m-primary {
+  border-radius: ${control}px;
+}
+
+.pf-v5-c-button.pf-m-primary {
+  background-image: none;
+  font-family: var(--pf-v5-global--FontFamily--text);
+}
+.pf-v5-c-button.pf-m-primary:hover,
+.pf-v5-c-button.pf-m-primary:focus {
+  background-color: var(--graal-primary-hover);
+  background-image: none;
+}
+`;
+}
+
 /** The fonts and the logo of the theme itself: files to copy and CSS to append to the stylesheet. */
 function themeAssets(loaded: LoadedTheme, files: FileMap): string {
   const css: string[] = [];
@@ -171,6 +220,7 @@ export function buildKeycloak(loaded: LoadedTheme, options: KeycloakOptions): Fi
     files.set(`login/messages/${name}`, readFileSync(join(options.messagesDir, name)));
 
   const stylesheet = injectColours(readFileSync(join(template, 'resources/css/graal.css'), 'utf8'), lines);
-  files.set('login/resources/css/graal.css', stylesheet + themeAssets(loaded, files));
+  const direction = loaded.night ? '' : plainDirection(loaded);
+  files.set('login/resources/css/graal.css', stylesheet + direction + themeAssets(loaded, files));
   return files;
 }

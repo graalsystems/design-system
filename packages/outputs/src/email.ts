@@ -62,7 +62,7 @@ function family(name: string): string {
 }
 
 /** The default radii of tokens.css (the single source of the scale), overridden by the theme's `radius`. */
-function radii(loaded: LoadedTheme): EmailTheme['radius'] {
+export function radii(loaded: LoadedTheme): EmailTheme['radius'] {
   const tokens = readFileSync(require.resolve('@graal/tokens/tokens.css'), 'utf8');
   const read = (name: string): number => {
     const match = new RegExp(`--g-radius-${name}:\\s*(\\d+)px`).exec(tokens);

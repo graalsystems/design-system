@@ -32,7 +32,9 @@ the file).
 - **keycloak** writes `<out>/<name>/login/`: `theme.properties`, `resources/css/graal.css` (the structural
   CSS of `keycloak/template/`, its `<graal-tokens>` block generated from the dark-mode colours of the theme),
   the logos (`graal-logo.svg`, and `graal-logo-graphite.svg` drawn with `@graal/brand` in the theme's colours),
-  Geist from `@graal/fonts`, the theme's own fonts and logo, and the files of `--messages`. Files of the
+  Geist from `@graal/fonts`, the theme's own fonts and logo, and the files of `--messages`. The template is
+  drawn in the direction of `graal-night` (aurora, grain, gradient button, offset shadow, square corners); a
+  theme that does not extend `graal-night` gets the page without it: flat colours and its own radii. Files of the
   directory that are not generated are removed. `--check` writes nothing and fails when the directory
   differs. The role to variable table is `KEYCLOAK_MAPPING` (`--graal-signal` is the `primary` role).
   The template is exported as `@graal/outputs/keycloak/template/*`.

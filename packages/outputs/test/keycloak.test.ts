@@ -160,6 +160,46 @@ describe('keycloak output follows the theme', () => {
     rmSync(themeDir, { recursive: true, force: true });
   });
 
+  it('keeps the electric night for a theme that extends graal-night, at any depth, and only for it', async () => {
+    const themeDir = tempDir();
+    const write = (name: string, theme: object) =>
+      writeFileSync(join(themeDir, name), JSON.stringify({ schema_version: 1, ...theme }));
+    write('night.json', { id: 'night', extends: 'graal-night' });
+    write('night-child.json', { id: 'night-child', extends: './night.json' });
+    write('plain.json', { id: 'plain', extends: 'graal', radius: { control: 2, surface: 4 } });
+    write('plain-child.json', { id: 'plain-child', extends: './plain.json' });
+    write('default-radii.json', { id: 'default-radii', extends: 'graal' });
+    const cssOf = async (name: string): Promise<string> => {
+      const theme = join(themeDir, `${name}.json`);
+      const result = await cli(
+        'keycloak',
+        '--theme',
+        theme,
+        '--name',
+        name,
+        '--messages',
+        messagesDir,
+        '--out',
+        out,
+      );
+      expect(result.err).toBe('');
+      return readFileSync(join(out, name, 'login/resources/css/graal.css'), 'utf8');
+    };
+    for (const name of ['night', 'night-child']) expect(await cssOf(name)).not.toContain('Plain direction');
+    for (const name of ['plain', 'plain-child']) {
+      const css = await cssOf(name);
+      const plain = css.slice(css.indexOf('/* Plain direction'));
+      expect(css).toContain('/* Plain direction');
+      expect(plain.match(/background-image: none;/g)).toHaveLength(3);
+      expect(plain).toContain('content: none;');
+      expect(plain).toContain('box-shadow: none;');
+      expect(plain).toContain('--pf-v5-global--BorderRadius--sm: 2px;');
+      expect(plain).toContain('--pf-v5-global--BorderRadius--lg: 4px;');
+    }
+    expect(await cssOf('default-radii')).toContain('--pf-v5-global--BorderRadius--sm: 6px;');
+    rmSync(themeDir, { recursive: true, force: true });
+  });
+
   it('refuses a missing messages directory, a bad name and an unknown theme', async () => {
     const missing = await cli(
       'keycloak',
