@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
+import { generateValidators, VALIDATORS_FILE } from '../scripts/gen-validators.mjs';
 import { hasErrors } from '../src/api.js';
 import { ACME } from '../src/conformance.js';
 import { PATTERNS } from '../src/model.js';
@@ -25,6 +26,10 @@ describe('validate: the copies of the frozen files', () => {
       );
     },
   );
+
+  it('src/data/validators.ts is what the schemas compile to (run `pnpm -C packages/theme sync-data`)', async () => {
+    expect(readFileSync(VALIDATORS_FILE, 'utf8')).toBe(await generateValidators());
+  });
 
   it('the constant example equals themes/_example/theme.json', () => {
     expect(ACME).toEqual(example);
@@ -178,5 +183,32 @@ describe('validate: resolved form', () => {
       'budget.never',
       'budget.never',
     ]);
+  });
+});
+
+describe('validate: under a Content-Security-Policy without unsafe-eval', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.resetModules();
+  });
+
+  // What a browser does with `script-src 'self'`: every `new Function(...)` throws.
+  it('validates without compiling any code at run time', async () => {
+    const refused = function (): never {
+      throw new EvalError('Refused to evaluate a string as JavaScript');
+    };
+    vi.stubGlobal('Function', refused);
+    vi.stubGlobal('eval', refused);
+    vi.resetModules();
+    const fresh = await import('../src/validate.js');
+    expect(hasErrors(fresh.validate(resolved(ACME)))).toBe(false);
+    expect(hasErrors(fresh.validate(example, { form: 'source' }))).toBe(false);
+    expect(hasErrors(fresh.validate({ id: 'Not An Id' }))).toBe(true);
+  });
+
+  it('counts code points, as JSON Schema does', () => {
+    const named = (product_name: string) => ({ ...resolved(ACME), product_name });
+    expect(hasErrors(validate(named('\u{1F3C6}'.repeat(40))))).toBe(false);
+    expect(hasErrors(validate(named('\u{1F3C6}'.repeat(41))))).toBe(true);
   });
 });

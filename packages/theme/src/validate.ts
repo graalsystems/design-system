@@ -1,24 +1,14 @@
 // SPDX-License-Identifier: Apache-2.0
-import { Ajv2020 } from 'ajv/dist/2020.js';
-import type { ErrorObject, ValidateFunction } from 'ajv/dist/2020.js';
 import type { Budget, ValidateOptions, Violation } from './api.js';
 import { evaluateBudget } from './budget.js';
 import budgetData from './data/budget.json' with { type: 'json' };
-import resolvedSchema from './data/theme.resolved.schema.json' with { type: 'json' };
-import sourceSchema from './data/theme.schema.json' with { type: 'json' };
+import { validateResolved, validateSource } from './data/validators.js';
 import { isPlainObject } from './model.js';
+import type { SchemaError } from './schema-check.js';
 import { strictly, toPath, violation } from './violations.js';
 
 /** The bundled budget (data/budget.json). */
 export const bundledBudget: Budget = budgetData as unknown as Budget;
-
-const compiled: { source?: ValidateFunction; resolved?: ValidateFunction } = {};
-const compile = (form: 'source' | 'resolved'): ValidateFunction => {
-  compiled[form] ??= new Ajv2020({ allErrors: true, strict: true }).compile(
-    (form === 'source' ? sourceSchema : resolvedSchema) as object,
-  );
-  return compiled[form];
-};
 
 const unescapePointer = (segment: string): string => segment.replaceAll('~1', '/').replaceAll('~0', '~');
 
@@ -33,7 +23,7 @@ const segmentsOf = (pointer: string): (string | number)[] =>
         .map((segment) => (/^\d+$/.test(segment) ? Number(segment) : segment));
 
 /** Schema errors as violations: `schema.<keyword>`, propertyNames collapsed, one per location and keyword. */
-function schemaViolations(errors: readonly ErrorObject[]): Violation[] {
+function schemaViolations(errors: readonly SchemaError[]): Violation[] {
   const seen = new Map<string, Violation>();
   for (const error of errors) {
     // An error raised inside a propertyNames subschema carries `propertyName`: only the
@@ -84,7 +74,7 @@ function assetPaths(theme: Record<string, unknown>): [string, string][] {
 /** See api.ts. */
 export function validate(theme: unknown, opts: ValidateOptions = {}): Violation[] {
   const form = opts.form ?? 'resolved';
-  const check = compile(form);
+  const check = form === 'source' ? validateSource : validateResolved;
   const violations: Violation[] = [];
 
   const valid = check(theme);
