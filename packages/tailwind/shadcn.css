@@ -1,0 +1,104 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/*
+ * The helpers the shadcn/ui components rely on (what `shadcn/tailwind.css` provides upstream), written
+ * for the graal preset. Imported by preset.css.
+ *
+ * State variants. Each one matches the Radix attribute (`data-state="open"`) AND the bare attribute
+ * (`data-open`), the bare one only when it is not the string "false": React renders a `false` data
+ * attribute as `data-open="false"`.
+ *
+ *   data-open        [data-state="open"]      or [data-open]
+ *   data-closed      [data-state="closed"]    or [data-closed]
+ *   data-checked     [data-state="checked"]   or [data-checked]
+ *   data-unchecked   [data-state="unchecked"] or [data-unchecked]
+ *   data-active      [data-state="active"]    or [data-active]
+ *   data-disabled    [data-disabled]          (Radix sets it to "" ; "false" does not match)
+ *   data-selected    [data-selected="true"]   or [data-selected=""] (cmdk and Radix)
+ *   data-horizontal  [data-orientation="horizontal"]
+ *   data-vertical    [data-orientation="vertical"]
+ *   data-inset       [data-inset], not "false"
+ *   data-placeholder [data-placeholder], not "false" (Radix Select sets it on an empty value)
+ *
+ * `:where()` keeps their specificity at zero, so a component's own rule is never beaten by a variant.
+ */
+@custom-variant data-open {
+  &:where([data-state="open"]),
+  &:where([data-open]:not([data-open="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-closed {
+  &:where([data-state="closed"]),
+  &:where([data-closed]:not([data-closed="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-checked {
+  &:where([data-state="checked"]),
+  &:where([data-checked]:not([data-checked="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-unchecked {
+  &:where([data-state="unchecked"]),
+  &:where([data-unchecked]:not([data-unchecked="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-active {
+  &:where([data-state="active"]),
+  &:where([data-active]:not([data-active="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-disabled {
+  &:where([data-disabled]:not([data-disabled="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-selected {
+  &:where([data-selected="true"]),
+  &:where([data-selected=""]) {
+    @slot;
+  }
+}
+
+@custom-variant data-horizontal {
+  &:where([data-orientation="horizontal"]) {
+    @slot;
+  }
+}
+
+@custom-variant data-vertical {
+  &:where([data-orientation="vertical"]) {
+    @slot;
+  }
+}
+
+@custom-variant data-inset {
+  &:where([data-inset]:not([data-inset="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-placeholder {
+  &:where([data-placeholder]:not([data-placeholder="false"])) {
+    @slot;
+  }
+}
+
+/* A scrolling area without a visible scrollbar. */
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

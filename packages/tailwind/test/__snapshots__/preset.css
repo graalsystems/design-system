@@ -1,0 +1,102 @@
+@layer theme {
+  :root, :host {
+    --spacing: 0.25rem;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --default-font-family: var(--g-font-sans);
+    --default-mono-font-family: var(--g-font-mono);
+    --text-2xs: 11px;
+    --text-2xs--line-height: 16px;
+    --text-caption: 11px;
+    --text-caption--line-height: 16px;
+    --text-caption--letter-spacing: 0.06em;
+    --text-caption--font-weight: 500;
+    --animate-pulse-dot: pulse-dot 1.6s var(--ease-out) infinite;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+  .animate-pulse-dot {
+    animation: var(--animate-pulse-dot);
+  }
+  .rounded-2xl {
+    border-radius: calc(var(--g-radius-surface) * 1.25);
+  }
+  .rounded-lg {
+    border-radius: var(--g-radius-control);
+  }
+  .rounded-pill {
+    border-radius: var(--g-radius-pill);
+  }
+  .rounded-xl {
+    border-radius: var(--g-radius-surface);
+  }
+  .border-border {
+    border-color: var(--g-border);
+  }
+  .bg-background {
+    background-color: var(--g-background);
+  }
+  .bg-card {
+    background-color: var(--g-surface-1);
+  }
+  .bg-primary\/50 {
+    background-color: var(--g-primary);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--g-primary) 50%, transparent);
+    }
+  }
+  .font-title {
+    font-family: var(--g-font-title);
+  }
+  .text-caption {
+    font-size: var(--text-caption);
+    line-height: var(--tw-leading, var(--text-caption--line-height));
+    letter-spacing: var(--tw-tracking, var(--text-caption--letter-spacing));
+    font-weight: var(--tw-font-weight, var(--text-caption--font-weight));
+  }
+  .text-2xs {
+    font-size: var(--text-2xs);
+    line-height: var(--tw-leading, var(--text-2xs--line-height));
+  }
+  .text-muted-foreground {
+    color: var(--g-muted-foreground);
+  }
+  .text-primary-text {
+    color: var(--g-primary-text);
+  }
+  .shadow-md {
+    --tw-shadow: inset 0 1px 0 0 var(--tw-shadow-color, var(--g-highlight)), 0 8px 24px -8px var(--tw-shadow-color, var(--g-shadow));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .fade-in-0 {
+    --tw-enter-opacity: calc(0 / 100);
+  }
+  .slide-in-from-top-2 {
+    --tw-enter-translate-y: calc(2 * var(--spacing) * -1);
+  }
+  .zoom-in-95 {
+    --tw-enter-scale: calc(95 * 1%);
+  }
+  .dark\:bg-surface-2:where([data-mode="dark"], [data-mode="dark"] *) {
+    background-color: var(--g-surface-2);
+  }
+  .data-open\:animate-in:where([data-state="open"]), .data-open\:animate-in:where([data-open]:not([data-open="false"])) {
+    animation-name: enter;
+    animation-duration: var(--tw-animation-duration, var(--tw-duration, 150ms));
+    animation-timing-function: var(--tw-ease, ease);
+    animation-delay: var(--tw-animation-delay, 0s);
+    animation-fill-mode: var(--tw-animation-fill-mode, none);
+    --tw-enter-opacity: initial;
+    --tw-enter-scale: initial;
+    --tw-enter-rotate: initial;
+    --tw-enter-translate-x: initial;
+    --tw-enter-translate-y: initial;
+  }
+}

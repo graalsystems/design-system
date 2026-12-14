@@ -1,0 +1,63 @@
+{
+  "name": "@graalsystems/icons",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Technology icons for graal products (P2, off the critical path).",
+  "license": "Apache-2.0",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/graalsystems/design-system.git",
+    "directory": "packages/icons"
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run --passWithNoTests",
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "dependencies": {
+    "@graalsystems/react": "workspace:*",
+    "lucide-react": "1.48.0"
+  },
+  "peerDependencies": {
+    "react": ">=19",
+    "react-dom": ">=19"
+  },
+  "devDependencies": {
+    "@iconify-json/arcticons": "1.2.59",
+    "@iconify-json/bx": "1.2.3",
+    "@iconify-json/carbon": "1.2.29",
+    "@iconify-json/cib": "1.2.3",
+    "@iconify-json/codicon": "1.2.77",
+    "@iconify-json/eos-icons": "1.2.4",
+    "@iconify-json/file-icons": "1.2.2",
+    "@iconify-json/ic": "1.2.4",
+    "@iconify-json/icon-park-outline": "1.2.4",
+    "@iconify-json/logos": "1.2.18",
+    "@iconify-json/maki": "1.2.6",
+    "@iconify-json/mdi": "1.2.3",
+    "@iconify-json/simple-icons": "1.2.101",
+    "@iconify-json/vscode-icons": "1.2.95",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@types/node": "24.13.6",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "jsdom": "30.1.1",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "vitest": "5.0.1"
+  }
+}

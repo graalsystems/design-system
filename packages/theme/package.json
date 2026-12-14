@@ -1,0 +1,55 @@
+{
+  "name": "@graalsystems/theme",
+  "version": "0.1.0",
+  "description": "graal theme contract: schemas, validate, resolve, toCss, budget and the graal-theme CLI.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/graalsystems/design-system.git",
+    "directory": "packages/theme"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./dom": {
+      "types": "./dist/dom.d.ts",
+      "default": "./dist/dom.js"
+    },
+    "./theme.schema.json": "./schema/theme.schema.json",
+    "./theme.resolved.schema.json": "./schema/theme.resolved.schema.json",
+    "./budget.json": "./budget.json",
+    "./data/*": "./dist/data/*",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "graal-theme": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "schema",
+    "budget.json"
+  ],
+  "scripts": {
+    "sync-data": "node scripts/sync-data.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run --passWithNoTests",
+    "build": "tsc -p tsconfig.build.json && node scripts/build-data.mjs"
+  },
+  "dependencies": {
+    "@graalsystems/tokens": "workspace:*",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "24.13.6",
+    "vitest": "5.0.1"
+  }
+}

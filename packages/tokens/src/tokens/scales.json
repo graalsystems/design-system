@@ -1,0 +1,42 @@
+{
+  "$description": "Non-colour scales. Names and defaults follow the `scales` of roles.json (checked by a test). Text sizes and motion are fixed and live in the Tailwind preset and in the JS motion constants.",
+  "radius": {
+    "control": {
+      "$type": "dimension",
+      "$value": "6px",
+      "$description": "Controls (buttons, inputs)."
+    },
+    "surface": {
+      "$type": "dimension",
+      "$value": "8px",
+      "$description": "Surfaces (cards, dialogs)."
+    },
+    "pill": {
+      "$type": "dimension",
+      "$value": "9999px",
+      "$description": "Pills (badges, chips, bars)."
+    }
+  },
+  "font": {
+    "sans": {
+      "$type": "fontFamily",
+      "$value": "\"Geist Variable\", ui-sans-serif, system-ui, sans-serif",
+      "$description": "Interface font."
+    },
+    "mono": {
+      "$type": "fontFamily",
+      "$value": "\"Geist Mono Variable\", ui-monospace, \"SFMono-Regular\", Menlo, monospace",
+      "$description": "Monospace font (not overridable)."
+    },
+    "title": {
+      "$type": "fontFamily",
+      "$value": "var(--g-font-sans)",
+      "$description": "Title font: the interface font unless a theme overrides it."
+    },
+    "title-weight": {
+      "$type": "fontWeight",
+      "$value": 600,
+      "$description": "Weight of titles."
+    }
+  }
+}

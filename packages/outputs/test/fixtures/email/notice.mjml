@@ -1,0 +1,21 @@
+<mjml>
+  <mj-head>
+    <mj-title>Notice</mj-title>
+    <!-- graal:mj-head -->
+  </mj-head>
+  <mj-body>
+    <mj-section>
+      <mj-column>
+        <mj-text>
+          <h1>Your report is ready</h1>
+          <p>Open it in the console: <a href="https://console.example.invalid/reports/1">report 1</a>.</p>
+          <p>Reference <code>RPT-0001</code></p>
+        </mj-text>
+        <mj-text mj-class="g-muted">Generated automatically.</mj-text>
+        <mj-text mj-class="g-danger">One step failed.</mj-text>
+        <mj-divider />
+        <mj-button href="https://console.example.invalid/reports/1">Open the report</mj-button>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

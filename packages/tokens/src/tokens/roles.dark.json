@@ -1,0 +1,263 @@
+{
+  "$description": "Colour roles that have a literal value in dark mode (derived roles are formulas in roles.json).",
+  "surface": {
+    "background": {
+      "$value": "oklch(0.16 0.006 264)",
+      "$type": "color"
+    },
+    "surface-1": {
+      "$value": "oklch(0.185 0.008 264)",
+      "$type": "color"
+    },
+    "surface-2": {
+      "$value": "oklch(0.215 0.009 264)",
+      "$type": "color"
+    },
+    "surface-3": {
+      "$value": "oklch(0.25 0.011 264)",
+      "$type": "color"
+    },
+    "sidebar": {
+      "$value": "oklch(0.14 0.006 264)",
+      "$type": "color"
+    }
+  },
+  "line": {
+    "border": {
+      "$value": "oklch(0.275 0.01 264)",
+      "$type": "color"
+    },
+    "input": {
+      "$value": "oklch(0.5 0.016 264)",
+      "$type": "color"
+    }
+  },
+  "text": {
+    "foreground": {
+      "$value": "oklch(0.95 0.004 264)",
+      "$type": "color"
+    },
+    "muted-foreground": {
+      "$value": "oklch(0.72 0.014 264)",
+      "$type": "color"
+    },
+    "subtle-foreground": {
+      "$value": "oklch(0.56 0.014 264)",
+      "$type": "color"
+    }
+  },
+  "accent": {
+    "primary": {
+      "$value": "oklch(0.56 0.19 281)",
+      "$type": "color"
+    },
+    "primary-foreground": {
+      "$value": "oklch(1 0 0)",
+      "$type": "color"
+    },
+    "primary-text": {
+      "$value": "oklch(0.79 0.105 281)",
+      "$type": "color"
+    }
+  },
+  "agent": {
+    "agent": {
+      "$value": "oklch(0.76 0.15 322)",
+      "$type": "color"
+    }
+  },
+  "status": {
+    "success": {
+      "$value": "oklch(0.773 0.153 163.2)",
+      "$type": "color"
+    },
+    "info": {
+      "$value": "oklch(0.714 0.143 254.6)",
+      "$type": "color"
+    },
+    "warning": {
+      "$value": "oklch(0.785 0.154 60.7)",
+      "$type": "color"
+    },
+    "danger": {
+      "$value": "oklch(0.7 0.191 23.4)",
+      "$type": "color"
+    },
+    "scheduled": {
+      "$value": "oklch(0.84 0.14 85)",
+      "$type": "color"
+    }
+  },
+  "identity": {
+    "cat-1": {
+      "$value": "oklch(0.544 0.191 267)",
+      "$type": "color"
+    },
+    "cat-1-text": {
+      "$value": "oklch(0.776 0.113 273)",
+      "$type": "color"
+    },
+    "cat-2": {
+      "$value": "oklch(0.649 0.114 182)",
+      "$type": "color"
+    },
+    "cat-2-text": {
+      "$value": "oklch(0.789 0.147 175.7)",
+      "$type": "color"
+    },
+    "cat-3": {
+      "$value": "oklch(0.854 0.157 84.1)",
+      "$type": "color"
+    },
+    "cat-3-text": {
+      "$value": "oklch(0.862 0.172 89)",
+      "$type": "color"
+    },
+    "cat-4": {
+      "$value": "oklch(0.617 0.208 346)",
+      "$type": "color"
+    },
+    "cat-4-text": {
+      "$value": "oklch(0.785 0.154 347)",
+      "$type": "color"
+    },
+    "cat-5": {
+      "$value": "oklch(0.66 0.121 221.7)",
+      "$type": "color"
+    },
+    "cat-5-text": {
+      "$value": "oklch(0.785 0.116 213.8)",
+      "$type": "color"
+    },
+    "cat-6": {
+      "$value": "oklch(0.651 0.147 147.4)",
+      "$type": "color"
+    },
+    "cat-6-text": {
+      "$value": "oklch(0.78 0.142 148.5)",
+      "$type": "color"
+    },
+    "cat-7": {
+      "$value": "oklch(0.691 0.191 45)",
+      "$type": "color"
+    },
+    "cat-7-text": {
+      "$value": "oklch(0.789 0.143 56.2)",
+      "$type": "color"
+    },
+    "cat-8": {
+      "$value": "oklch(0.542 0.179 288)",
+      "$type": "color"
+    },
+    "cat-8-text": {
+      "$value": "oklch(0.778 0.124 293.2)",
+      "$type": "color"
+    }
+  },
+  "series": {
+    "chart-1": {
+      "$value": "oklch(0.899 0.201 123.1)",
+      "$type": "color"
+    },
+    "chart-2": {
+      "$value": "oklch(0.62 0.19 258)",
+      "$type": "color"
+    },
+    "chart-3": {
+      "$value": "oklch(0.64 0.24 349)",
+      "$type": "color"
+    },
+    "chart-4": {
+      "$value": "oklch(0.76 0.16 58)",
+      "$type": "color"
+    },
+    "chart-5": {
+      "$value": "oklch(0.8 0.12 190)",
+      "$type": "color"
+    }
+  },
+  "ansi": {
+    "ansi-black": {
+      "$value": "oklch(0.6 0.008 286)",
+      "$type": "color"
+    },
+    "ansi-red": {
+      "$value": "oklch(0.7 0.18 25)",
+      "$type": "color"
+    },
+    "ansi-green": {
+      "$value": "oklch(0.76 0.15 155)",
+      "$type": "color"
+    },
+    "ansi-yellow": {
+      "$value": "oklch(0.84 0.14 92)",
+      "$type": "color"
+    },
+    "ansi-blue": {
+      "$value": "oklch(0.72 0.125 245)",
+      "$type": "color"
+    },
+    "ansi-magenta": {
+      "$value": "oklch(0.74 0.16 330)",
+      "$type": "color"
+    },
+    "ansi-cyan": {
+      "$value": "oklch(0.8 0.11 200)",
+      "$type": "color"
+    },
+    "ansi-white": {
+      "$value": "oklch(0.88 0.005 286)",
+      "$type": "color"
+    },
+    "ansi-bright-black": {
+      "$value": "oklch(0.68 0.008 286)",
+      "$type": "color"
+    },
+    "ansi-bright-red": {
+      "$value": "oklch(0.77 0.135 25)",
+      "$type": "color"
+    },
+    "ansi-bright-green": {
+      "$value": "oklch(0.84 0.14 155)",
+      "$type": "color"
+    },
+    "ansi-bright-yellow": {
+      "$value": "oklch(0.91 0.13 97)",
+      "$type": "color"
+    },
+    "ansi-bright-blue": {
+      "$value": "oklch(0.8 0.108 245)",
+      "$type": "color"
+    },
+    "ansi-bright-magenta": {
+      "$value": "oklch(0.82 0.13 330)",
+      "$type": "color"
+    },
+    "ansi-bright-cyan": {
+      "$value": "oklch(0.88 0.1 200)",
+      "$type": "color"
+    },
+    "ansi-bright-white": {
+      "$value": "oklch(0.985 0 0)",
+      "$type": "color"
+    }
+  },
+  "elevation": {
+    "overlay": {
+      "$value": "oklch(0.1 0.003 285.8 / 0.72)",
+      "$type": "color"
+    },
+    "highlight": {
+      "$value": "oklch(1 0 0 / 0.04)",
+      "$type": "color"
+    },
+    "shadow": {
+      "$value": "oklch(0 0 0 / 0)",
+      "$type": "color"
+    },
+    "shadow-soft": {
+      "$value": "oklch(0 0 0 / 0)",
+      "$type": "color"
+    }
+  }
+}

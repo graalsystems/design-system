@@ -1,0 +1,223 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/*
+ * Compatibility layer for code written against the former `--tranibor-*` tokens and utility names of
+ * the web console. Import it AFTER preset.css:
+ *
+ *   @import "tailwindcss";
+ *   @import "@graalsystems/tailwind/preset.css";
+ *   @import "@graalsystems/tailwind/compat/tranibor.css";
+ *
+ * - `--tranibor-<name>` (every colour role the console declared, plus the font, easing and leading
+ *   aliases) is redeclared as `var(--g-<role>)` on `:root, [data-mode], [data-theme]`, so it
+ *   re-resolves inside a nested island. `--tranibor-shadow-raised` is kept too.
+ * - The utility names that do not collide with the preset are added (`bg-surface`, `text-ink-muted`,
+ *   `border-line`, `bg-running-soft`, `text-succeeded-ink`, `bg-cat-3-soft`, `bg-agent-soft`, ...).
+ * - Radii follow the console's manner: `rounded-sm` and `rounded` are controls, `rounded-md` and up
+ *   are surfaces; `rounded-panel`, `rounded-nav-item` and `rounded-tile` are derived from the surface
+ *   radius and capped at their former size.
+ *
+ * COLLIDING NAMES, deliberately NOT provided here (they mean something else in the preset, so a
+ * silent alias would repaint the page wrongly; a codemod renames them):
+ *
+ *   accent, accent-ink, accent-strong, accent-soft, accent-line, accent-hover
+ *       the console's action colour; in the preset `accent` is the shadcn neutral highlight
+ *       (surface-3). Rename to `primary`, `primary-foreground`, `primary-text`, `primary-subtle`,
+ *       `primary-line`, `primary-hover`.
+ *   danger
+ *       the console's red TEXT; in the preset `danger` is the solid red. Rename to `danger-text`.
+ *   info
+ *       the console's blue TEXT; in the preset `info` is the solid blue. Rename to `info-text`.
+ *
+ * `dark:` follows `data-mode` in the preset; the console's `data-theme="dark"` switch must move to
+ * `data-mode` when the console adopts the preset.
+ *
+ * The lines between the `gen:` markers are generated from packages/tokens/src/roles.json
+ * (`node scripts/gen-css.mjs`, `legacy.tranibor`); test/drift.test.ts fails if they are stale.
+ */
+@theme inline {
+  /* gen:tranibor-theme:begin */
+  --color-surface: var(--g-background);
+  --color-raised: var(--g-surface-1);
+  --color-surface-muted: var(--g-surface-2);
+  --color-surface-sunken: var(--g-surface-2);
+  --color-line: var(--g-border);
+  --color-line-strong: var(--g-input);
+  --color-focus: var(--g-ring);
+  --color-ink: var(--g-foreground);
+  --color-ink-muted: var(--g-muted-foreground);
+  --color-ink-subtle: var(--g-subtle-foreground);
+  --color-ink-placeholder: var(--g-subtle-foreground);
+  --color-inverse: var(--g-primary);
+  --color-inverse-ink: var(--g-primary-foreground);
+  --color-inverse-hover: var(--g-primary-hover);
+  --color-agent-ink: var(--g-agent-text);
+  --color-agent-soft: var(--g-agent-subtle);
+  --color-ok: var(--g-success-text);
+  --color-warn: var(--g-warning-text);
+  --color-info-soft: var(--g-info-subtle);
+  --color-running: var(--g-info);
+  --color-running-ink: var(--g-info-text);
+  --color-running-soft: var(--g-info-subtle);
+  --color-running-line: var(--g-info-line);
+  --color-waiting: var(--g-scheduled);
+  --color-waiting-ink: var(--g-scheduled-text);
+  --color-waiting-soft: var(--g-scheduled-subtle);
+  --color-waiting-line: var(--g-scheduled-line);
+  --color-succeeded: var(--g-success);
+  --color-succeeded-ink: var(--g-success-text);
+  --color-succeeded-soft: var(--g-success-subtle);
+  --color-succeeded-line: var(--g-success-line);
+  --color-failed: var(--g-danger);
+  --color-failed-ink: var(--g-danger-text);
+  --color-failed-soft: var(--g-danger-subtle);
+  --color-failed-line: var(--g-danger-line);
+  --color-retrying: var(--g-warning);
+  --color-retrying-ink: var(--g-warning-text);
+  --color-retrying-soft: var(--g-warning-subtle);
+  --color-retrying-line: var(--g-warning-line);
+  --color-neutral-ink: var(--g-neutral-text);
+  --color-neutral-soft: var(--g-neutral-subtle);
+  --color-cat-1-ink: var(--g-cat-1-text);
+  --color-cat-1-soft: var(--g-cat-1-subtle);
+  --color-cat-2-ink: var(--g-cat-2-text);
+  --color-cat-2-soft: var(--g-cat-2-subtle);
+  --color-cat-3-ink: var(--g-cat-3-text);
+  --color-cat-3-soft: var(--g-cat-3-subtle);
+  --color-cat-4-ink: var(--g-cat-4-text);
+  --color-cat-4-soft: var(--g-cat-4-subtle);
+  --color-cat-5-ink: var(--g-cat-5-text);
+  --color-cat-5-soft: var(--g-cat-5-subtle);
+  --color-cat-6-ink: var(--g-cat-6-text);
+  --color-cat-6-soft: var(--g-cat-6-subtle);
+  --color-cat-7-ink: var(--g-cat-7-text);
+  --color-cat-7-soft: var(--g-cat-7-subtle);
+  --color-cat-8-ink: var(--g-cat-8-text);
+  --color-cat-8-soft: var(--g-cat-8-subtle);
+  /* gen:tranibor-theme:end */
+
+  /* The three actors of a run: a human, the platform, an agent (`bg-agent` is in the preset). */
+  --color-human: var(--g-foreground);
+  --color-system: var(--g-muted-foreground);
+
+  --shadow-raised: var(--tranibor-shadow-raised);
+  --ease-standard: var(--tranibor-easing);
+
+  /* Console radii: sm and the base are controls, md and up are surfaces. */
+  --radius: var(--g-radius-control);
+  --radius-sm: var(--g-radius-control);
+  --radius-md: var(--g-radius-surface);
+  --radius-lg: var(--g-radius-surface);
+  --radius-xl: var(--g-radius-surface);
+  --radius-2xl: var(--g-radius-surface);
+  --radius-3xl: var(--g-radius-surface);
+  --radius-4xl: var(--g-radius-surface);
+  --radius-panel: min(14px, calc(var(--g-radius-surface) * 7 / 3));
+  --radius-nav-item: min(9px, calc(var(--g-radius-surface) * 3 / 2));
+  --radius-tile: min(7px, calc(var(--g-radius-surface) * 7 / 6));
+}
+
+@layer base {
+  :root,
+  [data-mode],
+  [data-theme] {
+    /* gen:tranibor-vars:begin */
+    --tranibor-surface: var(--g-background);
+    --tranibor-raised: var(--g-surface-1);
+    --tranibor-surface-muted: var(--g-surface-2);
+    --tranibor-surface-sunken: var(--g-surface-2);
+    --tranibor-sidebar: var(--g-sidebar);
+    --tranibor-line: var(--g-border);
+    --tranibor-line-strong: var(--g-input);
+    --tranibor-focus: var(--g-ring);
+    --tranibor-ink: var(--g-foreground);
+    --tranibor-ink-muted: var(--g-muted-foreground);
+    --tranibor-ink-subtle: var(--g-subtle-foreground);
+    --tranibor-ink-placeholder: var(--g-subtle-foreground);
+    --tranibor-accent: var(--g-primary);
+    --tranibor-accent-ink: var(--g-primary-foreground);
+    --tranibor-accent-strong: var(--g-primary-text);
+    --tranibor-accent-soft: var(--g-primary-subtle);
+    --tranibor-accent-line: var(--g-primary-line);
+    --tranibor-accent-hover: var(--g-primary-hover);
+    --tranibor-inverse: var(--g-primary);
+    --tranibor-inverse-ink: var(--g-primary-foreground);
+    --tranibor-inverse-hover: var(--g-primary-hover);
+    --tranibor-agent-solid: var(--g-agent);
+    --tranibor-agent-ink: var(--g-agent-text);
+    --tranibor-agent-soft: var(--g-agent-subtle);
+    --tranibor-agent-line: var(--g-agent-line);
+    --tranibor-ok: var(--g-success-text);
+    --tranibor-warn: var(--g-warning-text);
+    --tranibor-danger: var(--g-danger-text);
+    --tranibor-info: var(--g-info-text);
+    --tranibor-info-soft: var(--g-info-subtle);
+    --tranibor-info-line: var(--g-info-line);
+    --tranibor-scroll-hint: var(--g-scroll-hint);
+    --tranibor-running-solid: var(--g-info);
+    --tranibor-running-ink: var(--g-info-text);
+    --tranibor-running-soft: var(--g-info-subtle);
+    --tranibor-running-line: var(--g-info-line);
+    --tranibor-waiting-solid: var(--g-scheduled);
+    --tranibor-waiting-ink: var(--g-scheduled-text);
+    --tranibor-waiting-soft: var(--g-scheduled-subtle);
+    --tranibor-waiting-line: var(--g-scheduled-line);
+    --tranibor-succeeded-solid: var(--g-success);
+    --tranibor-succeeded-ink: var(--g-success-text);
+    --tranibor-succeeded-soft: var(--g-success-subtle);
+    --tranibor-succeeded-line: var(--g-success-line);
+    --tranibor-failed-solid: var(--g-danger);
+    --tranibor-failed-ink: var(--g-danger-text);
+    --tranibor-failed-soft: var(--g-danger-subtle);
+    --tranibor-failed-line: var(--g-danger-line);
+    --tranibor-retrying-solid: var(--g-warning);
+    --tranibor-retrying-ink: var(--g-warning-text);
+    --tranibor-retrying-soft: var(--g-warning-subtle);
+    --tranibor-retrying-line: var(--g-warning-line);
+    --tranibor-neutral-solid: var(--g-neutral);
+    --tranibor-neutral-ink: var(--g-neutral-text);
+    --tranibor-neutral-soft: var(--g-neutral-subtle);
+    --tranibor-neutral-line: var(--g-neutral-line);
+    --tranibor-cat-1-solid: var(--g-cat-1);
+    --tranibor-cat-1-ink: var(--g-cat-1-text);
+    --tranibor-cat-1-soft: var(--g-cat-1-subtle);
+    --tranibor-cat-1-line: var(--g-cat-1-line);
+    --tranibor-cat-2-solid: var(--g-cat-2);
+    --tranibor-cat-2-ink: var(--g-cat-2-text);
+    --tranibor-cat-2-soft: var(--g-cat-2-subtle);
+    --tranibor-cat-2-line: var(--g-cat-2-line);
+    --tranibor-cat-3-solid: var(--g-cat-3);
+    --tranibor-cat-3-ink: var(--g-cat-3-text);
+    --tranibor-cat-3-soft: var(--g-cat-3-subtle);
+    --tranibor-cat-3-line: var(--g-cat-3-line);
+    --tranibor-cat-4-solid: var(--g-cat-4);
+    --tranibor-cat-4-ink: var(--g-cat-4-text);
+    --tranibor-cat-4-soft: var(--g-cat-4-subtle);
+    --tranibor-cat-4-line: var(--g-cat-4-line);
+    --tranibor-cat-5-solid: var(--g-cat-5);
+    --tranibor-cat-5-ink: var(--g-cat-5-text);
+    --tranibor-cat-5-soft: var(--g-cat-5-subtle);
+    --tranibor-cat-5-line: var(--g-cat-5-line);
+    --tranibor-cat-6-solid: var(--g-cat-6);
+    --tranibor-cat-6-ink: var(--g-cat-6-text);
+    --tranibor-cat-6-soft: var(--g-cat-6-subtle);
+    --tranibor-cat-6-line: var(--g-cat-6-line);
+    --tranibor-cat-7-solid: var(--g-cat-7);
+    --tranibor-cat-7-ink: var(--g-cat-7-text);
+    --tranibor-cat-7-soft: var(--g-cat-7-subtle);
+    --tranibor-cat-7-line: var(--g-cat-7-line);
+    --tranibor-cat-8-solid: var(--g-cat-8);
+    --tranibor-cat-8-ink: var(--g-cat-8-text);
+    --tranibor-cat-8-soft: var(--g-cat-8-subtle);
+    --tranibor-cat-8-line: var(--g-cat-8-line);
+    /* gen:tranibor-vars:end */
+
+    --tranibor-font-sans: var(--g-font-sans);
+    --tranibor-font-mono: var(--g-font-mono);
+    --tranibor-font-title: var(--g-font-title);
+    --tranibor-font-title-weight: var(--g-font-title-weight);
+    --tranibor-easing: var(--ease-out);
+    --tranibor-leading-body: 1.5;
+    /* No shadow in dark (the soft shadow role is transparent there), a short one in light. */
+    --tranibor-shadow-raised: 0 1px 2px 0 var(--g-shadow-soft);
+  }
+}

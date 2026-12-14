@@ -1,0 +1,74 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`graal-outputs email > writes the head of the graal theme (snapshot) 1`] = `
+"<mj-attributes>
+  <mj-all font-family="'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" />
+  <mj-body background-color="#fbfcfd" />
+  <mj-text color="#13161d" font-size="15px" line-height="24px" />
+  <mj-button background-color="#594bd3" color="#ffffff" border="none" border-radius="6px" font-size="15px" font-weight="600" inner-padding="10px 20px" />
+  <mj-divider border-color="#dfe1e5" border-width="1px" />
+  <mj-table color="#13161d" />
+  <mj-class name="g-surface" background-color="#ffffff" border="1px solid #dfe1e5" border-radius="8px" />
+  <mj-class name="g-muted" color="#585e68" />
+  <mj-class name="g-subtle" color="#858992" font-size="13px" />
+  <mj-class name="g-mono" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" />
+  <mj-class name="g-success" color="#007453" />
+  <mj-class name="g-info" color="#0c63c4" />
+  <mj-class name="g-warning" color="#a94702" />
+  <mj-class name="g-danger" color="#c4232b" />
+  <mj-class name="g-agent" color="#9827a0" />
+</mj-attributes>
+<mj-style>
+  a { color: #5648d0; }
+  h1, h2, h3 { color: #13161d; font-weight: 600; }
+  code, .g-code { font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace; background-color: #f3f4f7; border-radius: 6px; padding: 1px 4px; }
+  .g-alert-info { background-color: #dbe7f7; }
+  .g-alert-success { background-color: #dce9e4; }
+  .g-alert-warning { background-color: #f3e3dc; }
+  .g-alert-danger { background-color: #f8e0df; }
+  .g-alert-agent { background-color: #efdff1; }
+</mj-style>
+"
+`;
+
+exports[`graal-outputs email > writes the head of the graal theme (snapshot) 2`] = `
+"{
+  "schema_version": 1,
+  "theme": "graal",
+  "product_name": "graal",
+  "mode": "light",
+  "colors": {
+    "background": "#fbfcfd",
+    "surface": "#ffffff",
+    "surface-muted": "#f3f4f7",
+    "border": "#dfe1e5",
+    "foreground": "#13161d",
+    "muted": "#585e68",
+    "subtle": "#858992",
+    "primary": "#594bd3",
+    "primary-foreground": "#ffffff",
+    "link": "#5648d0",
+    "success": "#007453",
+    "success-subtle": "#dce9e4",
+    "info": "#0c63c4",
+    "info-subtle": "#dbe7f7",
+    "warning": "#a94702",
+    "warning-subtle": "#f3e3dc",
+    "danger": "#c4232b",
+    "danger-subtle": "#f8e0df",
+    "agent": "#9827a0",
+    "agent-subtle": "#efdff1"
+  },
+  "fonts": {
+    "sans": "'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+    "mono": "'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
+  },
+  "radius": {
+    "control": 6,
+    "surface": 8,
+    "pill": 9999
+  },
+  "logo": null
+}
+"
+`;

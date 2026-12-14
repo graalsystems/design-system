@@ -1,0 +1,238 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/*
+ * @graalsystems/tailwind preset: the graal roles as Tailwind 4 utilities.
+ *
+ * Import it AFTER Tailwind and BEFORE the components' stylesheet:
+ *
+ *   @import "tailwindcss";
+ *   @import "@graalsystems/tailwind/preset.css";
+ *   @import "@graalsystems/tailwind/base.css";
+ *
+ * - `@graalsystems/tokens/tokens.css` declares the runtime variables (`--g-<role>`, `--g-radius-*`,
+ *   `--g-font-*`) on `:root`, `[data-mode="dark"]` and `[data-mode="light"]`.
+ * - Every colour, font and radius utility is declared `inline`: it reads `var(--g-*)` on the element
+ *   that carries it, so a nested `data-mode` or `data-theme` island recolours its own subtree.
+ * - The radius scale is multiplicative from `--g-radius-control` and `--g-radius-surface`: a theme with
+ *   both at 0 squares everything but `rounded-pill` and `rounded-full`, with no list to maintain.
+ * - `shadcn.css` (state variants, `no-scrollbar`) and `animate.css` (enter and exit animations) are imported.
+ * - Text sizes, shadows and motion are fixed (not overridable by a theme).
+ *
+ * The `--color-<role>` lines are generated from packages/tokens/src/roles.json
+ * (`node scripts/gen-css.mjs`); test/drift.test.ts fails if they are stale.
+ */
+@import "@graalsystems/tokens/tokens.css";
+@import "./shadcn.css";
+@import "./animate.css";
+
+@custom-variant dark (&:where([data-mode="dark"], [data-mode="dark"] *));
+
+@theme inline {
+  /* Only the graal roles exist: `bg-red-500` and `font-serif` generate nothing. */
+  --color-*: initial;
+  --font-*: initial;
+
+  /* One colour per role. */
+  /* gen:colors:begin */
+  --color-background: var(--g-background);
+  --color-surface-1: var(--g-surface-1);
+  --color-surface-2: var(--g-surface-2);
+  --color-surface-3: var(--g-surface-3);
+  --color-sidebar: var(--g-sidebar);
+  --color-popover: var(--g-popover);
+  --color-border: var(--g-border);
+  --color-input: var(--g-input);
+  --color-ring: var(--g-ring);
+  --color-foreground: var(--g-foreground);
+  --color-muted-foreground: var(--g-muted-foreground);
+  --color-subtle-foreground: var(--g-subtle-foreground);
+  --color-primary: var(--g-primary);
+  --color-primary-foreground: var(--g-primary-foreground);
+  --color-primary-text: var(--g-primary-text);
+  --color-primary-subtle: var(--g-primary-subtle);
+  --color-primary-line: var(--g-primary-line);
+  --color-primary-hover: var(--g-primary-hover);
+  --color-agent: var(--g-agent);
+  --color-agent-foreground: var(--g-agent-foreground);
+  --color-agent-text: var(--g-agent-text);
+  --color-agent-subtle: var(--g-agent-subtle);
+  --color-agent-line: var(--g-agent-line);
+  --color-success: var(--g-success);
+  --color-success-text: var(--g-success-text);
+  --color-success-subtle: var(--g-success-subtle);
+  --color-success-line: var(--g-success-line);
+  --color-info: var(--g-info);
+  --color-info-text: var(--g-info-text);
+  --color-info-subtle: var(--g-info-subtle);
+  --color-info-line: var(--g-info-line);
+  --color-warning: var(--g-warning);
+  --color-warning-text: var(--g-warning-text);
+  --color-warning-subtle: var(--g-warning-subtle);
+  --color-warning-line: var(--g-warning-line);
+  --color-danger: var(--g-danger);
+  --color-danger-text: var(--g-danger-text);
+  --color-danger-subtle: var(--g-danger-subtle);
+  --color-danger-line: var(--g-danger-line);
+  --color-danger-foreground: var(--g-danger-foreground);
+  --color-scheduled: var(--g-scheduled);
+  --color-scheduled-text: var(--g-scheduled-text);
+  --color-scheduled-subtle: var(--g-scheduled-subtle);
+  --color-scheduled-line: var(--g-scheduled-line);
+  --color-neutral: var(--g-neutral);
+  --color-neutral-text: var(--g-neutral-text);
+  --color-neutral-subtle: var(--g-neutral-subtle);
+  --color-neutral-line: var(--g-neutral-line);
+  --color-cat-1: var(--g-cat-1);
+  --color-cat-1-text: var(--g-cat-1-text);
+  --color-cat-1-subtle: var(--g-cat-1-subtle);
+  --color-cat-1-line: var(--g-cat-1-line);
+  --color-cat-2: var(--g-cat-2);
+  --color-cat-2-text: var(--g-cat-2-text);
+  --color-cat-2-subtle: var(--g-cat-2-subtle);
+  --color-cat-2-line: var(--g-cat-2-line);
+  --color-cat-3: var(--g-cat-3);
+  --color-cat-3-text: var(--g-cat-3-text);
+  --color-cat-3-subtle: var(--g-cat-3-subtle);
+  --color-cat-3-line: var(--g-cat-3-line);
+  --color-cat-4: var(--g-cat-4);
+  --color-cat-4-text: var(--g-cat-4-text);
+  --color-cat-4-subtle: var(--g-cat-4-subtle);
+  --color-cat-4-line: var(--g-cat-4-line);
+  --color-cat-5: var(--g-cat-5);
+  --color-cat-5-text: var(--g-cat-5-text);
+  --color-cat-5-subtle: var(--g-cat-5-subtle);
+  --color-cat-5-line: var(--g-cat-5-line);
+  --color-cat-6: var(--g-cat-6);
+  --color-cat-6-text: var(--g-cat-6-text);
+  --color-cat-6-subtle: var(--g-cat-6-subtle);
+  --color-cat-6-line: var(--g-cat-6-line);
+  --color-cat-7: var(--g-cat-7);
+  --color-cat-7-text: var(--g-cat-7-text);
+  --color-cat-7-subtle: var(--g-cat-7-subtle);
+  --color-cat-7-line: var(--g-cat-7-line);
+  --color-cat-8: var(--g-cat-8);
+  --color-cat-8-text: var(--g-cat-8-text);
+  --color-cat-8-subtle: var(--g-cat-8-subtle);
+  --color-cat-8-line: var(--g-cat-8-line);
+  --color-chart-1: var(--g-chart-1);
+  --color-chart-2: var(--g-chart-2);
+  --color-chart-3: var(--g-chart-3);
+  --color-chart-4: var(--g-chart-4);
+  --color-chart-5: var(--g-chart-5);
+  --color-ansi-black: var(--g-ansi-black);
+  --color-ansi-red: var(--g-ansi-red);
+  --color-ansi-green: var(--g-ansi-green);
+  --color-ansi-yellow: var(--g-ansi-yellow);
+  --color-ansi-blue: var(--g-ansi-blue);
+  --color-ansi-magenta: var(--g-ansi-magenta);
+  --color-ansi-cyan: var(--g-ansi-cyan);
+  --color-ansi-white: var(--g-ansi-white);
+  --color-ansi-bright-black: var(--g-ansi-bright-black);
+  --color-ansi-bright-red: var(--g-ansi-bright-red);
+  --color-ansi-bright-green: var(--g-ansi-bright-green);
+  --color-ansi-bright-yellow: var(--g-ansi-bright-yellow);
+  --color-ansi-bright-blue: var(--g-ansi-bright-blue);
+  --color-ansi-bright-magenta: var(--g-ansi-bright-magenta);
+  --color-ansi-bright-cyan: var(--g-ansi-bright-cyan);
+  --color-ansi-bright-white: var(--g-ansi-bright-white);
+  --color-overlay: var(--g-overlay);
+  --color-highlight: var(--g-highlight);
+  --color-shadow: var(--g-shadow);
+  --color-shadow-soft: var(--g-shadow-soft);
+  --color-scroll-hint: var(--g-scroll-hint);
+  /* gen:colors:end */
+
+  /* shadcn/ui names, pointed at the roles (the set lacydon's tokens.css has always had). */
+  --color-card: var(--g-surface-1);
+  --color-card-foreground: var(--g-foreground);
+  --color-popover-foreground: var(--g-foreground);
+  --color-secondary: var(--g-surface-2);
+  --color-secondary-foreground: var(--g-foreground);
+  --color-muted: var(--g-surface-2);
+  --color-accent: var(--g-surface-3);
+  --color-accent-foreground: var(--g-foreground);
+  --color-destructive: var(--g-danger);
+  --color-destructive-foreground: var(--g-danger-foreground);
+  --color-sidebar-foreground: var(--g-muted-foreground);
+  --color-sidebar-primary: var(--g-primary);
+  --color-sidebar-primary-foreground: var(--g-primary-foreground);
+  --color-sidebar-accent: var(--g-surface-3);
+  --color-sidebar-accent-foreground: var(--g-foreground);
+  --color-sidebar-border: var(--g-border);
+  --color-sidebar-ring: var(--g-ring);
+
+  /* Fonts: sans for what is read, mono for identifiers, timestamps and code, title for h1 to h3. */
+  --font-sans: var(--g-font-sans);
+  --font-mono: var(--g-font-mono);
+  --font-title: var(--g-font-title);
+
+  /*
+   * Radii: multiplicative. With the defaults (control 6 px, surface 8 px) they read
+   * 2, 4, 5, 6 (controls), 8 (cards), 10, 12, 16 px. A theme with radius 0 cancels them all.
+   */
+  --radius-xs: calc(var(--g-radius-control) / 3);
+  --radius-sm: calc(var(--g-radius-control) * 2 / 3);
+  --radius-md: calc(var(--g-radius-control) * 5 / 6);
+  --radius-lg: var(--g-radius-control);
+  --radius-xl: var(--g-radius-surface);
+  --radius-2xl: calc(var(--g-radius-surface) * 1.25);
+  --radius-3xl: calc(var(--g-radius-surface) * 1.5);
+  --radius-4xl: calc(var(--g-radius-surface) * 2);
+  --radius-control: var(--g-radius-control);
+  --radius-card: var(--g-radius-surface);
+  --radius-pill: var(--g-radius-pill);
+}
+
+/* Fixed scales: text sizes, shadows, motion. The shadows' colours are roles, so the mode recolours them. */
+@theme {
+  /* Text: 11 px labels, 13 px tables and controls, 14 px body. */
+  --text-2xs: 11px;
+  --text-2xs--line-height: 16px;
+  --text-table: 13px;
+  --text-table--line-height: 20px;
+  --text-control: 13px;
+  --text-control--line-height: 20px;
+  --text-body: 14px;
+  --text-body--line-height: 20px;
+  /* Table headers and section labels: small spaced capitals, in secondary text. */
+  --text-caption: 11px;
+  --text-caption--line-height: 16px;
+  --text-caption--letter-spacing: 0.06em;
+  --text-caption--font-weight: 500;
+
+  /* Elevation: no drop shadow in dark (1 px border and a faint top edge), short cool shadows in light. */
+  --shadow-xs: 0 0 0 0 transparent;
+  --shadow-sm: inset 0 1px 0 0 var(--g-highlight), 0 1px 2px 0 var(--g-shadow-soft);
+  --shadow-md: inset 0 1px 0 0 var(--g-highlight), 0 8px 24px -8px var(--g-shadow);
+  --shadow-lg: inset 0 1px 0 0 var(--g-highlight), 0 24px 48px -12px var(--g-shadow);
+
+  /* Motion: 120 to 180 ms, ease-out. */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: var(--ease-out);
+  --duration-fast: 120ms;
+  --duration-base: 150ms;
+  --duration-slow: 180ms;
+  --animate-pulse-dot: pulse-dot 1.6s var(--ease-out) infinite;
+
+  @keyframes pulse-dot {
+    0% {
+      transform: scale(1);
+      opacity: 0.65;
+    }
+    80%,
+    100% {
+      transform: scale(2.6);
+      opacity: 0;
+    }
+  }
+}
+
+@layer base {
+  /* The base radius some shadcn components read (`calc(var(--radius) - 2px)`); follows a nested theme. */
+  :root,
+  [data-mode],
+  [data-theme] {
+    --radius: var(--g-radius-control);
+  }
+}

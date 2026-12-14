@@ -1,0 +1,9 @@
+# Generated or frozen byte-for-byte: formatted by their own generators, not by prettier.
+pnpm-lock.yaml
+.packs/
+dist/
+packages/theme/schema/*.json
+packages/tokens/src/roles.json
+packages/theme/budget.json
+**/test/fixtures/
+**/__snapshots__/
