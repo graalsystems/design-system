@@ -21,12 +21,43 @@ token names.
 | `animate.css`         | `animate-in/out`, `fade-in/out-N`, `zoom-in/out-N`, `slide-in-from-*-N`, `slide-out-to-*-N`                                                                                                                  |
 | `compat/lacydon.css`  | every former `--color-*` name (`signal*` included) on `:root, [data-mode], [data-theme]`; `signal*` utilities                                                                                                |
 | `compat/tranibor.css` | the 88 `--tranibor-*` aliases, font/easing/leading aliases, the non-colliding utility names, console radii                                                                                                   |
+| `surfaces.css`        | opt-in: `.aurora`, `.aurora-soft`, `.grain`, `.card-offset` (see below)                                                                                                                                      |
 
 Colour, font and radius utilities are `@theme inline`: they read `var(--g-*)` on the element that carries
 them, so a nested `data-mode` or `data-theme` island recolours its own subtree.
 
 The per-role lines are generated from `packages/tokens/src/roles.json` between `gen:` markers
 (`pnpm gen`; `pnpm gen:check` and `test/drift.test.ts` fail on drift).
+
+## Surfaces (`surfaces.css`, opt-in)
+
+Three classes shared by the graal products under any theme and in both modes, derived from `--g-*` roles by
+`color-mix()`, in `@layer components`:
+
+```css
+@import 'tailwindcss';
+@import '@graalsystems/tailwind/preset.css';
+@import '@graalsystems/tailwind/surfaces.css';
+```
+
+| Class          | What                                                                                  |
+| -------------- | ------------------------------------------------------------------------------------- |
+| `.aurora`      | magenta, cyan and the tint washed over the background (a sign-in page)                |
+| `.aurora-soft` | modifier, `class="aurora aurora-soft"`: 40% of the strength (a page-header band)      |
+| `.grain`       | fractal noise over the element (an inline SVG: a CSP needs `img-src data:`)           |
+| `.card-offset` | a hard drop shadow in the tint, offset right and down; its value is a custom property |
+
+| Variable                 | Default                              | Effect                                              |
+| ------------------------ | ------------------------------------ | --------------------------------------------------- |
+| `--g-surface-tint`       | `--g-night-tint`, then `--g-primary` | the colour of the washes and of the offset shadow   |
+| `--aurora-scale`         | `1` (`.aurora-soft`: `0.4`)          | multiplies every aurora stop (light already at 40%) |
+| `--card-offset-distance` | `6px`                                | how far the offset shadow falls                     |
+| `--card-offset-shadow`   | set by `.card-offset`, not inherited | read it to compose with a product's own shadow      |
+
+A product whose card class sets an unlayered `box-shadow` (which beats the layered `.card-offset`) composes the
+two: `.raised { box-shadow: var(--card-offset-shadow, 0 0 transparent), var(--product-shadow-raised); }`.
+`@graalsystems/themes/graal-night/direction.css` already contains this file (the themes build appends it): a
+product that imports the direction needs no second import.
 
 ## Colliding names (compat/tranibor)
 

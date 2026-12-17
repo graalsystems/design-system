@@ -23,7 +23,8 @@
     "./compat/lacydon.css": "./compat/lacydon.css",
     "./compat/tranibor.css": "./compat/tranibor.css",
     "./package.json": "./package.json",
-    "./titles.css": "./titles.css"
+    "./titles.css": "./titles.css",
+    "./surfaces.css": "./surfaces.css"
   },
   "files": [
     "preset.css",
@@ -31,7 +32,8 @@
     "shadcn.css",
     "animate.css",
     "compat",
-    "titles.css"
+    "titles.css",
+    "surfaces.css"
   ],
   "scripts": {
     "typecheck": "tsc --noEmit",

@@ -1,0 +1,119 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/*
+ * Surfaces: three opt-in classes shared by the graal products, whatever their theme.
+ *
+ *   .aurora        a colour wash over the background: magenta, cyan and the tint (a sign-in page)
+ *   .aurora-soft   modifier of .aurora, 40% of its strength (a page-header band inside an app):
+ *                  class="aurora aurora-soft"
+ *   .grain         a fractal noise layer laid over the element (an ::after behind its content)
+ *   .card-offset   a card's hard, offset drop shadow in the tint
+ *
+ * Import it after the preset, in the product's entry stylesheet:
+ *
+ *   @import "tailwindcss";
+ *   @import "@graalsystems/tailwind/preset.css";
+ *   @import "@graalsystems/tailwind/surfaces.css";
+ *
+ * A product that imports `@graalsystems/themes/graal-night/direction.css` already has these classes (the
+ * themes build copies this file into it): it does not need this import, and importing both is harmless.
+ *
+ * - NOT scoped by `data-theme`, and outside the night direction's `data-direction="plain"` switch: any
+ *   theme, both modes. Everything is derived from `--g-*` roles by `color-mix()`: no colour value here.
+ * - `@layer components`: a utility class on the same element wins, and so does any unlayered rule.
+ * - `.grain` draws an inline SVG (`data:` URL): a Content-Security-Policy needs `img-src data:`.
+ *
+ * Variables, all optional. The defaults are CSS fallbacks, not declarations on :root:
+ *
+ *   --g-surface-tint          the colour of the washes and the offset shadow
+ *                             (default: --g-night-tint, then the accent --g-primary)
+ *   --aurora-scale            multiplies every stop of .aurora (default 1; .aurora-soft sets 0.4). It
+ *                             composes with the mode: light mode already uses 40% of the dark strength.
+ *   --card-offset-distance    how far the offset shadow falls, right and down (default 6px)
+ *
+ * A tint such as `var(--g-agent)` is resolved where it is declared: declare it on every element that can
+ * change a role, as for the night direction's tuning variables:
+ *
+ *   :root, [data-mode], [data-theme] { --g-surface-tint: var(--g-agent); }
+ *
+ * The offset shadow is the custom property `--card-offset-shadow`, declared on `.card-offset` itself (it
+ * does not inherit) and read by its `box-shadow`. A product whose own card class sets an unlayered
+ * `box-shadow` (which beats this layered rule) composes both by reading that property:
+ *
+ *   .raised { box-shadow: var(--card-offset-shadow, 0 0 transparent), var(--product-shadow-raised); }
+ *
+ * The fallback must be a shadow, not `none`: `none` is not valid inside a shadow list.
+ */
+
+@property --card-offset-shadow {
+  syntax: "*";
+  inherits: false;
+}
+
+@layer components {
+  /* Aurora: magenta, cyan and the tint washed over the background. In light, 40% of the strength. */
+  .aurora {
+    --aurora-strength: 1;
+    background-color: var(--g-background);
+    background-image:
+      radial-gradient(
+        55% 65% at 92% 4%,
+        color-mix(
+          in oklch,
+          var(--g-ansi-magenta) calc(40% * var(--aurora-strength) * var(--aurora-scale, 1)),
+          transparent
+        ),
+        transparent 72%
+      ),
+      radial-gradient(
+        50% 60% at 4% 96%,
+        color-mix(
+          in oklch,
+          var(--g-ansi-cyan) calc(30% * var(--aurora-strength) * var(--aurora-scale, 1)),
+          transparent
+        ),
+        transparent 72%
+      ),
+      radial-gradient(
+        75% 80% at 55% 22%,
+        color-mix(
+          in oklch,
+          var(--g-surface-tint, var(--g-night-tint, var(--g-primary)))
+            calc(34% * var(--aurora-strength) * var(--aurora-scale, 1)),
+          transparent
+        ),
+        transparent 78%
+      );
+  }
+
+  [data-mode="light"] .aurora {
+    --aurora-strength: 0.4;
+  }
+
+  .aurora-soft {
+    --aurora-scale: 0.4;
+  }
+
+  /* Grain: fractal noise as an inline SVG (no colour: the matrix keeps the luminance only). */
+  .grain {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+    opacity: 0.18;
+  }
+
+  /* A card laid on the aurora: a hard, offset drop shadow in the tint. */
+  .card-offset {
+    --card-offset-shadow: var(--card-offset-distance, 6px) var(--card-offset-distance, 6px) 0 0
+      color-mix(in oklch, var(--g-surface-tint, var(--g-night-tint, var(--g-primary))) 45%, transparent);
+    box-shadow: var(--card-offset-shadow);
+  }
+}
