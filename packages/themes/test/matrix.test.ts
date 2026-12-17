@@ -28,6 +28,10 @@ const source = (id: string): SourceTheme => readJson<SourceTheme>(join(themesRoo
 
 const IDS = ['graal', 'graal-night', '_example'] as const;
 const direction = readText(join(themesRoot, 'graal-night', 'direction.css'));
+/** The surfaces the build appends to the shipped direction (aurora, grain, offset card). */
+const surfaces = readText(require.resolve('@graalsystems/tailwind/surfaces.css'));
+/** What every night rule's selector carries: off under `<html data-direction="plain">`, no specificity. */
+const NIGHT = ':where(:root:not([data-direction="plain"]) *)';
 const dist = (file: string): string => join(packageRoot, 'dist', file);
 
 /** The shipped themes as the files of this repository say them, for `extends`. */
@@ -164,8 +168,30 @@ describe('dist/ (run `pnpm -C packages/themes build` first)', () => {
     expect(existsSync(dist('example/folder/inter-display-600.woff2'))).toBe(false);
   });
 
-  it.skipIf(!built)('direction.css is shipped as written', () => {
-    expect(readText(dist('graal-night/direction.css'))).toBe(direction);
+  it.skipIf(!built)('direction.css is shipped as written, followed by the surfaces', () => {
+    const shipped = readText(dist('graal-night/direction.css'));
+    expect(shipped.startsWith(direction)).toBe(true);
+    expect(shipped.endsWith(surfaces)).toBe(true);
+    expect(shipped.length).toBeLessThan(direction.length + surfaces.length + 200);
+  });
+
+  // The console imports the shipped direction and nothing else: it keeps these classes without a new import.
+  it.skipIf(!built)('a product that imports only the direction still gets the surfaces', async () => {
+    const css = await compileCss(
+      '@tailwind utilities;\n@import "@graalsystems/themes/graal-night/direction.css";\n',
+      packageRoot,
+    );
+    const rules = parseRules(css);
+    for (const selector of [
+      '.aurora',
+      '[data-mode="light"] .aurora',
+      '.aurora-soft',
+      '.grain',
+      '.card-offset',
+    ]) {
+      expect(declarationsOf(rules, selector), selector).toBeDefined();
+    }
+    expect(css).toMatch(/\.grain::?after/);
   });
 });
 
@@ -178,15 +204,42 @@ const toRoles = (declaration: string): string =>
     .replace(/var\(--color-([a-z0-9-]+)\)/g, (_all, name: string) => `var(--g-${legacy[name] ?? name})`)
     .replace(/var\(--font-mono\)/g, 'var(--g-font-mono)');
 
+/** `calc(<x> * var(--name, 1))` read as `<x>`: a multiplier at its default. */
+const atOne = (text: string, name: string): string =>
+  text.replace(new RegExp(String.raw`calc\(((?:[^()]|\([^()]*\))*?) \* var\(${name}, 1\)\)`, 'g'), '$1');
+
 /** The tuning variables at their defaults, so that the formula reads as the fixture does. */
 const withDefaults = (declaration: string, tint = 'var(--g-primary)', line = '26%', strong = '55%'): string =>
-  declaration
+  atOne(declaration, '--night-direction')
+    .replaceAll(' * var(--aurora-scale, 1)', '')
+    .replaceAll('var(--g-surface-tint, var(--g-night-tint, var(--g-primary)))', tint)
+    .replaceAll('var(--card-offset-distance, 6px)', '6px')
     .replaceAll('var(--g-night-tint, var(--g-primary))', tint)
     .replaceAll('var(--g-night-line-mix, 26%)', line)
     .replaceAll('var(--g-night-line-strong-mix, 55%)', strong);
 
 const fixtureRules = parseRules(readText(join(packageRoot, 'test/fixtures/console-direction.css')));
 const directionRules = parseRules(direction);
+
+/**
+ * The direction and the surfaces as the console gets them, read back in the console's terms: the night
+ * switch dropped from the selectors, and the offset shadow's custom property inlined into `box-shadow`.
+ */
+const shippedRules = parseRules(direction + surfaces).map((rule) => {
+  const declarations = rule.declarations;
+  const shadow = declarations.find((d) => d.startsWith('--card-offset-shadow:'));
+  return {
+    selector: rule.selector.replaceAll(NIGHT, ''),
+    declarations:
+      shadow === undefined
+        ? declarations
+        : declarations
+            .filter((d) => d !== shadow)
+            .map((d) =>
+              d.replace('var(--card-offset-shadow)', shadow.slice('--card-offset-shadow:'.length).trim()),
+            ),
+  };
+});
 
 // The rules of the console's stylesheet that the direction carries. They are compared declaration by
 // declaration (exact equality after the substitutions above): the formulas, the percentages and the
@@ -219,9 +272,9 @@ describe('the direction reproduces the console formulas (zero drift)', () => {
   for (const selector of SHARED) {
     it(`${selector}`, () => {
       const expected = declarationsOf(fixtureRules, selector);
-      const actual = declarationsOf(directionRules, selector);
+      const actual = declarationsOf(shippedRules, selector);
       expect(expected, 'the fixture has the rule').toBeDefined();
-      expect(actual, 'the direction has the rule').toBeDefined();
+      expect(actual, 'the direction or the surfaces have the rule').toBeDefined();
       expect((actual ?? []).map((d) => withDefaults(d))).toEqual((expected ?? []).map(toRoles));
     });
   }
@@ -253,8 +306,69 @@ describe('the direction reproduces the console formulas (zero drift)', () => {
   it('what the console keeps for itself is not in the direction', () => {
     for (const selector of CONSOLE_ONLY) {
       expect(declarationsOf(fixtureRules, selector), `${selector} in the fixture`).toBeDefined();
-      expect(declarationsOf(directionRules, selector), `${selector} in the direction`).toBeUndefined();
+      expect(declarationsOf(shippedRules, selector), `${selector} in the direction`).toBeUndefined();
     }
+  });
+});
+
+// ---- the plain switch ---------------------------------------------------------------------------
+
+describe('<html data-direction="plain"> switches the night rules off, and only them', () => {
+  const nightRules = directionRules.filter((rule) => !rule.selector.startsWith('@theme'));
+  const SWITCH = ':root[data-direction="plain"]';
+
+  it('the switch sets --night-direction to 0 on the root, and nothing else', () => {
+    expect(declarationsOf(directionRules, SWITCH)).toEqual(['--night-direction: 0']);
+    expect(direction.replace(/\/\*[\s\S]*?\*\//g, '').match(/--night-direction\s*:/g)).toHaveLength(1);
+  });
+
+  it('every night rule carries the condition in :where(), on every selector of its list', () => {
+    const rules = nightRules.filter((rule) => rule.selector !== SWITCH);
+    expect(rules.map((rule) => rule.selector.replaceAll(NIGHT, ''))).toEqual([
+      '[data-slot="button"][data-variant="default"]',
+      '[data-slot="button"][data-variant="default"]:hover',
+      '[data-mode="light"] [data-slot="button"][data-variant="default"]',
+      '[data-mode="light"] [data-slot="button"][data-variant="default"]:hover',
+      '[data-slot="button"], [data-slot="tabs-trigger"], [data-slot="toggle-group-item"], [data-slot="sidebar-menu-button"]',
+      '[data-slot="table-head"], [data-slot="sidebar-group-label"]',
+      '.eyebrow',
+      '.rule-aurora',
+      '.rule-aurora::after',
+    ]);
+    for (const rule of rules) {
+      for (const part of rule.selector.split(', ')) {
+        // At the end of the compound, before a state or a pseudo-element.
+        expect(part, rule.selector).toMatch(
+          /:where\(:root:not\(\[data-direction="plain"\]\) \*\)(:hover|::after)?$/,
+        );
+      }
+    }
+  });
+
+  it('the tinted colours scale their share of the tint by the switch', () => {
+    const theme = declarationsOf(directionRules, '@theme inline') ?? [];
+    expect(theme).toHaveLength(3);
+    for (const declaration of theme) {
+      expect(declaration).toMatch(/calc\([^;]* \* var\(--night-direction, 1\)\)/);
+    }
+  });
+
+  it('the surfaces do not listen to the switch', () => {
+    const code = surfaces.replace(/\/\*[\s\S]*?\*\//g, '');
+    expect(code).not.toContain('data-direction');
+    expect(code).not.toContain('--night-direction');
+    expect(direction.replace(/\/\*[\s\S]*?\*\//g, '')).not.toMatch(/\.aurora\b|\.grain\b|\.card-offset\b/);
+  });
+
+  it('Tailwind keeps the condition as written (no specificity added)', async () => {
+    const compiled = await compileCss(
+      '@tailwind utilities;\n@import "../../themes/graal-night/direction.css";\n',
+      packageRoot,
+    );
+    const selectors = parseRules(compiled).map((rule) => rule.selector);
+    expect(selectors).toContain(`.eyebrow${NIGHT}`);
+    expect(selectors).toContain(`.rule-aurora${NIGHT}::after`);
+    expect(selectors).toContain(SWITCH);
   });
 });
 
@@ -267,9 +381,8 @@ describe('the tuning variables reproduce the website formulas', () => {
     });
     const ours = declarationsOf(directionRules, '@theme inline') ?? [];
     const tuned = (name: string): string | undefined =>
-      ours
-        .find((d) => d.startsWith(`${name}:`))
-        ?.replaceAll('var(--g-night-tint, var(--g-primary))', 'var(--g-agent)')
+      atOne(ours.find((d) => d.startsWith(`${name}:`)) ?? '', '--night-direction')
+        .replaceAll('var(--g-night-tint, var(--g-primary))', 'var(--g-agent)')
         .replaceAll('var(--g-night-line-mix, 26%)', '30%')
         .replaceAll('var(--g-night-line-strong-mix, 55%)', '62%');
     expect(tuned('--color-line')).toBe(line);
@@ -287,20 +400,21 @@ describe('the compiled direction holds no colour literal', () => {
     String.raw`\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\(`,
     String.raw`#[0-9a-fA-F]{3,8}\b`,
   ];
-  it('neither the source nor what Tailwind compiles from it', async () => {
+  it('neither the source nor what Tailwind compiles from it (surfaces included)', async () => {
     const compiled = await compileCss(
       '@tailwind utilities;\n@import "../../themes/graal-night/direction.css";\n',
       packageRoot,
       ['border-line', 'border-line-strong', 'bg-panel'],
     );
     expect(compiled).toContain('color-mix(');
-    for (const text of [direction, compiled]) {
+    for (const text of [direction, surfaces, compiled]) {
       for (const fragment of fragments) expect(text).not.toMatch(new RegExp(fragment));
     }
   });
 
   it('is not scoped by a theme: a theme that extends graal-night keeps the direction', () => {
     expect(direction.replace(/\/\*[\s\S]*?\*\//g, '')).not.toContain('data-theme');
+    expect(surfaces.replace(/\/\*[\s\S]*?\*\//g, '')).not.toContain('data-theme');
   });
 });
 

@@ -4,6 +4,12 @@
 // example theme (CSS, resolved JSON, assets and the deployment folder). Everything goes through the
 // `graal-theme` CLI of @graalsystems/theme, so dist/ holds what a customer would get with the same commands.
 //
+// dist/graal-night/direction.css is themes/graal-night/direction.css followed by the surfaces of
+// @graalsystems/tailwind (`surfaces.css`: aurora, grain, offset card), copied in rather than `@import`ed: a
+// bare specifier imported from inside a package stylesheet is resolved from the consumer's own tree, where
+// @graalsystems/tailwind may sit elsewhere or not at all. The products that import the direction keep
+// those classes without a new import.
+//
 //   dist/graal.json  dist/graal-night.json  dist/graal-night.css  dist/graal-night/direction.css
 //   dist/example.json  dist/example/{acme.css, acme.resolved.json, <assets>, folder/}
 //
@@ -32,6 +38,10 @@ const dist = join(packageRoot, 'dist');
 const require = createRequire(import.meta.url);
 const cli = join(dirname(require.resolve('@graalsystems/theme/package.json')), 'dist', 'cli.js');
 
+/** Between the direction and the surfaces in dist/graal-night/direction.css. */
+const SURFACES_BANNER =
+  '\n/* ---- Appended by the build of @graalsystems/themes: @graalsystems/tailwind/surfaces.css ---- */\n\n';
+
 function graalTheme(...args) {
   const result = spawnSync(process.execPath, [cli, ...args], { encoding: 'utf8' });
   if (result.status !== 0) {
@@ -53,7 +63,9 @@ try {
     copyFileSync(join(out, `${id}.resolved.json`), join(dist, `${id}.json`));
     if (id === 'graal-night') copyFileSync(join(out, `${id}.css`), join(dist, `${id}.css`));
   }
-  copyFileSync(join(themesRoot, 'graal-night', 'direction.css'), join(dist, 'graal-night', 'direction.css'));
+  const direction = readFileSync(join(themesRoot, 'graal-night', 'direction.css'), 'utf8');
+  const surfaces = readFileSync(require.resolve('@graalsystems/tailwind/surfaces.css'), 'utf8');
+  writeFileSync(join(dist, 'graal-night', 'direction.css'), `${direction}${SURFACES_BANNER}${surfaces}`);
 
   // The example: staged so that a missing font file does not stop the build.
   const exampleDir = join(themesRoot, '_example');

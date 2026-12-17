@@ -25,6 +25,23 @@
  *
  *     :root, [data-mode], [data-theme] { --g-night-tint: var(--g-agent); --g-night-line-mix: 30%; }
  *
+ * Switching the direction off at run time: `<html data-direction="plain">`.
+ *   A product that imports this file but runs under a deployment theme that does not extend graal-night
+ *   sets the attribute on the root element (and removes it to come back). Under it, the night rules
+ *   stop: `line`, `line-strong` and `panel` fall back to `border` and `surface-1`; the primary button
+ *   loses its gradient; buttons, tabs, toggles, navigation entries, table headers and navigation group
+ *   labels lose the mono font and the capitals; `.eyebrow` and `.rule-aurora` draw nothing. Without the
+ *   attribute nothing changes. The night rules carry the condition as
+ *   `:where(:root:not([data-direction="plain"]) *)`, so their specificity is what it was. The switch
+ *   itself is `--night-direction` (1, or 0 under the attribute): set by the attribute, never by hand.
+ *   The square corners are the theme's, not this file's: they follow `data-theme`, not the switch.
+ *
+ * Surfaces: `.aurora`, `.aurora-soft`, `.grain` and `.card-offset` are NOT night rules. They live in
+ * `@graalsystems/tailwind/surfaces.css`, which the themes build appends to the shipped copy of this file
+ * (`@graalsystems/themes/graal-night/direction.css`): a product that imports this file has them, under
+ * any theme and whatever `data-direction` says. Their header documents them; their tint
+ * (`--g-surface-tint`) falls back to `--g-night-tint`.
+ *
  * Left to each product (not here): the global `border-color` on every element, the heading letter
  * spacing, the active sidebar entry (console); the bands, paper cards, perspective and blueprint grids,
  * the `.btn-gradient` button and the keyword colours (website). `.eyebrow` and `.aurora` are the
@@ -36,21 +53,39 @@
  * applied, so it follows a nested `data-mode`.
  * - line / line-strong: rules and outlines, the border grey pulled towards the tint;
  * - panel: a surface barely tinted.
+ * Each share of the tint is multiplied by the switch `--night-direction` (1 unless the root says
+ * `data-direction="plain"`): at 0 the colour is `border` or `surface-1` itself.
  */
 @theme inline {
   --color-line: color-mix(
     in oklch,
-    var(--g-night-tint, var(--g-primary)) var(--g-night-line-mix, 26%),
+    var(--g-night-tint, var(--g-primary)) calc(var(--g-night-line-mix, 26%) * var(--night-direction, 1)),
     var(--g-border)
   );
   --color-line-strong: color-mix(
     in oklch,
-    var(--g-night-tint, var(--g-primary)) var(--g-night-line-strong-mix, 55%),
+    var(--g-night-tint, var(--g-primary))
+      calc(var(--g-night-line-strong-mix, 55%) * var(--night-direction, 1)),
     var(--g-border)
   );
-  --color-panel: color-mix(in oklch, var(--g-night-tint, var(--g-primary)) 4%, var(--g-surface-1));
+  --color-panel: color-mix(
+    in oklch,
+    var(--g-night-tint, var(--g-primary)) calc(4% * var(--night-direction, 1)),
+    var(--g-surface-1)
+  );
 }
 
+/* The switch. On the root only: every night rule below asks the root, never an inner element. */
+@layer components {
+  :root[data-direction="plain"] {
+    --night-direction: 0;
+  }
+}
+
+/*
+ * The night rules. Every selector ends with `:where(:root:not([data-direction="plain"]) *)`: the rule
+ * stops under `<html data-direction="plain">`, and `:where()` adds no specificity.
+ */
 @layer components {
   /*
    * Primary button: a gradient from the tint (with a touch of agent) to the tint (with a touch of info).
@@ -59,7 +94,7 @@
    * the text colour, never towards the background. `background-image` only: the flat `bg-primary` of
    * the variant stays underneath.
    */
-  [data-slot="button"][data-variant="default"] {
+  [data-slot="button"][data-variant="default"]:where(:root:not([data-direction="plain"]) *) {
     --btn-shade: 88%;
     background-image: linear-gradient(
       100deg,
@@ -78,15 +113,17 @@
     );
   }
 
-  [data-slot="button"][data-variant="default"]:hover {
+  [data-slot="button"][data-variant="default"]:where(:root:not([data-direction="plain"]) *):hover {
     --btn-shade: 80%;
   }
 
-  [data-mode="light"] [data-slot="button"][data-variant="default"] {
+  [data-mode="light"]
+    [data-slot="button"][data-variant="default"]:where(:root:not([data-direction="plain"]) *) {
     --btn-shade: 100%;
   }
 
-  [data-mode="light"] [data-slot="button"][data-variant="default"]:hover {
+  [data-mode="light"]
+    [data-slot="button"][data-variant="default"]:where(:root:not([data-direction="plain"]) *):hover {
     background-image: linear-gradient(
       100deg,
       color-mix(
@@ -105,23 +142,23 @@
   }
 
   /* Buttons, tabs, toggles, navigation entries: mono, the "operator console" register. */
-  [data-slot="button"],
-  [data-slot="tabs-trigger"],
-  [data-slot="toggle-group-item"],
-  [data-slot="sidebar-menu-button"] {
+  [data-slot="button"]:where(:root:not([data-direction="plain"]) *),
+  [data-slot="tabs-trigger"]:where(:root:not([data-direction="plain"]) *),
+  [data-slot="toggle-group-item"]:where(:root:not([data-direction="plain"]) *),
+  [data-slot="sidebar-menu-button"]:where(:root:not([data-direction="plain"]) *) {
     font-family: var(--g-font-mono);
   }
 
   /* Table headers and navigation group labels: mono, spaced capitals. */
-  [data-slot="table-head"],
-  [data-slot="sidebar-group-label"] {
+  [data-slot="table-head"]:where(:root:not([data-direction="plain"]) *),
+  [data-slot="sidebar-group-label"]:where(:root:not([data-direction="plain"]) *) {
     font-family: var(--g-font-mono);
     letter-spacing: 0.06em;
     text-transform: uppercase;
   }
 
   /* Eyebrow: mono capitals in the accent text colour. */
-  .eyebrow {
+  .eyebrow:where(:root:not([data-direction="plain"]) *) {
     font-family: var(--g-font-mono);
     font-size: var(--text-caption);
     line-height: var(--text-caption--line-height);
@@ -131,11 +168,11 @@
   }
 
   /* Aurora rule: a 1 px gradient line under a top bar (tint text, agent, info), transparent at both ends. */
-  .rule-aurora {
+  .rule-aurora:where(:root:not([data-direction="plain"]) *) {
     position: relative;
   }
 
-  .rule-aurora::after {
+  .rule-aurora:where(:root:not([data-direction="plain"]) *)::after {
     content: "";
     position: absolute;
     left: 0;
@@ -151,57 +188,5 @@
       color-mix(in oklch, var(--g-info) 60%, transparent) 78%,
       transparent 100%
     );
-  }
-
-  /* Aurora: magenta, cyan and the tint washed over the background. In light, 40% of the strength. */
-  .aurora {
-    --aurora-strength: 1;
-    background-color: var(--g-background);
-    background-image:
-      radial-gradient(
-        55% 65% at 92% 4%,
-        color-mix(in oklch, var(--g-ansi-magenta) calc(40% * var(--aurora-strength)), transparent),
-        transparent 72%
-      ),
-      radial-gradient(
-        50% 60% at 4% 96%,
-        color-mix(in oklch, var(--g-ansi-cyan) calc(30% * var(--aurora-strength)), transparent),
-        transparent 72%
-      ),
-      radial-gradient(
-        75% 80% at 55% 22%,
-        color-mix(
-          in oklch,
-          var(--g-night-tint, var(--g-primary)) calc(34% * var(--aurora-strength)),
-          transparent
-        ),
-        transparent 78%
-      );
-  }
-
-  [data-mode="light"] .aurora {
-    --aurora-strength: 0.4;
-  }
-
-  /* Grain: fractal noise as an inline SVG (no colour: the matrix keeps the luminance only). */
-  .grain {
-    position: relative;
-    isolation: isolate;
-  }
-
-  .grain::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
-    mix-blend-mode: overlay;
-    opacity: 0.18;
-  }
-
-  /* A card laid on the aurora: a hard, offset drop shadow in the tint. */
-  .card-offset {
-    box-shadow: 6px 6px 0 0 color-mix(in oklch, var(--g-night-tint, var(--g-primary)) 45%, transparent);
   }
 }
