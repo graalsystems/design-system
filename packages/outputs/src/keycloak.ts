@@ -75,7 +75,7 @@ export function keycloakColours(theme: LoadedTheme['theme']): {
   return { lines: KEYCLOAK_MAPPING.map(([name, role]) => `  --graal-${name}: ${hexOf(role)};`), hexOf };
 }
 
-/** The wordmark in the foreground colour, the two rings of the sigle in the accent colour. */
+/** The wordmark in the foreground colour, the sun of the mark in the accent colour. */
 export function graphiteLogo(theme: LoadedTheme['theme'], hexOf: (role: string) => string): string {
   const paths = LOGO_PARTS.map(
     (part) =>
