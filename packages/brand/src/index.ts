@@ -10,3 +10,4 @@ export {
   WORDMARK_VIEWBOX,
 } from './logo-paths.js';
 export type { LogoPart } from './logo-paths.js';
+export { SUN_GRADIENT } from './sun.js';

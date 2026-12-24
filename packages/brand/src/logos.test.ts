@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { SUN_GRADIENT } from './sun.js';
 
 const dir = join(fileURLToPath(new URL('.', import.meta.url)), '..', 'logos');
 const files = readdirSync(dir).filter((name) => name.endsWith('.svg'));
@@ -34,6 +35,15 @@ describe('logos/*.svg', () => {
       expect(text).toContain('id="graal-sun"');
       expect(text).toContain('url(#graal-sun)');
       expect(text).not.toContain('<style');
+    }
+  });
+
+  it('SUN_GRADIENT is the gradient of the colour files', () => {
+    const { y1, y2, stops } = SUN_GRADIENT;
+    const drawn = stops.map((s) => `<stop offset="${s.offset}" stop-color="${s.color}"/>`).join('');
+    for (const name of ['graal-logo-color.svg', 'graal-sigle-color.svg']) {
+      const text = readFileSync(join(dir, name), 'utf8');
+      expect(text).toContain(`x1="0" y1="${y1}" x2="0" y2="${y2}">${drawn}</linearGradient>`);
     }
   });
 

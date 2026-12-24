@@ -19,16 +19,21 @@ import type { Section } from './types.js';
 function LogoSection() {
   return (
     <div className="space-y-6">
-      <Block title="Logo" note="Letters in the current text colour, the ligature in the primary text role.">
+      <Block
+        title="Logo"
+        note="Ring and letters in the current text colour, the sun in its own. The mono tone takes the primary text role instead."
+      >
         <Row>
           <Logo />
           <Logo withTagline className="h-12" />
+          <Logo withTagline tone="mono" className="h-12" />
         </Row>
       </Block>
       <Block title="Sigle">
         <Row>
           <Sigle />
           <Sigle className="h-8" />
+          <Sigle tone="mono" className="h-8" />
         </Row>
       </Block>
     </div>

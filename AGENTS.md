@@ -33,8 +33,8 @@ report it. Scripts, `exports`, `files` and the other fields of your own package 
   `<!-- ... -->` in HTML and MD only where the format allows it).
 - **No customer or partner name** anywhere in the repository (`node scripts/check-terms.mjs` fails on it).
 - **No colour literal** (`#rrggbb`, `rgb()`, `oklch()`, ...) outside the allowlisted files: the colour
-  values live in `packages/tokens/src/tokens/*.json`, `themes/**/theme.json` and
-  `packages/brand/logos/*.svg`. ESLint covers TS/TSX, `scripts/check-color-literals.mjs` covers the rest.
+  values live in `packages/tokens/src/tokens/*.json`, `themes/**/theme.json`,
+  `packages/brand/logos/*.svg` and `packages/brand/src/sun.ts` (the sun of the logo). ESLint covers TS/TSX, `scripts/check-color-literals.mjs` covers the rest.
   Packages `tokens` and `theme` may hold colour values in code and tests.
 - **No hard-coded UI text** in `packages/react/src/**/*.tsx`: take it from props or `useLabels()`.
 - **TypeScript**: strict, ESM only, `module: NodeNext`: relative imports carry the `.js` extension
