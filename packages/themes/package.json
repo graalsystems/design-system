@@ -1,6 +1,6 @@
 {
   "name": "@graalsystems/themes",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Shipped graal themes (graal, graal-night) and the example theme.",
   "license": "Apache-2.0",
   "type": "module",

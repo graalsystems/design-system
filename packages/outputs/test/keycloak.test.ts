@@ -4,7 +4,10 @@ import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { SUN_GRADIENT } from '@graalsystems/brand';
 import { listFiles } from '../src/files.js';
+import { graphiteLogo, keycloakColours } from '../src/keycloak.js';
+import { loadTheme } from '../src/theme-load.js';
 import { cli, tempDir } from './helpers.js';
 
 const fixture = fileURLToPath(new URL('./fixtures/keycloak-graal-night/', import.meta.url));
@@ -158,6 +161,15 @@ describe('keycloak output follows the theme', () => {
     expect(logo).toContain('fill="#d4402a"');
     expect(logo).toContain('aria-label="Acme Test"');
     rmSync(themeDir, { recursive: true, force: true });
+  });
+
+  it('draws the sun of the logo in the colours of the brand for the themes of graal', () => {
+    const loaded = loadTheme('graal-night');
+    const { hexOf } = keycloakColours(loaded.theme);
+    const logo = graphiteLogo(loaded.theme, hexOf);
+    expect(logo).toContain('fill="url(#sun)"');
+    for (const { color } of SUN_GRADIENT.stops) expect(logo).toContain(`stop-color="${color}"`);
+    expect(logo).not.toContain(`fill="${hexOf('primary')}"`);
   });
 
   it('keeps the electric night for a theme that extends graal-night, at any depth, and only for it', async () => {

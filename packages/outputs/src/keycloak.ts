@@ -6,7 +6,7 @@
  */
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, join } from 'node:path';
-import { LOGO_PARTS, LOGO_VIEWBOX } from '@graalsystems/brand';
+import { LOGO_PARTS, LOGO_VIEWBOX, SUN_GRADIENT } from '@graalsystems/brand';
 import { effectiveTokens } from '@graalsystems/theme';
 import { assetPath, readDependency } from './assets.js';
 import { radii } from './email.js';
@@ -75,13 +75,24 @@ export function keycloakColours(theme: LoadedTheme['theme']): {
   return { lines: KEYCLOAK_MAPPING.map(([name, role]) => `  --graal-${name}: ${hexOf(role)};`), hexOf };
 }
 
-/** The wordmark in the foreground colour, the sun of the mark in the accent colour. */
+/** The themes of graal itself: their logo wears the colours of the brand, whatever their accent. */
+const GRAAL_THEMES: readonly string[] = ['graal', 'graal-night'];
+
+/** The wordmark in the foreground colour; the sun in the colours of the brand, or in the accent of another theme. */
 export function graphiteLogo(theme: LoadedTheme['theme'], hexOf: (role: string) => string): string {
+  const branded = GRAAL_THEMES.includes(theme.id);
+  const stops = SUN_GRADIENT.stops.map(
+    ({ offset, color }) => `<stop offset="${offset}" stop-color="${color}"/>`,
+  );
+  const defs = branded
+    ? `  <defs><linearGradient id="sun" gradientUnits="userSpaceOnUse" x1="0" y1="${SUN_GRADIENT.y1}" x2="0" y2="${SUN_GRADIENT.y2}">${stops.join('')}</linearGradient></defs>\n`
+    : '';
+  const sun = branded ? 'url(#sun)' : hexOf('primary');
   const paths = LOGO_PARTS.map(
     (part) =>
-      `  <path fill="${part.role === 'accent' ? hexOf('primary') : hexOf('foreground')}" transform="${part.transform}" d="${part.d}"/>`,
+      `  <path fill="${part.role === 'accent' ? sun : hexOf('foreground')}" transform="${part.transform}" d="${part.d}"/>`,
   ).join('\n');
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${LOGO_VIEWBOX}" role="img" aria-label="${escapeXml(theme.product_name)}">\n${paths}\n</svg>\n`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${LOGO_VIEWBOX}" role="img" aria-label="${escapeXml(theme.product_name)}">\n${defs}${paths}\n</svg>\n`;
 }
 
 /** Writes the generated colour lines between the markers of the template's stylesheet. */
