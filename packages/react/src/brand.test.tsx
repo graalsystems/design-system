@@ -1,5 +1,11 @@
 // SPDX-License-Identifier: Apache-2.0
-import { LOGO_PARTS, SIGLE_PATH } from '@graalsystems/brand';
+import {
+  LOGO_COMPACT_PARTS,
+  LOGO_COMPACT_VIEWBOX,
+  LOGO_PARTS,
+  LOGO_VIEWBOX,
+  SIGLE_PATH,
+} from '@graalsystems/brand';
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { renderWithProviders } from '../test/render.js';
@@ -8,11 +14,12 @@ import { Logo, Sigle } from './logo.js';
 import { Wordmark } from './wordmark.js';
 
 describe('Logo', () => {
-  it('draws the letters, the ligature in primary-text, without the tagline by default', () => {
+  it('draws the compact lockup by default, the sun in primary-text', () => {
     const { container } = renderWithProviders(<Logo />);
     expect(screen.getByRole('img', { name: 'graal' })).toBeTruthy();
     const paths = [...container.querySelectorAll('path')];
-    expect(paths.length).toBe(LOGO_PARTS.filter((part) => part.role !== 'tagline').length);
+    expect(paths.map((path) => path.getAttribute('d'))).toEqual(LOGO_COMPACT_PARTS.map((part) => part.d));
+    expect(container.querySelector('svg')?.getAttribute('viewBox')).toBe(LOGO_COMPACT_VIEWBOX);
     expect(paths.some((path) => path.getAttribute('class') === 'fill-primary-text')).toBe(true);
     expect(
       paths.every((path) => ['fill-primary-text', 'fill-current'].includes(path.getAttribute('class') ?? '')),
@@ -22,6 +29,7 @@ describe('Logo', () => {
   it('withTagline draws every part; the name is a label', () => {
     const { container } = renderWithProviders(<Logo withTagline />, { labels: { logo: 'Acme' } });
     expect(container.querySelectorAll('path').length).toBe(LOGO_PARTS.length);
+    expect(container.querySelector('svg')?.getAttribute('viewBox')).toBe(LOGO_VIEWBOX);
     expect(screen.getByRole('img', { name: 'Acme' })).toBeTruthy();
   });
 

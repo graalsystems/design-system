@@ -1,21 +1,30 @@
 // SPDX-License-Identifier: Apache-2.0
 'use client';
 
-import { LOGO_PARTS, LOGO_VIEWBOX, SIGLE_PATH, SIGLE_VIEWBOX } from '@graalsystems/brand';
+import {
+  LOGO_COMPACT_PARTS,
+  LOGO_COMPACT_VIEWBOX,
+  LOGO_PARTS,
+  LOGO_VIEWBOX,
+  SIGLE_PATH,
+  SIGLE_VIEWBOX,
+} from '@graalsystems/brand';
 import { cn } from './cn.js';
 import { useLabels } from './labels.js';
 
 /**
- * The graal logo: letters in `currentColor`, the "aa" ligature (the two rings of the sigle) in the
- * primary text colour, the only flat colour of the mark. `primary-text`, not `primary`: it is the
- * same lime in dark mode and a readable olive in light mode, where the lime fill would be 1.3:1 on
- * the background. Paths: @graalsystems/brand.
+ * The graal logo: ring and letters in `currentColor`, the sun of the cup in the primary text colour,
+ * the only flat colour of the mark. `primary-text`, not `primary`: it stays readable on the background
+ * in light mode. Without the tagline, the compact lockup: "GRAAL" is centred on the mark.
+ * Paths: @graalsystems/brand.
  */
 export function Logo({ className, withTagline = false }: { className?: string; withTagline?: boolean }) {
   const labels = useLabels();
+  const parts = withTagline ? LOGO_PARTS : LOGO_COMPACT_PARTS;
+  const viewBox = withTagline ? LOGO_VIEWBOX : LOGO_COMPACT_VIEWBOX;
   return (
-    <svg viewBox={LOGO_VIEWBOX} className={cn('h-7 w-auto', className)} role="img" aria-label={labels.logo}>
-      {LOGO_PARTS.filter((part) => withTagline || part.role !== 'tagline').map((part, index) => (
+    <svg viewBox={viewBox} className={cn('h-7 w-auto', className)} role="img" aria-label={labels.logo}>
+      {parts.map((part, index) => (
         <path
           key={index}
           d={part.d}
@@ -27,7 +36,7 @@ export function Logo({ className, withTagline = false }: { className?: string; w
   );
 }
 
-/** The "aa" sigle alone (collapsed sidebar, favicon, app avatars). */
+/** The sigle alone, in one colour (collapsed sidebar, favicon, app avatars). */
 export function Sigle({ className }: { className?: string }) {
   const labels = useLabels();
   return (

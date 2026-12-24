@@ -11,10 +11,13 @@ const files = readdirSync(dir).filter((name) => name.endsWith('.svg'));
 const EMBEDDED_PROFILE = /^data:application\/vnd\.iccprofile;base64,[A-Za-z0-9+/=]+$/;
 
 describe('logos/*.svg', () => {
-  it('ships the eight expected logos', () => {
+  it('ships the expected logos', () => {
     expect(files).toEqual([
       'favicon-graal.svg',
+      'graal-avatar.svg',
+      'graal-logo-color.svg',
       'graal-logo.svg',
+      'graal-sigle-color.svg',
       'graal-sigle.svg',
       'graal-wordmark.svg',
       'logo-black.svg',
@@ -22,6 +25,16 @@ describe('logos/*.svg', () => {
       'sigle-black.svg',
       'sigle-white.svg',
     ]);
+  });
+
+  it('keeps the inline colour logos on currentColor, with a renameable gradient id', () => {
+    for (const name of ['graal-logo-color.svg', 'graal-sigle-color.svg']) {
+      const text = readFileSync(join(dir, name), 'utf8');
+      expect(text).toContain('fill="currentColor"');
+      expect(text).toContain('id="graal-sun"');
+      expect(text).toContain('url(#graal-sun)');
+      expect(text).not.toContain('<style');
+    }
   });
 
   describe.each(files)('%s', (name) => {
