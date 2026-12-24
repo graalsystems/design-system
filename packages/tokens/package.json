@@ -1,6 +1,6 @@
 {
   "name": "@graalsystems/tokens",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "graal design tokens: roles, scales, defaults, derivations and colour science.",
   "license": "Apache-2.0",
   "type": "module",
