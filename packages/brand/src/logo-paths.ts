@@ -3,9 +3,9 @@
  * Geometry of the graal logo: a "G" ring that holds a cup, and in the cup a setting sun cut into slats.
  * The mark is drawn on a 100 x 100 grid, the lettering is outlined (no font needed to render it).
  *
- * No colour: the renderer applies currentColor, and the `primary` colour on the "accent" part (the sun).
- * The full-colour version, with the sun gradient, is `logos/graal-logo-color.svg` and
- * `logos/graal-sigle-color.svg`: the only files of the package that hold colours.
+ * No colour here: the renderer applies currentColor, and on the "accent" part (the sun) either the
+ * gradient of `sun.ts` or, for a one-colour logo, the `primary` colour. The files
+ * `logos/graal-logo-color.svg` and `logos/graal-sigle-color.svg` hold the same colours.
  */
 export type LogoPart = { d: string; transform: string; role: 'letter' | 'accent' | 'tagline' };
 
